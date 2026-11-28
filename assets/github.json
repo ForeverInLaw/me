@@ -1,21 +1,14 @@
 {
   "totals": {
-    "contributions": 10881,
-    "commits": 9617,
-    "pullRequests": 613,
+    "contributions": 10921,
+    "commits": 9652,
+    "pullRequests": 618,
     "issues": 397,
-    "repos": 95
+    "repos": 94
   },
   "calendar": {
-    "start": "2025-11-23",
+    "start": "2025-11-30",
     "counts": [
-      11,
-      0,
-      15,
-      8,
-      13,
-      2,
-      7,
       4,
       0,
       2,
@@ -379,14 +372,15 @@
       155,
       61,
       67,
-      78
+      117,
+      2
     ]
   },
   "recent": [
     {
       "name": "redstone-md/mosh-flutter",
       "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-11-28T17:36:49Z",
+      "pushedAt": "2026-11-28T23:16:28Z",
       "language": "Rust",
       "color": "#dea584"
     },
@@ -422,68 +416,68 @@
   "hours": {
     "timeZone": "CET",
     "counts": [
-      574,
-      526,
-      532,
-      498,
+      569,
+      523,
+      531,
+      494,
       531,
       395,
-      318,
-      278,
-      184,
-      140,
-      144,
+      317,
+      277,
+      183,
       139,
-      112,
-      137,
-      245,
+      143,
+      139,
+      111,
+      136,
+      243,
       288,
       371,
-      462,
-      439,
-      510,
-      573,
-      523,
-      635,
-      659
+      459,
+      437,
+      514,
+      571,
+      528,
+      640,
+      661
     ]
   },
   "commits": [
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #213 from redstone-md/feat/redesign-screens-dialog…",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/d9522d1b3c889695ffbd64e3f36a9651fe9f76b7",
-      "at": "2026-11-28T16:30:10Z"
+      "message": "Merge pull request #218 from redstone-md/fix/phone-chat-header",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/7306c68f10bee7fa0da29589624c7d0b6d594a8c",
+      "at": "2026-11-28T23:16:26Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #212 from redstone-md/feat/redesign-screens-plus",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/765d2f96df9ec7425458ee0c432dcaf1859b3d71",
-      "at": "2026-11-28T16:30:06Z"
+      "message": "fix(conversation): keep the header's status to one row under enlarged…",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/d29df57d998918ef9dc58b110393426fadfb714f",
+      "at": "2026-11-28T23:16:07Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #211 from redstone-md/feat/redesign-screens-link",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/ac5e0686dd51a419002396dbc6b9bb73f79b498e",
-      "at": "2026-11-28T16:30:03Z"
+      "message": "fix(conversation): shorten the relayed label and hold the header at 3…",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/ca3a2575a3d3c8abcba1665e6ac3c1bc85bd7ec0",
+      "at": "2026-11-28T22:35:59Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "docs(plus): say in the walkthrough that a phone pays by link, not QR",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/23a65aaf1bb230f9cf6cd37435ffdf984bec42b3",
-      "at": "2026-11-28T16:11:49Z"
+      "message": "fix(conversation): size the chat header by its own width and shorten …",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/5ff5bf3e4f4b4dfd0f151afb53e095d7a9cb382b",
+      "at": "2026-11-28T22:26:56Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(device-link): keep the scanner and the code readable where room i…",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/7f814f2b62b7325c9e7d04ee81c1a05f601a066b",
-      "at": "2026-11-28T16:11:25Z"
+      "message": "fix(conversation): show the whole status line in the phone's chat header",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/d02b87689fb67ee6d2c252f5917d7246146dad5a",
+      "at": "2026-11-28T22:14:10Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "chore(figma-capture): classify the Mosh+ card's parts",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/1b8d70cd5046e4d6fbbf594e2ca1369385ba9c25",
-      "at": "2026-11-28T15:30:44Z"
+      "message": "Merge pull request #217 from redstone-md/refactor/ui-copy",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/31638cbccb2e931f77807cdf99d023e901da861e",
+      "at": "2026-11-28T22:00:58Z"
     }
   ]
 }
