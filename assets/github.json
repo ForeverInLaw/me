@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 10921,
-    "commits": 9652,
-    "pullRequests": 618,
+    "contributions": 10934,
+    "commits": 9662,
+    "pullRequests": 621,
     "issues": 397,
     "repos": 94
   },
@@ -373,14 +373,28 @@
       61,
       67,
       117,
-      2
+      15
     ]
   },
   "recent": [
     {
+      "name": "redstone-md/mosh-flutter",
+      "url": "https://github.com/redstone-md/mosh-flutter",
+      "pushedAt": "2026-11-29T17:18:39Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
+      "name": "redstone-md/Muse",
+      "url": "https://github.com/redstone-md/Muse",
+      "pushedAt": "2026-11-29T16:17:08Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
       "name": "Rxflex/host.pink",
       "url": "https://github.com/Rxflex/host.pink",
-      "pushedAt": "2026-11-29T04:47:32Z",
+      "pushedAt": "2026-11-29T11:44:32Z",
       "language": "TypeScript",
       "color": "#3178c6"
     },
@@ -392,25 +406,11 @@
       "color": "#3572A5"
     },
     {
-      "name": "redstone-md/mosh-flutter",
-      "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-11-28T23:16:28Z",
-      "language": "Rust",
-      "color": "#dea584"
-    },
-    {
       "name": "redstone-md/moss",
       "url": "https://github.com/redstone-md/moss",
       "pushedAt": "2026-11-28T05:31:48Z",
       "language": "Go",
       "color": "#00ADD8"
-    },
-    {
-      "name": "redstone-md/volt.rs",
-      "url": "https://github.com/redstone-md/volt.rs",
-      "pushedAt": "2026-11-28T04:07:09Z",
-      "language": "Rust",
-      "color": "#dea584"
     }
   ],
   "hours": {
@@ -428,8 +428,8 @@
       139,
       143,
       139,
-      111,
-      136,
+      117,
+      140,
       243,
       288,
       371,
@@ -445,39 +445,39 @@
   "commits": [
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #218 from redstone-md/fix/phone-chat-header",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/7306c68f10bee7fa0da29589624c7d0b6d594a8c",
-      "at": "2026-11-28T23:16:26Z"
+      "message": "Merge pull request #219 from redstone-md/fix/redesign-tails",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/e0546f9da72c32939a7a521504e0c47285057232",
+      "at": "2026-11-29T12:55:31Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(conversation): keep the header's status to one row under enlarged…",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/d29df57d998918ef9dc58b110393426fadfb714f",
-      "at": "2026-11-28T23:16:07Z"
+      "message": "fix(l10n): say a relayed chat goes through a relay, and tell the mock…",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/28bd94cfc21cba56c1e579a5fe5eb8b1ccf56ffa",
+      "at": "2026-11-29T12:54:27Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(conversation): shorten the relayed label and hold the header at 3…",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/ca3a2575a3d3c8abcba1665e6ac3c1bc85bd7ec0",
-      "at": "2026-11-28T22:35:59Z"
+      "message": "feat(shell): keep the title bar's mark saffron in both themes (MOSH-141)",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/01772e511206ea6ca6eb5c197b3b4e3acf71bd2c",
+      "at": "2026-11-29T12:30:39Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(conversation): size the chat header by its own width and shorten …",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/5ff5bf3e4f4b4dfd0f151afb53e095d7a9cb382b",
-      "at": "2026-11-28T22:26:56Z"
+      "message": "refactor(conversation): make the header's search one of its actions",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/8bf7ec4c37527965b8fc8d9cb3056b07add5350f",
+      "at": "2026-11-29T12:13:20Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(conversation): show the whole status line in the phone's chat header",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/d02b87689fb67ee6d2c252f5917d7246146dad5a",
-      "at": "2026-11-28T22:14:10Z"
+      "message": "test(conversation): hold a rename note in the line it fits at 390 px",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/fb0342690309a82950d6e044298ef1b01ba1214a",
+      "at": "2026-11-29T11:55:40Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #217 from redstone-md/refactor/ui-copy",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/31638cbccb2e931f77807cdf99d023e901da861e",
-      "at": "2026-11-28T22:00:58Z"
+      "message": "refactor(conversation): finish the search rename and list the mark in…",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/6df7af28cbb5728acc8926381954a66532b32e37",
+      "at": "2026-11-29T11:50:39Z"
     }
   ]
 }
