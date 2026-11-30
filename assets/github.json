@@ -1,10 +1,10 @@
 {
   "totals": {
-    "contributions": 10934,
-    "commits": 9662,
+    "contributions": 10905,
+    "commits": 9637,
     "pullRequests": 621,
     "issues": 397,
-    "repos": 94
+    "repos": 92
   },
   "calendar": {
     "start": "2025-11-30",
@@ -373,16 +373,31 @@
       61,
       67,
       117,
-      15
+      37,
+      4
     ]
   },
   "recent": [
     {
       "name": "redstone-md/mosh-flutter",
       "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-11-29T17:18:39Z",
+      "pushedAt": "2026-11-30T00:03:45Z",
       "language": "Rust",
       "color": "#dea584"
+    },
+    {
+      "name": "redstone-md/veil",
+      "url": "https://github.com/redstone-md/veil",
+      "pushedAt": "2026-11-29T23:47:27Z",
+      "language": "Go",
+      "color": "#00ADD8"
+    },
+    {
+      "name": "Rxflex/host.pink",
+      "url": "https://github.com/Rxflex/host.pink",
+      "pushedAt": "2026-11-29T21:01:56Z",
+      "language": "TypeScript",
+      "color": "#3178c6"
     },
     {
       "name": "redstone-md/Muse",
@@ -392,32 +407,18 @@
       "color": "#dea584"
     },
     {
-      "name": "Rxflex/host.pink",
-      "url": "https://github.com/Rxflex/host.pink",
-      "pushedAt": "2026-11-29T11:44:32Z",
-      "language": "TypeScript",
-      "color": "#3178c6"
-    },
-    {
       "name": "Rxflex/BedolagaBD",
       "url": "https://github.com/Rxflex/BedolagaBD",
       "pushedAt": "2026-11-29T04:36:36Z",
       "language": "Python",
       "color": "#3572A5"
-    },
-    {
-      "name": "redstone-md/moss",
-      "url": "https://github.com/redstone-md/moss",
-      "pushedAt": "2026-11-28T05:31:48Z",
-      "language": "Go",
-      "color": "#00ADD8"
     }
   ],
   "hours": {
     "timeZone": "CET",
     "counts": [
-      569,
-      523,
+      571,
+      524,
       531,
       494,
       531,
@@ -430,54 +431,54 @@
       139,
       117,
       140,
-      243,
-      288,
+      246,
+      289,
       371,
-      459,
-      437,
-      514,
+      463,
+      438,
+      518,
       571,
-      528,
-      640,
-      661
+      532,
+      643,
+      662
     ]
   },
   "commits": [
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #219 from redstone-md/fix/redesign-tails",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/e0546f9da72c32939a7a521504e0c47285057232",
-      "at": "2026-11-29T12:55:31Z"
+      "message": "Merge pull request #223 from redstone-md/fix/pending-invites",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/72f879ddcf4aa9aefe521832362d561c6d7fe9ff",
+      "at": "2026-11-30T00:03:43Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(l10n): say a relayed chat goes through a relay, and tell the mock…",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/28bd94cfc21cba56c1e579a5fe5eb8b1ccf56ffa",
-      "at": "2026-11-29T12:54:27Z"
+      "message": "fix(invites): show the chat at once when Delete finds it already used",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/ce9cc14ebec8d3856b51019bc82eb500e6672ac9",
+      "at": "2026-11-29T23:44:53Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "feat(shell): keep the title bar's mark saffron in both themes (MOSH-141)",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/01772e511206ea6ca6eb5c197b3b4e3acf71bd2c",
-      "at": "2026-11-29T12:30:39Z"
+      "message": "refactor(invites): one teardown path and an honest used-invitation re…",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/fa0a9705706f302e2b48f9931fad1674dc4d1c9f",
+      "at": "2026-11-29T23:03:20Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "refactor(conversation): make the header's search one of its actions",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/8bf7ec4c37527965b8fc8d9cb3056b07add5350f",
-      "at": "2026-11-29T12:13:20Z"
+      "message": "fix(invites): newest saved invitation first, delete, and the full link",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/cb75c829f74a49c889787a8671f35d89768707a6",
+      "at": "2026-11-29T22:54:41Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "test(conversation): hold a rename note in the line it fits at 390 px",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/fb0342690309a82950d6e044298ef1b01ba1214a",
-      "at": "2026-11-29T11:55:40Z"
+      "message": "chore(release): prepare 0.30.0",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/547869c31cb5852282367d309d99427b6164583c",
+      "at": "2026-11-29T21:40:40Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "refactor(conversation): finish the search rename and list the mark in…",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/6df7af28cbb5728acc8926381954a66532b32e37",
-      "at": "2026-11-29T11:50:39Z"
+      "message": "Merge pull request #222 from redstone-md/fix/group-departure-tails",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/ca4dd281361ac93ece3ecf8109bdc954f2fbafc7",
+      "at": "2026-11-29T21:35:37Z"
     }
   ]
 }
