@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 11365,
-    "commits": 10075,
-    "pullRequests": 643,
+    "contributions": 11527,
+    "commits": 10223,
+    "pullRequests": 657,
     "issues": 397,
     "repos": 94
   },
@@ -376,52 +376,53 @@
       37,
       141,
       308,
-      15
+      151,
+      26
     ]
   },
   "recent": [
+    {
+      "name": "redstone-md/mosh-flutter",
+      "url": "https://github.com/redstone-md/mosh-flutter",
+      "pushedAt": "2026-12-03T01:59:00Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
+      "name": "redstone-md/MossSpore",
+      "url": "https://github.com/redstone-md/MossSpore",
+      "pushedAt": "2026-12-03T00:45:11Z",
+      "language": "Go",
+      "color": "#00ADD8"
+    },
+    {
+      "name": "redstone-md/tessera",
+      "url": "https://github.com/redstone-md/tessera",
+      "pushedAt": "2026-12-02T23:45:53Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
+      "name": "redstone-md/moss",
+      "url": "https://github.com/redstone-md/moss",
+      "pushedAt": "2026-12-02T19:46:49Z",
+      "language": "Go",
+      "color": "#00ADD8"
+    },
     {
       "name": "Rxflex/BedolagaBD",
       "url": "https://github.com/Rxflex/BedolagaBD",
       "pushedAt": "2026-12-02T02:38:27Z",
       "language": "Python",
       "color": "#3572A5"
-    },
-    {
-      "name": "redstone-md/tessera",
-      "url": "https://github.com/redstone-md/tessera",
-      "pushedAt": "2026-12-02T00:36:38Z",
-      "language": "Rust",
-      "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/mosh-flutter",
-      "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-02T00:22:22Z",
-      "language": "Rust",
-      "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/shield",
-      "url": "https://github.com/redstone-md/shield",
-      "pushedAt": "2026-12-01T22:42:51Z",
-      "language": "Go",
-      "color": "#00ADD8"
-    },
-    {
-      "name": "redstone-md/RedShell",
-      "url": "https://github.com/redstone-md/RedShell",
-      "pushedAt": "2026-12-01T19:19:01Z",
-      "language": "Rust",
-      "color": "#dea584"
     }
   ],
   "hours": {
     "timeZone": "CET",
     "counts": [
-      612,
-      577,
-      557,
+      619,
+      589,
+      561,
       494,
       531,
       395,
@@ -432,55 +433,55 @@
       143,
       139,
       117,
-      143,
-      249,
-      334,
-      416,
-      502,
-      476,
-      525,
-      575,
-      542,
-      657,
-      772
+      144,
+      252,
+      337,
+      428,
+      507,
+      488,
+      539,
+      608,
+      557,
+      667,
+      789
     ]
   },
   "commits": [
     {
-      "repo": "redstone-md/tessera",
-      "message": "Merge pull request #12 from redstone-md/chore/release-0.4.0",
-      "url": "https://github.com/redstone-md/tessera/commit/5fdd7655f7a6b1c5eba517d86ca5feb8fad6366f",
-      "at": "2026-12-02T00:36:33Z"
-    },
-    {
-      "repo": "redstone-md/tessera",
-      "message": "chore: release 0.4.0",
-      "url": "https://github.com/redstone-md/tessera/commit/d58e8ebbd485dd881f437af36b1d9817bad94d7c",
-      "at": "2026-12-02T00:31:07Z"
-    },
-    {
-      "repo": "redstone-md/tessera",
-      "message": "Merge pull request #11 from redstone-md/feat/bars-page-options",
-      "url": "https://github.com/redstone-md/tessera/commit/003586450cc3073bda844e021d90bfdee81d715e",
-      "at": "2026-12-02T00:29:07Z"
-    },
-    {
-      "repo": "redstone-md/tessera",
-      "message": "fix(bars): add a bar only where it keeps clear on all its displays",
-      "url": "https://github.com/redstone-md/tessera/commit/b435fc5dc2edd6299f83eb2a2f544ad569390244",
-      "at": "2026-12-02T00:24:42Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "chore(release): prepare 0.31.0",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/438ea4f25e76844d843e061c2ec95b912f2c9934",
+      "at": "2026-12-03T01:58:52Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #232 from redstone-md/test/core-keystore-order",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/107531f97aa89425f327e43b9276fe9eecace19a",
-      "at": "2026-12-02T00:22:18Z"
+      "message": "Merge pull request #234 from redstone-md/feat/contact-request-background",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/da7ffce4183bc6b793ee04320306f2d7fd8a0b2a",
+      "at": "2026-12-03T01:58:23Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #231 from redstone-md/fix/ui-leftovers",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/02f7810ec5fb475efc7a8db06661fc5943760265",
-      "at": "2026-12-02T00:22:14Z"
+      "message": "fix(contact): an accepted request drops its unshown background alert",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/fb1eabba967d0ac8dea9650fa88a5b4ececff833",
+      "at": "2026-12-03T01:37:52Z"
+    },
+    {
+      "repo": "redstone-md/mosh-flutter",
+      "message": "feat(contact): a message request alerts on Android in the background",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/168baa918dcc52773ec62495c2fe3c1c24d78949",
+      "at": "2026-12-03T01:06:41Z"
+    },
+    {
+      "repo": "redstone-md/mosh-flutter",
+      "message": "Merge pull request #233 from redstone-md/feat/contact-address",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/e839ff07aa0859973ba2fcfcf7c87f2d8f370967",
+      "at": "2026-12-03T00:45:20Z"
+    },
+    {
+      "repo": "redstone-md/mosh-flutter",
+      "message": "docs(core): the pinned cores say a test run's own core replaces them",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/084848ea497b965f60b077a3f0cc38babb29d9b1",
+      "at": "2026-12-03T00:24:46Z"
     }
   ]
 }
