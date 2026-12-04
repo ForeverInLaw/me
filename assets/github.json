@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 11771,
-    "commits": 10444,
-    "pullRequests": 680,
+    "contributions": 11952,
+    "commits": 10624,
+    "pullRequests": 681,
     "issues": 397,
     "repos": 95
   },
@@ -378,42 +378,42 @@
       308,
       151,
       197,
-      73
+      254
     ]
   },
   "recent": [
     {
+      "name": "redstone-md/shield",
+      "url": "https://github.com/redstone-md/shield",
+      "pushedAt": "2026-12-04T22:23:36Z",
+      "language": "Go",
+      "color": "#00ADD8"
+    },
+    {
+      "name": "redstone-md/mosh-flutter",
+      "url": "https://github.com/redstone-md/mosh-flutter",
+      "pushedAt": "2026-12-04T22:20:49Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
       "name": "redstone-md/veil",
       "url": "https://github.com/redstone-md/veil",
-      "pushedAt": "2026-12-04T14:42:58Z",
+      "pushedAt": "2026-12-04T20:50:07Z",
       "language": "Go",
       "color": "#00ADD8"
     },
     {
       "name": "redstone-md/RedShell",
       "url": "https://github.com/redstone-md/RedShell",
-      "pushedAt": "2026-12-04T14:38:24Z",
+      "pushedAt": "2026-12-04T20:27:38Z",
       "language": "Rust",
       "color": "#dea584"
     },
     {
-      "name": "redstone-md/mosh-flutter",
-      "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-03T23:51:20Z",
-      "language": "Rust",
-      "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/relic",
-      "url": "https://github.com/redstone-md/relic",
-      "pushedAt": "2026-12-03T09:17:44Z",
-      "language": "Rust",
-      "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/MossSpore",
-      "url": "https://github.com/redstone-md/MossSpore",
-      "pushedAt": "2026-12-03T00:45:11Z",
+      "name": "redstone-md/moss",
+      "url": "https://github.com/redstone-md/moss",
+      "pushedAt": "2026-12-04T19:02:02Z",
       "language": "Go",
       "color": "#00ADD8"
     }
@@ -433,14 +433,14 @@
       139,
       143,
       139,
-      117,
-      157,
-      285,
-      344,
-      428,
-      507,
-      495,
-      575,
+      120,
+      182,
+      330,
+      363,
+      451,
+      535,
+      529,
+      578,
       631,
       563,
       669,
@@ -449,40 +449,40 @@
   },
   "commits": [
     {
-      "repo": "redstone-md/veil",
-      "message": "Merge pull request #15 from redstone-md/release/v0.2.1",
-      "url": "https://github.com/redstone-md/veil/commit/41ed5e60672e93c6dad28a21b5bddf0510fdcd44",
-      "at": "2026-12-04T14:42:34Z"
+      "repo": "redstone-md/RedShell",
+      "message": "ci: run the release askpass test with windows' own openssh too",
+      "url": "https://github.com/redstone-md/RedShell/commit/3dd89d4f85f81f297d2ea6e3f0f815ff70347292",
+      "at": "2026-12-04T18:46:15Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "release: v0.2.1",
-      "url": "https://github.com/redstone-md/veil/commit/a544e67ae6776b63447bb968e6f9c72d668d7683",
-      "at": "2026-12-04T14:42:27Z"
+      "repo": "redstone-md/RedShell",
+      "message": "docs: say where the familiar patterns in the visual contract come from",
+      "url": "https://github.com/redstone-md/RedShell/commit/1f306af93b644292d98fbd5922c492c41873cc09",
+      "at": "2026-12-04T18:12:02Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "Merge pull request #14 from redstone-md/fix/admin-share-links",
-      "url": "https://github.com/redstone-md/veil/commit/4d930f8334256be70f3aa21617d3b6003a28777b",
-      "at": "2026-12-04T14:42:10Z"
+      "repo": "redstone-md/RedShell",
+      "message": "ci: test askpass with the windows release exe, which is a gui program",
+      "url": "https://github.com/redstone-md/RedShell/commit/3d765b3e351acc7079e886e567ffdf8a7e1b9f74",
+      "at": "2026-12-04T18:11:48Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "fix(admin): leave wildcard listen addresses out of share links",
-      "url": "https://github.com/redstone-md/veil/commit/6762fd6b23401cd41ebd11e17631574aa3eeeafc",
-      "at": "2026-12-04T14:41:10Z"
+      "repo": "redstone-md/RedShell",
+      "message": "web: e2e approves a pairing with a passkey once the last confirmation…",
+      "url": "https://github.com/redstone-md/RedShell/commit/ce260558784ed4e0a6f8bfcc651b8d4f675985d6",
+      "at": "2026-12-04T17:52:29Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "fix(admin): keep an issued link on screen and rotate a key once per c…",
-      "url": "https://github.com/redstone-md/veil/commit/7bd7efb476ac5129177a5e71e02c6efe5bbf8284",
-      "at": "2026-12-04T14:41:09Z"
+      "repo": "redstone-md/RedShell",
+      "message": "docs: Confirm it's you in RedShell Remote's contract and the changelog",
+      "url": "https://github.com/redstone-md/RedShell/commit/b27d2ef9820e5f357eb3301f9f34c529000d6fb6",
+      "at": "2026-12-04T17:46:32Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "docs(changelog): note the admin share-link fix",
-      "url": "https://github.com/redstone-md/veil/commit/b1a8114981ca7ca88550a6ae21fd5258934fd98a",
-      "at": "2026-12-04T14:27:55Z"
+      "repo": "redstone-md/RedShell",
+      "message": "web: screenshot the pairing warning and Confirm it's you",
+      "url": "https://github.com/redstone-md/RedShell/commit/3a2e8fa0c7d52bc2f90e5e8b06ebe9a357ce5780",
+      "at": "2026-12-04T17:46:32Z"
     }
   ]
 }
