@@ -1,10 +1,10 @@
 {
   "totals": {
-    "contributions": 11527,
-    "commits": 10223,
-    "pullRequests": 657,
+    "contributions": 11666,
+    "commits": 10345,
+    "pullRequests": 674,
     "issues": 397,
-    "repos": 94
+    "repos": 95
   },
   "calendar": {
     "start": "2025-11-30",
@@ -377,14 +377,29 @@
       141,
       308,
       151,
-      26
+      150,
+      15
     ]
   },
   "recent": [
     {
+      "name": "redstone-md/veil",
+      "url": "https://github.com/redstone-md/veil",
+      "pushedAt": "2026-12-04T02:21:21Z",
+      "language": "Go",
+      "color": "#00ADD8"
+    },
+    {
       "name": "redstone-md/mosh-flutter",
       "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-03T01:59:00Z",
+      "pushedAt": "2026-12-03T23:51:20Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
+      "name": "redstone-md/relic",
+      "url": "https://github.com/redstone-md/relic",
+      "pushedAt": "2026-12-03T09:17:44Z",
       "language": "Rust",
       "color": "#dea584"
     },
@@ -401,29 +416,15 @@
       "pushedAt": "2026-12-02T23:45:53Z",
       "language": "Rust",
       "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/moss",
-      "url": "https://github.com/redstone-md/moss",
-      "pushedAt": "2026-12-02T19:46:49Z",
-      "language": "Go",
-      "color": "#00ADD8"
-    },
-    {
-      "name": "Rxflex/BedolagaBD",
-      "url": "https://github.com/Rxflex/BedolagaBD",
-      "pushedAt": "2026-12-02T02:38:27Z",
-      "language": "Python",
-      "color": "#3572A5"
     }
   ],
   "hours": {
     "timeZone": "CET",
     "counts": [
-      619,
+      628,
       589,
-      561,
-      494,
+      562,
+      495,
       531,
       395,
       317,
@@ -433,55 +434,55 @@
       143,
       139,
       117,
-      144,
-      252,
+      152,
+      281,
       337,
       428,
       507,
-      488,
-      539,
-      608,
-      557,
-      667,
+      495,
+      575,
+      631,
+      563,
+      669,
       789
     ]
   },
   "commits": [
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "chore(release): prepare 0.31.0",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/438ea4f25e76844d843e061c2ec95b912f2c9934",
-      "at": "2026-12-03T01:58:52Z"
+      "repo": "redstone-md/veil",
+      "message": "Merge pull request #9 from redstone-md/fix/show-config-yaml",
+      "url": "https://github.com/redstone-md/veil/commit/d40fe88c033cb7c7a3a79cf2d79d881a0b66d4fe",
+      "at": "2026-12-04T01:26:02Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #234 from redstone-md/feat/contact-request-background",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/da7ffce4183bc6b793ee04320306f2d7fd8a0b2a",
-      "at": "2026-12-03T01:58:23Z"
+      "message": "chore(release): prepare 0.32.1",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/b1cb9cd3354761dd1f94997a257ccdf2553bbfa7",
+      "at": "2026-12-03T23:51:16Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(contact): an accepted request drops its unshown background alert",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/fb1eabba967d0ac8dea9650fa88a5b4ececff833",
-      "at": "2026-12-03T01:37:52Z"
+      "message": "Merge pull request #241 from redstone-md/fix/background-after-stop",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/d38b4209e25aae97c1acc8599f108dd15a1199a0",
+      "at": "2026-12-03T23:50:47Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "feat(contact): a message request alerts on Android in the background",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/168baa918dcc52773ec62495c2fe3c1c24d78949",
-      "at": "2026-12-03T01:06:41Z"
+      "message": "Merge pull request #240 from redstone-md/fix/deep-link-router",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/2b633282a9819691cdc8a955810fe7d5e7c0454b",
+      "at": "2026-12-03T23:50:43Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #233 from redstone-md/feat/contact-address",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/e839ff07aa0859973ba2fcfcf7c87f2d8f370967",
-      "at": "2026-12-03T00:45:20Z"
+      "message": "test(deeplink): the Android flag is checked on MainActivity, where Fl…",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/6835c6d9c47e4bc538cd1eef2128d6b553244317",
+      "at": "2026-12-03T23:39:29Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "docs(core): the pinned cores say a test run's own core replaces them",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/084848ea497b965f60b077a3f0cc38babb29d9b1",
-      "at": "2026-12-03T00:24:46Z"
+      "message": "fix(core): a node built suspended no longer keeps background work down",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/184186647c24006f7f458a0b721d04919861f55c",
+      "at": "2026-12-03T23:38:52Z"
     }
   ]
 }
