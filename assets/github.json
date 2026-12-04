@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 11666,
-    "commits": 10345,
-    "pullRequests": 674,
+    "contributions": 11771,
+    "commits": 10444,
+    "pullRequests": 680,
     "issues": 397,
     "repos": 95
   },
@@ -377,17 +377,24 @@
       141,
       308,
       151,
-      150,
-      15
+      197,
+      73
     ]
   },
   "recent": [
     {
       "name": "redstone-md/veil",
       "url": "https://github.com/redstone-md/veil",
-      "pushedAt": "2026-12-04T02:21:21Z",
+      "pushedAt": "2026-12-04T14:42:58Z",
       "language": "Go",
       "color": "#00ADD8"
+    },
+    {
+      "name": "redstone-md/RedShell",
+      "url": "https://github.com/redstone-md/RedShell",
+      "pushedAt": "2026-12-04T14:38:24Z",
+      "language": "Rust",
+      "color": "#dea584"
     },
     {
       "name": "redstone-md/mosh-flutter",
@@ -409,22 +416,15 @@
       "pushedAt": "2026-12-03T00:45:11Z",
       "language": "Go",
       "color": "#00ADD8"
-    },
-    {
-      "name": "redstone-md/tessera",
-      "url": "https://github.com/redstone-md/tessera",
-      "pushedAt": "2026-12-02T23:45:53Z",
-      "language": "Rust",
-      "color": "#dea584"
     }
   ],
   "hours": {
     "timeZone": "CET",
     "counts": [
-      628,
-      589,
-      562,
-      495,
+      641,
+      604,
+      567,
+      500,
       531,
       395,
       317,
@@ -434,9 +434,9 @@
       143,
       139,
       117,
-      152,
-      281,
-      337,
+      157,
+      285,
+      344,
       428,
       507,
       495,
@@ -444,45 +444,45 @@
       631,
       563,
       669,
-      789
+      836
     ]
   },
   "commits": [
     {
       "repo": "redstone-md/veil",
-      "message": "Merge pull request #9 from redstone-md/fix/show-config-yaml",
-      "url": "https://github.com/redstone-md/veil/commit/d40fe88c033cb7c7a3a79cf2d79d881a0b66d4fe",
-      "at": "2026-12-04T01:26:02Z"
+      "message": "Merge pull request #15 from redstone-md/release/v0.2.1",
+      "url": "https://github.com/redstone-md/veil/commit/41ed5e60672e93c6dad28a21b5bddf0510fdcd44",
+      "at": "2026-12-04T14:42:34Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "chore(release): prepare 0.32.1",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/b1cb9cd3354761dd1f94997a257ccdf2553bbfa7",
-      "at": "2026-12-03T23:51:16Z"
+      "repo": "redstone-md/veil",
+      "message": "release: v0.2.1",
+      "url": "https://github.com/redstone-md/veil/commit/a544e67ae6776b63447bb968e6f9c72d668d7683",
+      "at": "2026-12-04T14:42:27Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #241 from redstone-md/fix/background-after-stop",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/d38b4209e25aae97c1acc8599f108dd15a1199a0",
-      "at": "2026-12-03T23:50:47Z"
+      "repo": "redstone-md/veil",
+      "message": "Merge pull request #14 from redstone-md/fix/admin-share-links",
+      "url": "https://github.com/redstone-md/veil/commit/4d930f8334256be70f3aa21617d3b6003a28777b",
+      "at": "2026-12-04T14:42:10Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #240 from redstone-md/fix/deep-link-router",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/2b633282a9819691cdc8a955810fe7d5e7c0454b",
-      "at": "2026-12-03T23:50:43Z"
+      "repo": "redstone-md/veil",
+      "message": "fix(admin): leave wildcard listen addresses out of share links",
+      "url": "https://github.com/redstone-md/veil/commit/6762fd6b23401cd41ebd11e17631574aa3eeeafc",
+      "at": "2026-12-04T14:41:10Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "test(deeplink): the Android flag is checked on MainActivity, where Fl…",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/6835c6d9c47e4bc538cd1eef2128d6b553244317",
-      "at": "2026-12-03T23:39:29Z"
+      "repo": "redstone-md/veil",
+      "message": "fix(admin): keep an issued link on screen and rotate a key once per c…",
+      "url": "https://github.com/redstone-md/veil/commit/7bd7efb476ac5129177a5e71e02c6efe5bbf8284",
+      "at": "2026-12-04T14:41:09Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "fix(core): a node built suspended no longer keeps background work down",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/184186647c24006f7f458a0b721d04919861f55c",
-      "at": "2026-12-03T23:38:52Z"
+      "repo": "redstone-md/veil",
+      "message": "docs(changelog): note the admin share-link fix",
+      "url": "https://github.com/redstone-md/veil/commit/b1a8114981ca7ca88550a6ae21fd5258934fd98a",
+      "at": "2026-12-04T14:27:55Z"
     }
   ]
 }
