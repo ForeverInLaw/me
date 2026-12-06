@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 12113,
-    "commits": 10783,
-    "pullRequests": 683,
+    "contributions": 12465,
+    "commits": 11126,
+    "pullRequests": 692,
     "issues": 397,
     "repos": 95
   },
@@ -371,30 +371,37 @@
       308,
       151,
       197,
-      353,
-      59,
-      3
+      399,
+      219,
+      149
     ]
   },
   "recent": [
     {
-      "name": "redstone-md/veil",
-      "url": "https://github.com/redstone-md/veil",
-      "pushedAt": "2026-12-05T23:54:05Z",
-      "language": "Go",
-      "color": "#00ADD8"
-    },
-    {
       "name": "redstone-md/mosh-flutter",
       "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-05T23:49:53Z",
+      "pushedAt": "2026-12-06T06:33:19Z",
       "language": "Rust",
       "color": "#dea584"
     },
     {
+      "name": "redstone-md/MossSpore",
+      "url": "https://github.com/redstone-md/MossSpore",
+      "pushedAt": "2026-12-06T02:29:04Z",
+      "language": "Go",
+      "color": "#00ADD8"
+    },
+    {
+      "name": "redstone-md/veil",
+      "url": "https://github.com/redstone-md/veil",
+      "pushedAt": "2026-12-06T02:11:46Z",
+      "language": "Go",
+      "color": "#00ADD8"
+    },
+    {
       "name": "redstone-md/moss",
       "url": "https://github.com/redstone-md/moss",
-      "pushedAt": "2026-12-05T23:42:54Z",
+      "pushedAt": "2026-12-06T02:08:49Z",
       "language": "Go",
       "color": "#00ADD8"
     },
@@ -404,80 +411,73 @@
       "pushedAt": "2026-12-05T01:33:31Z",
       "language": "Rust",
       "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/shield",
-      "url": "https://github.com/redstone-md/shield",
-      "pushedAt": "2026-12-04T22:23:36Z",
-      "language": "Go",
-      "color": "#00ADD8"
     }
   ],
   "hours": {
     "timeZone": "CET",
     "counts": [
-      644,
-      607,
-      571,
-      512,
-      531,
-      395,
-      317,
-      277,
-      183,
-      139,
-      143,
-      139,
-      119,
-      181,
-      332,
-      363,
-      474,
-      554,
-      567,
+      712,
+      647,
+      626,
+      545,
+      538,
+      409,
+      327,
+      289,
+      186,
+      147,
+      153,
+      146,
+      120,
+      185,
+      336,
+      366,
+      478,
+      559,
       581,
-      656,
-      557,
-      677,
-      848
+      588,
+      666,
+      569,
+      681,
+      856
     ]
   },
   "commits": [
     {
-      "repo": "redstone-md/veil",
-      "message": "Merge pull request #16 from redstone-md/feat/mobile-observability",
-      "url": "https://github.com/redstone-md/veil/commit/a4636c47bb7eaac557d27c070ff7551f15f91db1",
-      "at": "2026-12-05T22:55:22Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "Merge pull request #242 from redstone-md/feat/anonymity",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/0daf5f93e779485fdc2da3833428cc1944368197",
+      "at": "2026-12-06T06:33:17Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "docs(changelog): note the fixes from the pre-merge review",
-      "url": "https://github.com/redstone-md/veil/commit/b971e3a966f55e0b75f7b724605195ada00df1d2",
-      "at": "2026-12-05T22:46:53Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "chore(bridge): regenerate bindings for the private settings update",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/47310528d9f0d7dc8cd01553f088a6d8fd8e91f0",
+      "at": "2026-12-06T05:23:19Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "fix(android): reconnect Always-on VPN with the last connect's server …",
-      "url": "https://github.com/redstone-md/veil/commit/e644b3105f72879813bd3ed08bb4cb3425f61cc2",
-      "at": "2026-12-05T22:46:53Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "fix(core): a contact route turns away streams past its limit",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/cea64b6288610492396cf8fe9d0320abd9fa7c75",
+      "at": "2026-12-06T05:01:49Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "fix(ios): read the tunnel's metrics at launch without asking for VPN …",
-      "url": "https://github.com/redstone-md/veil/commit/7e03961dd663974327d9a0f3453cf0c7b0aa5aa3",
-      "at": "2026-12-05T22:46:53Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "fix(core): a room never joins Moss after a trust change took it off",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/8bd1a430297c64bf1b67f0ca63dc2473ee739e78",
+      "at": "2026-12-06T05:01:49Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "fix(core): print a share link only with the user's key inline",
-      "url": "https://github.com/redstone-md/veil/commit/004119a1b081e0eb7f75d6d8aed8b4a63db9bd63",
-      "at": "2026-12-05T22:46:52Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "fix(core): always anonymous turned on mid-call takes back a direct call",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/f4834fdf0f7d32aaa3acaf31e1eeb76e516e67cd",
+      "at": "2026-12-06T05:01:49Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "fix(core): end a handshake the server never answers once the session …",
-      "url": "https://github.com/redstone-md/veil/commit/986de5327ad7755b1b1cfb07429776ce52a8f21f",
-      "at": "2026-12-05T22:46:52Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "fix(core): two anonymity settings changed at once both stay",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/70ee1fb0f7351d630a7472520becd501435907cc",
+      "at": "2026-12-06T05:01:49Z"
     }
   ]
 }
