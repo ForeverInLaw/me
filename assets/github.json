@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 12480,
-    "commits": 11137,
-    "pullRequests": 697,
+    "contributions": 12568,
+    "commits": 11223,
+    "pullRequests": 699,
     "issues": 397,
     "repos": 95
   },
@@ -373,11 +373,18 @@
       198,
       399,
       219,
-      183,
-      0
+      219,
+      52
     ]
   },
   "recent": [
+    {
+      "name": "redstone-md/veil",
+      "url": "https://github.com/redstone-md/veil",
+      "pushedAt": "2026-12-07T01:56:34Z",
+      "language": "Go",
+      "color": "#00ADD8"
+    },
     {
       "name": "Rxflex/BedolagaBD",
       "url": "https://github.com/Rxflex/BedolagaBD",
@@ -391,13 +398,6 @@
       "pushedAt": "2026-12-06T21:32:50Z",
       "language": "Rust",
       "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/veil",
-      "url": "https://github.com/redstone-md/veil",
-      "pushedAt": "2026-12-06T18:16:37Z",
-      "language": "Go",
-      "color": "#00ADD8"
     },
     {
       "name": "redstone-md/tessera",
@@ -417,9 +417,9 @@
   "hours": {
     "timeZone": "CET",
     "counts": [
-      713,
-      647,
-      626,
+      734,
+      652,
+      650,
       545,
       538,
       409,
@@ -436,49 +436,49 @@
       484,
       566,
       586,
-      592,
-      669,
-      571,
-      681,
-      856
+      593,
+      689,
+      578,
+      685,
+      860
     ]
   },
   "commits": [
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "chore(release): prepare 0.33.0",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/6fc74401765fb865d35e7a8a5611f19aa9230d00",
-      "at": "2026-12-06T20:43:55Z"
+      "repo": "redstone-md/veil",
+      "message": "Merge pull request #23 from redstone-md/release/v0.4.0",
+      "url": "https://github.com/redstone-md/veil/commit/2a2c66e92a6d232e7e8d9392aee123ad5b4b8cdd",
+      "at": "2026-12-07T01:56:30Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #246 from redstone-md/fix/group-secret-signers",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/5c5e046b2cfb04afae8514723a2ab96eaff9b648",
-      "at": "2026-12-06T20:04:31Z"
+      "repo": "redstone-md/veil",
+      "message": "release: v0.4.0",
+      "url": "https://github.com/redstone-md/veil/commit/b33f0c50896371b8a98c5fc31f5b2cf99a1bfe99",
+      "at": "2026-12-07T01:49:33Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "fix(core): a replay saved by an older build drops its sealed secret",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/caf7ad944d13d459af0145681d761df5e67b11a3",
-      "at": "2026-12-06T19:18:08Z"
+      "repo": "redstone-md/veil",
+      "message": "docs: describe the installer's join token as it ships",
+      "url": "https://github.com/redstone-md/veil/commit/ed75bfc36c2d6b64455d23822b244bf80c47aefd",
+      "at": "2026-12-07T01:49:29Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "fix(core): a member refuses a group secret drawn after its epoch",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/1a23a77b3671564c7ac7c4c4a382f86505383044",
-      "at": "2026-12-06T19:18:08Z"
+      "repo": "redstone-md/veil",
+      "message": "chore(route): refresh the Russian networks list",
+      "url": "https://github.com/redstone-md/veil/commit/a054d33c92f57732e7a905ff57f6d3a9c190de9d",
+      "at": "2026-12-07T01:49:28Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #244 from redstone-md/fix/call-anonymous-midcall",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/79944d2941ab8fa5ba7a77fbc814c4bcb5972e96",
-      "at": "2026-12-06T19:10:27Z"
+      "repo": "redstone-md/veil",
+      "message": "Merge pull request #22 from redstone-md/feat/panel",
+      "url": "https://github.com/redstone-md/veil/commit/036c2847c4b8a02dc30b5ac2f222dcc09ca3c95f",
+      "at": "2026-12-07T01:48:59Z"
     },
     {
-      "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #245 from redstone-md/fix/linked-chat-join",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/67cea5b58b96da54fa7eeb4188b3d9a07ecefd9d",
-      "at": "2026-12-06T18:53:38Z"
+      "repo": "redstone-md/veil",
+      "message": "fix(node): drop a credential-less replica's users when it joins a panel",
+      "url": "https://github.com/redstone-md/veil/commit/dfaeec478ac56460b279561eb0637b38a6f3d531",
+      "at": "2026-12-07T01:41:51Z"
     }
   ]
 }
