@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 12477,
-    "commits": 11132,
-    "pullRequests": 698,
+    "contributions": 12480,
+    "commits": 11137,
+    "pullRequests": 697,
     "issues": 397,
     "repos": 95
   },
@@ -373,23 +373,31 @@
       198,
       399,
       219,
-      160
+      183,
+      0
     ]
   },
   "recent": [
     {
-      "name": "redstone-md/veil",
-      "url": "https://github.com/redstone-md/veil",
-      "pushedAt": "2026-12-06T17:57:55Z",
-      "language": "Go",
-      "color": "#00ADD8"
+      "name": "Rxflex/BedolagaBD",
+      "url": "https://github.com/Rxflex/BedolagaBD",
+      "pushedAt": "2026-12-06T22:01:22Z",
+      "language": "Python",
+      "color": "#3572A5"
     },
     {
       "name": "redstone-md/mosh-flutter",
       "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-06T17:44:36Z",
+      "pushedAt": "2026-12-06T21:32:50Z",
       "language": "Rust",
       "color": "#dea584"
+    },
+    {
+      "name": "redstone-md/veil",
+      "url": "https://github.com/redstone-md/veil",
+      "pushedAt": "2026-12-06T18:16:37Z",
+      "language": "Go",
+      "color": "#00ADD8"
     },
     {
       "name": "redstone-md/tessera",
@@ -402,13 +410,6 @@
       "name": "redstone-md/MossSpore",
       "url": "https://github.com/redstone-md/MossSpore",
       "pushedAt": "2026-12-06T02:29:04Z",
-      "language": "Go",
-      "color": "#00ADD8"
-    },
-    {
-      "name": "redstone-md/moss",
-      "url": "https://github.com/redstone-md/moss",
-      "pushedAt": "2026-12-06T02:08:49Z",
       "language": "Go",
       "color": "#00ADD8"
     }
@@ -432,12 +433,12 @@
       185,
       336,
       366,
-      482,
-      560,
-      581,
-      588,
-      666,
-      569,
+      484,
+      566,
+      586,
+      592,
+      669,
+      571,
       681,
       856
     ]
@@ -445,39 +446,39 @@
   "commits": [
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #243 from redstone-md/fix/ios-libc-cap",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/34bb925ddb20d4dd555e467134207be1204c027d",
-      "at": "2026-12-06T16:06:53Z"
-    },
-    {
-      "repo": "redstone-md/tessera",
-      "message": "Merge pull request #20 from redstone-md/chore/release-0.4.4",
-      "url": "https://github.com/redstone-md/tessera/commit/704cd8a88294a1f92efe363362e454f49b20f927",
-      "at": "2026-12-06T15:51:01Z"
-    },
-    {
-      "repo": "redstone-md/tessera",
-      "message": "chore: release 0.4.4",
-      "url": "https://github.com/redstone-md/tessera/commit/112bcd43222160af9046c6fe02a0349e5296ef3e",
-      "at": "2026-12-06T15:50:52Z"
-    },
-    {
-      "repo": "redstone-md/tessera",
-      "message": "Merge pull request #19 from redstone-md/fix/dock-closes-start-menu",
-      "url": "https://github.com/redstone-md/tessera/commit/8c47fbd6f37785dbbd39b6dc4d5eecfe2ea935eb",
-      "at": "2026-12-06T15:50:27Z"
+      "message": "chore(release): prepare 0.33.0",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/6fc74401765fb865d35e7a8a5611f19aa9230d00",
+      "at": "2026-12-06T20:43:55Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(core): cap libc below 0.2.190 so cargo update keeps iOS building",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/6c454b71886dda9d1ba6ed04d48a3dadc08996c9",
-      "at": "2026-12-06T15:42:25Z"
+      "message": "Merge pull request #246 from redstone-md/fix/group-secret-signers",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/5c5e046b2cfb04afae8514723a2ab96eaff9b648",
+      "at": "2026-12-06T20:04:31Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #242 from redstone-md/feat/anonymity",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/0daf5f93e779485fdc2da3833428cc1944368197",
-      "at": "2026-12-06T06:33:17Z"
+      "message": "fix(core): a replay saved by an older build drops its sealed secret",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/caf7ad944d13d459af0145681d761df5e67b11a3",
+      "at": "2026-12-06T19:18:08Z"
+    },
+    {
+      "repo": "redstone-md/mosh-flutter",
+      "message": "fix(core): a member refuses a group secret drawn after its epoch",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/1a23a77b3671564c7ac7c4c4a382f86505383044",
+      "at": "2026-12-06T19:18:08Z"
+    },
+    {
+      "repo": "redstone-md/mosh-flutter",
+      "message": "Merge pull request #244 from redstone-md/fix/call-anonymous-midcall",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/79944d2941ab8fa5ba7a77fbc814c4bcb5972e96",
+      "at": "2026-12-06T19:10:27Z"
+    },
+    {
+      "repo": "redstone-md/mosh-flutter",
+      "message": "Merge pull request #245 from redstone-md/fix/linked-chat-join",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/67cea5b58b96da54fa7eeb4188b3d9a07ecefd9d",
+      "at": "2026-12-06T18:53:38Z"
     }
   ]
 }
