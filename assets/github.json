@@ -1,10 +1,10 @@
 {
   "totals": {
-    "contributions": 12568,
-    "commits": 11223,
-    "pullRequests": 699,
+    "contributions": 12587,
+    "commits": 11236,
+    "pullRequests": 704,
     "issues": 397,
-    "repos": 95
+    "repos": 96
   },
   "calendar": {
     "start": "2025-12-07",
@@ -374,16 +374,23 @@
       399,
       219,
       219,
-      52
+      71
     ]
   },
   "recent": [
     {
       "name": "redstone-md/veil",
       "url": "https://github.com/redstone-md/veil",
-      "pushedAt": "2026-12-07T01:56:34Z",
+      "pushedAt": "2026-12-07T21:55:43Z",
       "language": "Go",
       "color": "#00ADD8"
+    },
+    {
+      "name": "ForeverInLaw/itsaplan",
+      "url": "https://github.com/ForeverInLaw/itsaplan",
+      "pushedAt": "2026-12-07T15:35:04Z",
+      "language": "TypeScript",
+      "color": "#3178c6"
     },
     {
       "name": "Rxflex/BedolagaBD",
@@ -405,13 +412,6 @@
       "pushedAt": "2026-12-06T15:51:16Z",
       "language": "Rust",
       "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/MossSpore",
-      "url": "https://github.com/redstone-md/MossSpore",
-      "pushedAt": "2026-12-06T02:29:04Z",
-      "language": "Go",
-      "color": "#00ADD8"
     }
   ],
   "hours": {
@@ -432,53 +432,53 @@
       120,
       185,
       336,
-      366,
+      370,
       484,
-      566,
-      586,
+      568,
+      587,
       593,
       689,
       578,
-      685,
+      691,
       860
     ]
   },
   "commits": [
     {
       "repo": "redstone-md/veil",
-      "message": "Merge pull request #23 from redstone-md/release/v0.4.0",
-      "url": "https://github.com/redstone-md/veil/commit/2a2c66e92a6d232e7e8d9392aee123ad5b4b8cdd",
-      "at": "2026-12-07T01:56:30Z"
+      "message": "Merge pull request #27 from redstone-md/release/v0.5.0",
+      "url": "https://github.com/redstone-md/veil/commit/a9c3510f220bce12e31eb91f5e7398f60466e617",
+      "at": "2026-12-07T21:55:34Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "release: v0.4.0",
-      "url": "https://github.com/redstone-md/veil/commit/b33f0c50896371b8a98c5fc31f5b2cf99a1bfe99",
-      "at": "2026-12-07T01:49:33Z"
+      "message": "release: v0.5.0",
+      "url": "https://github.com/redstone-md/veil/commit/79ebd87e1585808c51430d3a59d3e0c6ecbdeca1",
+      "at": "2026-12-07T21:55:08Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "docs: describe the installer's join token as it ships",
-      "url": "https://github.com/redstone-md/veil/commit/ed75bfc36c2d6b64455d23822b244bf80c47aefd",
-      "at": "2026-12-07T01:49:29Z"
+      "message": "Merge pull request #26 from redstone-md/fix/client-transport-fallback",
+      "url": "https://github.com/redstone-md/veil/commit/6183218e4666fedea28cd5cb0374dab51339d836",
+      "at": "2026-12-07T21:54:56Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "chore(route): refresh the Russian networks list",
-      "url": "https://github.com/redstone-md/veil/commit/a054d33c92f57732e7a905ff57f6d3a9c190de9d",
-      "at": "2026-12-07T01:49:28Z"
+      "message": "fix(desktop): read quoted transport types in YAML profiles",
+      "url": "https://github.com/redstone-md/veil/commit/0319183051e39c03db46caf53fd0a49bcbaa72fe",
+      "at": "2026-12-07T21:39:14Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "Merge pull request #22 from redstone-md/feat/panel",
-      "url": "https://github.com/redstone-md/veil/commit/036c2847c4b8a02dc30b5ac2f222dcc09ca3c95f",
-      "at": "2026-12-07T01:48:59Z"
+      "message": "fix(core): choosing a transport again starts from the profile's servers",
+      "url": "https://github.com/redstone-md/veil/commit/ca51acf4458f28fc7dd61f358e98a5aa4e4513bd",
+      "at": "2026-12-07T21:39:14Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "fix(node): drop a credential-less replica's users when it joins a panel",
-      "url": "https://github.com/redstone-md/veil/commit/dfaeec478ac56460b279561eb0637b38a6f3d531",
-      "at": "2026-12-07T01:41:51Z"
+      "message": "fix(bridge): hold back a silent transport on the link to the exit",
+      "url": "https://github.com/redstone-md/veil/commit/6d40c82f04d33466986c53817adcd78c9f197cc6",
+      "at": "2026-12-07T21:39:13Z"
     }
   ]
 }
