@@ -21,7 +21,7 @@ Not a freelancer portfolio. The page is a living personal space: the work list s
 ## Operating Context
 
 - Visitors arrive mostly from social bios and messenger links, often on a phone, often at night.
-- Live data: now-playing Spotify card served by a Cloudflare worker (`worker/`, proxied at `/api/now-playing`), playlists from `/api/playlists`, GitHub stats SVGs refreshed by a GitHub Action into `assets/`.
+- Live data: now-playing Spotify card served by a Cloudflare worker (`worker/`, proxied at `/api/now-playing`), playlists and GitHub stats refreshed by a GitHub Action into `assets/` (`scripts/playlists.mjs`, `scripts/github-stats.mjs`).
 - Static site built with Vite (vanilla JS modules in `js/modules/`, CSS in `css/`), deployed to `zaebal.dev` via CNAME.
 
 ## Capabilities and Constraints

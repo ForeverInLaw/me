@@ -305,12 +305,12 @@ export function attachPlaylistPeek(container, playlists) {
                 fill(playlist);
                 return place();
             });
-            shots.wipeTo(safeUrl(playlist.image), '', direction);
+            shots.wipeTo(playlist.image, '', direction);
         } else {
             gsap.set(parts.card, { clearProps: 'height' });
             fill(playlist);
             motion.grow(tile, place(), radius);
-            shots.reveal(safeUrl(playlist.image), '');
+            shots.reveal(playlist.image, '');
         }
         if (!calm) sockets.lift(index, !open);
         container.classList.add('is-peeking');

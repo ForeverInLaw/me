@@ -58,11 +58,21 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/github-stats.mjs
 
+      # Feeds the playlist row. Spotify being down must not hold back the
+      # stats: the script writes nothing unless it got everything, so a failed
+      # run just leaves the last good files in place.
+      - name: Fetch Spotify playlists
+        continue-on-error: true
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+        run: node scripts/playlists.mjs
+
       - name: Commit refreshed stats
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/*.svg assets/github.json
+          git add assets/*.svg assets/github.json assets/playlists.json assets/playlists
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

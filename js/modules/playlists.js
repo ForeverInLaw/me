@@ -1,11 +1,12 @@
-import { apiEndpoint, escapeHtml, fetchJson, safeUrl } from './remote.js';
+import { escapeHtml, fetchJson, safeUrl } from './remote.js';
 import { swapText } from './text-swap.js';
 import { attachPlaylistPeek } from './playlist-peek.js';
 
-const PLAYLISTS_API = apiEndpoint(
-    '/api/playlists',
-    'https://spotify-show-last-68db402e666c.herokuapp.com/api/playlists'
-);
+// Written every few hours by scripts/playlists.mjs, covers included: the page
+// reads its own files and asks Spotify for nothing. The names, descriptions
+// and links in it are still Spotify's words, so they are escaped like any
+// remote string; the cover paths are the script's own.
+const DATA_URL = 'assets/playlists.json';
 
 /**
  * Renders the playlists as a row of covers in the bio column. The covers are
@@ -25,14 +26,14 @@ export async function initPlaylists() {
     let playlists;
     const row = document.createElement('ul');
     try {
-        playlists = await fetchJson(PLAYLISTS_API);
+        playlists = await fetchJson(DATA_URL);
         row.innerHTML = playlists.map((playlist, index) => {
             const name = escapeHtml(playlist.name.trim());
             return `
             <li style="--i: ${index}">
                 <a class="playlist" href="${escapeHtml(safeUrl(playlist.url))}" target="_blank" rel="noopener noreferrer"
                     aria-label="${name}, ${escapeHtml(playlist.tracks)} tracks">
-                    <img src="${escapeHtml(safeUrl(playlist.image))}" alt="" decoding="async">
+                    <img src="${escapeHtml(playlist.image)}" alt="" decoding="async">
                 </a>
             </li>`;
         }).join('');
