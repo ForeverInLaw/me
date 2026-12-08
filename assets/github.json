@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 12588,
-    "commits": 11236,
-    "pullRequests": 705,
+    "contributions": 12726,
+    "commits": 11368,
+    "pullRequests": 711,
     "issues": 397,
     "repos": 96
   },
@@ -375,16 +375,30 @@
       219,
       219,
       71,
-      1
+      139
     ]
   },
   "recent": [
     {
       "name": "redstone-md/veil",
       "url": "https://github.com/redstone-md/veil",
-      "pushedAt": "2026-12-08T06:17:25Z",
+      "pushedAt": "2026-12-08T21:24:38Z",
       "language": "Go",
       "color": "#00ADD8"
+    },
+    {
+      "name": "Rxflex/host.pink",
+      "url": "https://github.com/Rxflex/host.pink",
+      "pushedAt": "2026-12-08T21:10:17Z",
+      "language": "TypeScript",
+      "color": "#3178c6"
+    },
+    {
+      "name": "Rxflex/BedolagaBD",
+      "url": "https://github.com/Rxflex/BedolagaBD",
+      "pushedAt": "2026-12-08T20:26:09Z",
+      "language": "Python",
+      "color": "#3572A5"
     },
     {
       "name": "ForeverInLaw/itsaplan",
@@ -394,23 +408,9 @@
       "color": "#3178c6"
     },
     {
-      "name": "Rxflex/BedolagaBD",
-      "url": "https://github.com/Rxflex/BedolagaBD",
-      "pushedAt": "2026-12-06T22:01:22Z",
-      "language": "Python",
-      "color": "#3572A5"
-    },
-    {
       "name": "redstone-md/mosh-flutter",
       "url": "https://github.com/redstone-md/mosh-flutter",
       "pushedAt": "2026-12-06T21:32:50Z",
-      "language": "Rust",
-      "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/tessera",
-      "url": "https://github.com/redstone-md/tessera",
-      "pushedAt": "2026-12-06T15:51:16Z",
       "language": "Rust",
       "color": "#dea584"
     }
@@ -418,68 +418,68 @@
   "hours": {
     "timeZone": "CET",
     "counts": [
-      734,
-      652,
-      650,
-      545,
-      538,
-      409,
-      327,
-      289,
+      747,
+      663,
+      655,
+      554,
+      546,
+      436,
+      347,
+      300,
       186,
       147,
       153,
       146,
       120,
       185,
-      336,
+      340,
       370,
       484,
       568,
-      587,
-      593,
-      689,
-      578,
-      691,
+      591,
+      598,
+      695,
+      584,
+      696,
       860
     ]
   },
   "commits": [
     {
       "repo": "redstone-md/veil",
-      "message": "Merge pull request #27 from redstone-md/release/v0.5.0",
-      "url": "https://github.com/redstone-md/veil/commit/a9c3510f220bce12e31eb91f5e7398f60466e617",
-      "at": "2026-12-07T21:55:34Z"
+      "message": "Merge pull request #34 from redstone-md/release/v0.8.0",
+      "url": "https://github.com/redstone-md/veil/commit/35ce1c7a21880a61e9e31786adf4c75c5e087a09",
+      "at": "2026-12-08T21:24:53Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "release: v0.5.0",
-      "url": "https://github.com/redstone-md/veil/commit/79ebd87e1585808c51430d3a59d3e0c6ecbdeca1",
-      "at": "2026-12-07T21:55:08Z"
+      "message": "release: v0.8.0",
+      "url": "https://github.com/redstone-md/veil/commit/624c440ecf5a5af88a695b5b1d114d58f24492e6",
+      "at": "2026-12-08T21:24:36Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "Merge pull request #26 from redstone-md/fix/client-transport-fallback",
-      "url": "https://github.com/redstone-md/veil/commit/6183218e4666fedea28cd5cb0374dab51339d836",
-      "at": "2026-12-07T21:54:56Z"
+      "message": "Merge pull request #33 from redstone-md/feat/motion",
+      "url": "https://github.com/redstone-md/veil/commit/c7f085ef36a80da0a0bef40ed1d545c309e8a3c2",
+      "at": "2026-12-08T21:24:17Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "fix(desktop): read quoted transport types in YAML profiles",
-      "url": "https://github.com/redstone-md/veil/commit/0319183051e39c03db46caf53fd0a49bcbaa72fe",
-      "at": "2026-12-07T21:39:14Z"
+      "message": "fix(panel): keep the Users page mounted between / and /users",
+      "url": "https://github.com/redstone-md/veil/commit/76eddbf5ce1c72952eba03b8979d945e0b91baef",
+      "at": "2026-12-08T20:52:37Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "fix(core): choosing a transport again starts from the profile's servers",
-      "url": "https://github.com/redstone-md/veil/commit/ca51acf4458f28fc7dd61f358e98a5aa4e4513bd",
-      "at": "2026-12-07T21:39:14Z"
+      "message": "feat(mobile): animate screen moves, the connected wash and the segmen…",
+      "url": "https://github.com/redstone-md/veil/commit/03d5b2499997723c6bb9b802eb5a15bf7020f254",
+      "at": "2026-12-08T20:24:49Z"
     },
     {
       "repo": "redstone-md/veil",
-      "message": "fix(bridge): hold back a silent transport on the link to the exit",
-      "url": "https://github.com/redstone-md/veil/commit/6d40c82f04d33466986c53817adcd78c9f197cc6",
-      "at": "2026-12-07T21:39:13Z"
+      "message": "fix(desktop): keep the connect column still while a page opens beside it",
+      "url": "https://github.com/redstone-md/veil/commit/c575a45a550e8a2d29e75d2268246970a2c5dd41",
+      "at": "2026-12-08T20:20:09Z"
     }
   ]
 }
