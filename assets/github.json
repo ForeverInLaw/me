@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 12726,
-    "commits": 11368,
-    "pullRequests": 711,
+    "contributions": 12734,
+    "commits": 11374,
+    "pullRequests": 713,
     "issues": 397,
     "repos": 96
   },
@@ -375,21 +375,29 @@
       219,
       219,
       71,
-      139
+      141,
+      6
     ]
   },
   "recent": [
     {
       "name": "redstone-md/veil",
       "url": "https://github.com/redstone-md/veil",
-      "pushedAt": "2026-12-08T21:24:38Z",
+      "pushedAt": "2026-12-08T23:25:56Z",
       "language": "Go",
       "color": "#00ADD8"
     },
     {
+      "name": "redstone-md/volt.rs",
+      "url": "https://github.com/redstone-md/volt.rs",
+      "pushedAt": "2026-12-08T23:16:56Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
       "name": "Rxflex/host.pink",
       "url": "https://github.com/Rxflex/host.pink",
-      "pushedAt": "2026-12-08T21:10:17Z",
+      "pushedAt": "2026-12-08T21:52:50Z",
       "language": "TypeScript",
       "color": "#3178c6"
     },
@@ -406,19 +414,12 @@
       "pushedAt": "2026-12-07T15:35:04Z",
       "language": "TypeScript",
       "color": "#3178c6"
-    },
-    {
-      "name": "redstone-md/mosh-flutter",
-      "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-06T21:32:50Z",
-      "language": "Rust",
-      "color": "#dea584"
     }
   ],
   "hours": {
     "timeZone": "CET",
     "counts": [
-      747,
+      751,
       663,
       655,
       554,
@@ -447,6 +448,30 @@
   "commits": [
     {
       "repo": "redstone-md/veil",
+      "message": "Merge pull request #36 from redstone-md/release/v0.8.1",
+      "url": "https://github.com/redstone-md/veil/commit/dd7ad1192c409a8af12e3a269db001480755909b",
+      "at": "2026-12-08T23:25:51Z"
+    },
+    {
+      "repo": "redstone-md/veil",
+      "message": "release: v0.8.1",
+      "url": "https://github.com/redstone-md/veil/commit/09077e402493e85177a3ccc27b5681faeb62b00b",
+      "at": "2026-12-08T23:25:22Z"
+    },
+    {
+      "repo": "redstone-md/veil",
+      "message": "Merge pull request #35 from redstone-md/fix/motion-flashes",
+      "url": "https://github.com/redstone-md/veil/commit/d61f1637a13b157d29254b88f481a105662c6f70",
+      "at": "2026-12-08T23:25:18Z"
+    },
+    {
+      "repo": "redstone-md/veil",
+      "message": "fix(clients): stop screens flashing during transitions",
+      "url": "https://github.com/redstone-md/veil/commit/80ff9d2be2f20199834deee5ce9466d0265333dd",
+      "at": "2026-12-08T23:04:47Z"
+    },
+    {
+      "repo": "redstone-md/veil",
       "message": "Merge pull request #34 from redstone-md/release/v0.8.0",
       "url": "https://github.com/redstone-md/veil/commit/35ce1c7a21880a61e9e31786adf4c75c5e087a09",
       "at": "2026-12-08T21:24:53Z"
@@ -456,30 +481,6 @@
       "message": "release: v0.8.0",
       "url": "https://github.com/redstone-md/veil/commit/624c440ecf5a5af88a695b5b1d114d58f24492e6",
       "at": "2026-12-08T21:24:36Z"
-    },
-    {
-      "repo": "redstone-md/veil",
-      "message": "Merge pull request #33 from redstone-md/feat/motion",
-      "url": "https://github.com/redstone-md/veil/commit/c7f085ef36a80da0a0bef40ed1d545c309e8a3c2",
-      "at": "2026-12-08T21:24:17Z"
-    },
-    {
-      "repo": "redstone-md/veil",
-      "message": "fix(panel): keep the Users page mounted between / and /users",
-      "url": "https://github.com/redstone-md/veil/commit/76eddbf5ce1c72952eba03b8979d945e0b91baef",
-      "at": "2026-12-08T20:52:37Z"
-    },
-    {
-      "repo": "redstone-md/veil",
-      "message": "feat(mobile): animate screen moves, the connected wash and the segmen…",
-      "url": "https://github.com/redstone-md/veil/commit/03d5b2499997723c6bb9b802eb5a15bf7020f254",
-      "at": "2026-12-08T20:24:49Z"
-    },
-    {
-      "repo": "redstone-md/veil",
-      "message": "fix(desktop): keep the connect column still while a page opens beside it",
-      "url": "https://github.com/redstone-md/veil/commit/c575a45a550e8a2d29e75d2268246970a2c5dd41",
-      "at": "2026-12-08T20:20:09Z"
     }
   ]
 }
