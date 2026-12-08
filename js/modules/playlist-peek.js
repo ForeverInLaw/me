@@ -104,7 +104,7 @@ function createCalmMotion({ peek, card, body }) {
             stop();
             gsap.set(peek, { ...apply(), autoAlpha: 1 });
         },
-        shrink(tile, radius, done) {
+        shrink(tileRect, radius, done) {
             stop();
             gsap.to(peek, { autoAlpha: 0, duration: 0.12, onComplete: done });
         }
@@ -113,6 +113,8 @@ function createCalmMotion({ peek, card, body }) {
 
 /**
  * The three moves: open out of a tile, slide to another, fold back into one.
+ * `shrink` takes a function returning the tile's rect, not the rect itself:
+ * it reads it again on every frame of the fold.
  * `slide` gets the card's new left edge, which the content does not change,
  * and an `apply` callback that swaps the content in and returns where the card
  * now rests, so the heights before and after the text change can be measured.
@@ -166,14 +168,19 @@ function createMotion({ peek, card, body }) {
             if (folding) swap();
             else gsap.to(body, { autoAlpha: 0, filter: TEXT_BLUR, duration: 0.15, ease: 'power1.in', onComplete: swap });
         },
-        shrink(tile, radius, done) {
+        shrink(tileRect, radius, done) {
             stop();
-            const to = overTile(tile);
+            const start = tileRect();
+            const to = overTile(start);
+            // The scroll that folds the card goes on carrying the tile away,
+            // so the fold is shifted by however far the tile has moved since.
+            const follow = (edge) => gsap.utils.unitize((value) => value + tileRect()[edge] - start[edge]);
             gsap.to(body, { autoAlpha: 0, duration: 0.12 });
             gsap.to(card, { ...coverClip(card.offsetHeight, to.scale, radius), ...FOLD });
             gsap.to(peek, {
                 ...to,
                 ...FOLD,
+                modifiers: { x: follow('left'), y: follow('top') },
                 onComplete: () => {
                     gsap.set(peek, { autoAlpha: 0 });
                     done();
@@ -314,7 +321,7 @@ export function attachPlaylistPeek(container, playlists) {
         const index = current;
         current = null;
         container.classList.remove('is-peeking');
-        motion.shrink(tileRect(index), radius, () => {
+        motion.shrink(() => tileRect(index), radius, () => {
             sockets.lift(null, true);
             shots.reset();
         });
