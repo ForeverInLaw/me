@@ -122,7 +122,10 @@ function createCalmMotion({ peek, card, body }) {
 function createMotion({ peek, card, body }) {
     const OPEN = { duration: 0.6, ease: 'expo.out' };
     const FOLD = { duration: 0.34, ease: 'power3.inOut' };
-    const stop = () => gsap.killTweensOf([peek, card, body]);
+    // One at a time: killed as a list, a tween of just one of them can
+    // survive when it carries modifiers (GSAP 3.11), and the fold then runs
+    // on to its onComplete and hides the card that was just reopened.
+    const stop = () => [peek, card, body].forEach((part) => gsap.killTweensOf(part));
     return {
         grow(tile, rest, radius) {
             stop();
