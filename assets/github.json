@@ -1,10 +1,10 @@
 {
   "totals": {
-    "contributions": 12742,
-    "commits": 11374,
-    "pullRequests": 721,
-    "issues": 397,
-    "repos": 96
+    "contributions": 12778,
+    "commits": 11406,
+    "pullRequests": 723,
+    "issues": 398,
+    "repos": 97
   },
   "calendar": {
     "start": "2025-12-07",
@@ -376,56 +376,57 @@
       219,
       71,
       141,
-      14
+      39,
+      11
     ]
   },
   "recent": [
     {
-      "name": "redstone-md/mosh-flutter",
-      "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-09T06:21:09Z",
-      "language": "Rust",
-      "color": "#dea584"
-    },
-    {
-      "name": "redstone-md/moss",
-      "url": "https://github.com/redstone-md/moss",
-      "pushedAt": "2026-12-09T04:26:10Z",
-      "language": "Go",
-      "color": "#00ADD8"
-    },
-    {
       "name": "Rxflex/BedolagaBD",
       "url": "https://github.com/Rxflex/BedolagaBD",
-      "pushedAt": "2026-12-09T04:05:11Z",
+      "pushedAt": "2026-12-10T02:35:05Z",
       "language": "Python",
       "color": "#3572A5"
     },
     {
-      "name": "redstone-md/MossSpore",
-      "url": "https://github.com/redstone-md/MossSpore",
-      "pushedAt": "2026-12-09T01:48:55Z",
-      "language": "Go",
-      "color": "#00ADD8"
-    },
-    {
-      "name": "redstone-md/volt.rs",
-      "url": "https://github.com/redstone-md/volt.rs",
-      "pushedAt": "2026-12-09T01:16:23Z",
+      "name": "redstone-md/sintra",
+      "url": "https://github.com/redstone-md/sintra",
+      "pushedAt": "2026-12-10T02:23:42Z",
       "language": "Rust",
       "color": "#dea584"
+    },
+    {
+      "name": "redstone-md/mosh-flutter",
+      "url": "https://github.com/redstone-md/mosh-flutter",
+      "pushedAt": "2026-12-10T01:54:38Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
+      "name": "ForeverInLaw/aislop",
+      "url": "https://github.com/ForeverInLaw/aislop",
+      "pushedAt": "2026-12-09T21:48:24Z",
+      "language": "TypeScript",
+      "color": "#3178c6"
+    },
+    {
+      "name": "redstone-md/moss",
+      "url": "https://github.com/redstone-md/moss",
+      "pushedAt": "2026-12-09T15:28:35Z",
+      "language": "Go",
+      "color": "#00ADD8"
     }
   ],
   "hours": {
     "timeZone": "CET",
     "counts": [
-      751,
+      756,
       663,
-      655,
+      664,
       554,
       546,
       436,
-      347,
+      349,
       300,
       186,
       147,
@@ -434,53 +435,53 @@
       120,
       185,
       340,
-      370,
-      484,
+      375,
+      494,
       568,
       591,
       598,
       695,
       584,
       696,
-      860
+      861
     ]
   },
   "commits": [
     {
-      "repo": "redstone-md/veil",
-      "message": "Merge pull request #36 from redstone-md/release/v0.8.1",
-      "url": "https://github.com/redstone-md/veil/commit/dd7ad1192c409a8af12e3a269db001480755909b",
-      "at": "2026-12-08T23:25:51Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "chore(release): prepare 0.35.0",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/af76fde8478357d9909d852f8a01b495f11e42aa",
+      "at": "2026-12-10T01:54:34Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "release: v0.8.1",
-      "url": "https://github.com/redstone-md/veil/commit/09077e402493e85177a3ccc27b5681faeb62b00b",
-      "at": "2026-12-08T23:25:22Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "Merge pull request #250 from redstone-md/fix/mobile-back",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/dc83cd065e50511b6c84908b7e03af204674412d",
+      "at": "2026-12-10T01:54:16Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "Merge pull request #35 from redstone-md/fix/motion-flashes",
-      "url": "https://github.com/redstone-md/veil/commit/d61f1637a13b157d29254b88f481a105662c6f70",
-      "at": "2026-12-08T23:25:18Z"
+      "repo": "redstone-md/sintra",
+      "message": "chore(release): 0.1.0",
+      "url": "https://github.com/redstone-md/sintra/commit/cbde508ae268345ce634a00b7c3fc1965d35908e",
+      "at": "2026-12-10T01:39:51Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "fix(clients): stop screens flashing during transitions",
-      "url": "https://github.com/redstone-md/veil/commit/80ff9d2be2f20199834deee5ce9466d0265333dd",
-      "at": "2026-12-08T23:04:47Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "fix(conversation): a refused text returns to the chat it was sent in",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/da49c39ad180b31b37ecb0d7dfffbef3a1805b13",
+      "at": "2026-12-10T01:00:20Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "Merge pull request #34 from redstone-md/release/v0.8.0",
-      "url": "https://github.com/redstone-md/veil/commit/35ce1c7a21880a61e9e31786adf4c75c5e087a09",
-      "at": "2026-12-08T21:24:53Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "fix(android): an open call over the chat list keeps Back to minimize it",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/a07474fac5d0c8b579fde2040363655caa5b739f",
+      "at": "2026-12-10T01:00:20Z"
     },
     {
-      "repo": "redstone-md/veil",
-      "message": "release: v0.8.0",
-      "url": "https://github.com/redstone-md/veil/commit/624c440ecf5a5af88a695b5b1d114d58f24492e6",
-      "at": "2026-12-08T21:24:36Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "refactor(mobile): the Back rule lives with the router, comments follo…",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/d3474a17a6342386f655b788009bb64844376784",
+      "at": "2026-12-09T23:43:52Z"
     }
   ]
 }
