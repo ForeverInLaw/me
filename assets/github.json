@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 12782,
-    "commits": 11406,
-    "pullRequests": 727,
+    "contributions": 12827,
+    "commits": 11450,
+    "pullRequests": 728,
     "issues": 398,
     "repos": 97
   },
@@ -377,21 +377,29 @@
       71,
       141,
       39,
-      15
+      55,
+      5
     ]
   },
   "recent": [
     {
       "name": "redstone-md/sintra",
       "url": "https://github.com/redstone-md/sintra",
-      "pushedAt": "2026-12-10T18:28:37Z",
+      "pushedAt": "2026-12-11T09:39:37Z",
       "language": "Rust",
       "color": "#dea584"
     },
     {
+      "name": "Rxflex/BedolagaBD",
+      "url": "https://github.com/Rxflex/BedolagaBD",
+      "pushedAt": "2026-12-11T08:32:03Z",
+      "language": "Python",
+      "color": "#3572A5"
+    },
+    {
       "name": "redstone-md/mosh-flutter",
       "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-10T18:13:21Z",
+      "pushedAt": "2026-12-11T01:14:33Z",
       "language": "Rust",
       "color": "#dea584"
     },
@@ -401,13 +409,6 @@
       "pushedAt": "2026-12-10T09:14:38Z",
       "language": "Rust",
       "color": "#dea584"
-    },
-    {
-      "name": "Rxflex/BedolagaBD",
-      "url": "https://github.com/Rxflex/BedolagaBD",
-      "pushedAt": "2026-12-10T02:35:05Z",
-      "language": "Python",
-      "color": "#3572A5"
     },
     {
       "name": "ForeverInLaw/aislop",
@@ -422,7 +423,7 @@
     "counts": [
       756,
       663,
-      664,
+      669,
       554,
       546,
       436,
@@ -434,54 +435,54 @@
       146,
       120,
       185,
-      340,
-      375,
+      346,
+      380,
       494,
-      568,
-      591,
-      598,
-      695,
-      584,
-      696,
+      575,
+      603,
+      600,
+      697,
+      586,
+      699,
       861
     ]
   },
   "commits": [
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "chore(release): prepare 0.35.0",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/af76fde8478357d9909d852f8a01b495f11e42aa",
-      "at": "2026-12-10T01:54:34Z"
+      "message": "chore(release): prepare 0.36.0",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/52f8af3bae210f915891adebf5e52f353bd820b5",
+      "at": "2026-12-11T01:14:30Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #250 from redstone-md/fix/mobile-back",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/dc83cd065e50511b6c84908b7e03af204674412d",
-      "at": "2026-12-10T01:54:16Z"
-    },
-    {
-      "repo": "redstone-md/sintra",
-      "message": "chore(release): 0.1.0",
-      "url": "https://github.com/redstone-md/sintra/commit/cbde508ae268345ce634a00b7c3fc1965d35908e",
-      "at": "2026-12-10T01:39:51Z"
+      "message": "Merge pull request #254 from redstone-md/feat/background-defaults",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/ea1baf187bc9fb42ffb20ae1eb6d8f4d5812586d",
+      "at": "2026-12-11T01:13:57Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(conversation): a refused text returns to the chat it was sent in",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/da49c39ad180b31b37ecb0d7dfffbef3a1805b13",
-      "at": "2026-12-10T01:00:20Z"
+      "message": "Merge pull request #253 from redstone-md/fix/background-delivery",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/0bba6ac2306632a2d5e3217b8ea45d420b19c074",
+      "at": "2026-12-11T01:13:53Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "fix(android): an open call over the chat list keeps Back to minimize it",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/a07474fac5d0c8b579fde2040363655caa5b739f",
-      "at": "2026-12-10T01:00:20Z"
+      "message": "Merge pull request #252 from redstone-md/fix/background-crashes",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/a8fd2c17405e81025c0ec5f99c2db08ba887ec38",
+      "at": "2026-12-11T01:13:46Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "refactor(mobile): the Back rule lives with the router, comments follo…",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/d3474a17a6342386f655b788009bb64844376784",
-      "at": "2026-12-09T23:43:52Z"
+      "message": "Merge pull request #251 from redstone-md/fix/ci-red",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/ae5890f42d89e455a408cd2b521f3ac82a18fe75",
+      "at": "2026-12-11T01:13:40Z"
+    },
+    {
+      "repo": "redstone-md/mosh-flutter",
+      "message": "Merge branch 'fix/background-delivery' into feat/background-defaults",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/4760bcb74fd73c0cef1c3563bb8a39d88dd03f7e",
+      "at": "2026-12-10T20:25:42Z"
     }
   ]
 }
