@@ -1,8 +1,8 @@
 {
   "totals": {
-    "contributions": 12827,
-    "commits": 11450,
-    "pullRequests": 728,
+    "contributions": 12859,
+    "commits": 11478,
+    "pullRequests": 732,
     "issues": 398,
     "repos": 97
   },
@@ -378,14 +378,29 @@
       141,
       39,
       55,
-      5
+      37,
+      0
     ]
   },
   "recent": [
     {
+      "name": "redstone-md/shield",
+      "url": "https://github.com/redstone-md/shield",
+      "pushedAt": "2026-12-11T22:23:04Z",
+      "language": "Go",
+      "color": "#00ADD8"
+    },
+    {
+      "name": "redstone-md/mosh-flutter",
+      "url": "https://github.com/redstone-md/mosh-flutter",
+      "pushedAt": "2026-12-11T19:14:48Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
       "name": "redstone-md/sintra",
       "url": "https://github.com/redstone-md/sintra",
-      "pushedAt": "2026-12-11T09:39:37Z",
+      "pushedAt": "2026-12-11T17:22:13Z",
       "language": "Rust",
       "color": "#dea584"
     },
@@ -397,25 +412,11 @@
       "color": "#3572A5"
     },
     {
-      "name": "redstone-md/mosh-flutter",
-      "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-11T01:14:33Z",
-      "language": "Rust",
-      "color": "#dea584"
-    },
-    {
       "name": "redstone-md/relic",
       "url": "https://github.com/redstone-md/relic",
       "pushedAt": "2026-12-10T09:14:38Z",
       "language": "Rust",
       "color": "#dea584"
-    },
-    {
-      "name": "ForeverInLaw/aislop",
-      "url": "https://github.com/ForeverInLaw/aislop",
-      "pushedAt": "2026-12-09T21:48:24Z",
-      "language": "TypeScript",
-      "color": "#3178c6"
     }
   ],
   "hours": {
@@ -435,13 +436,13 @@
       146,
       120,
       185,
-      346,
+      347,
       380,
-      494,
-      575,
-      603,
-      600,
-      697,
+      501,
+      585,
+      610,
+      601,
+      699,
       586,
       699,
       861
@@ -450,39 +451,39 @@
   "commits": [
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "chore(release): prepare 0.36.0",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/52f8af3bae210f915891adebf5e52f353bd820b5",
-      "at": "2026-12-11T01:14:30Z"
+      "message": "chore(release): prepare 0.37.0",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/4af050222a7b82ffe1c19a58f02e8c45fdaba531",
+      "at": "2026-12-11T19:14:45Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #254 from redstone-md/feat/background-defaults",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/ea1baf187bc9fb42ffb20ae1eb6d8f4d5812586d",
-      "at": "2026-12-11T01:13:57Z"
+      "message": "Merge pull request #258 from redstone-md/feat/field-log-diagnostics",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/18de0ff2e4bf721a87f1984b235e39800bb7855b",
+      "at": "2026-12-11T19:14:21Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #253 from redstone-md/fix/background-delivery",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/0bba6ac2306632a2d5e3217b8ea45d420b19c074",
-      "at": "2026-12-11T01:13:53Z"
+      "message": "fix(log): keep the Android log entries out of the JNI context probe",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/d59b5b5785704868b4c5cd56f73ea2bc759d8699",
+      "at": "2026-12-11T18:22:50Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #252 from redstone-md/fix/background-crashes",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/a8fd2c17405e81025c0ec5f99c2db08ba887ec38",
-      "at": "2026-12-11T01:13:46Z"
+      "message": "fix(log): answer the CodeAnt review of the field log",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/5d2aef1d060016a15503255f765369bf10872207",
+      "at": "2026-12-11T17:28:24Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #251 from redstone-md/fix/ci-red",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/ae5890f42d89e455a408cd2b521f3ac82a18fe75",
-      "at": "2026-12-11T01:13:40Z"
+      "message": "fix(call): the packet trace reads drops from the lanes",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/e4fa6791539b7b08590a79545517a81f0491be07",
+      "at": "2026-12-11T17:23:50Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge branch 'fix/background-delivery' into feat/background-defaults",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/4760bcb74fd73c0cef1c3563bb8a39d88dd03f7e",
-      "at": "2026-12-10T20:25:42Z"
+      "message": "Merge remote-tracking branch 'origin/main' into feat/field-log-diagno…",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/f19988b3249afb5da47709f9664f86bea59cb938",
+      "at": "2026-12-11T17:20:47Z"
     }
   ]
 }
