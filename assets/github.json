@@ -1,21 +1,14 @@
 {
   "totals": {
-    "contributions": 12889,
-    "commits": 11501,
-    "pullRequests": 739,
+    "contributions": 12898,
+    "commits": 11508,
+    "pullRequests": 741,
     "issues": 398,
     "repos": 97
   },
   "calendar": {
-    "start": "2025-12-07",
+    "start": "2025-12-14",
     "counts": [
-      6,
-      10,
-      1,
-      1,
-      0,
-      12,
-      9,
       0,
       3,
       0,
@@ -379,21 +372,36 @@
       39,
       55,
       37,
-      30
+      33,
+      6
     ]
   },
   "recent": [
     {
-      "name": "ForeverInLaw/windence",
-      "url": "https://github.com/ForeverInLaw/windence",
-      "pushedAt": "2026-12-12T18:48:53Z",
-      "language": "Rust",
-      "color": "#dea584"
+      "name": "Rxflex/BedolagaBD",
+      "url": "https://github.com/Rxflex/BedolagaBD",
+      "pushedAt": "2026-12-13T02:42:45Z",
+      "language": "Python",
+      "color": "#3572A5"
+    },
+    {
+      "name": "redstone-md/shield",
+      "url": "https://github.com/redstone-md/shield",
+      "pushedAt": "2026-12-13T00:22:02Z",
+      "language": "Go",
+      "color": "#00ADD8"
     },
     {
       "name": "redstone-md/mosh-flutter",
       "url": "https://github.com/redstone-md/mosh-flutter",
-      "pushedAt": "2026-12-12T18:13:14Z",
+      "pushedAt": "2026-12-13T00:03:48Z",
+      "language": "Rust",
+      "color": "#dea584"
+    },
+    {
+      "name": "ForeverInLaw/windence",
+      "url": "https://github.com/ForeverInLaw/windence",
+      "pushedAt": "2026-12-12T18:48:53Z",
       "language": "Rust",
       "color": "#dea584"
     },
@@ -403,30 +411,16 @@
       "pushedAt": "2026-12-12T18:10:25Z",
       "language": "Go",
       "color": "#00ADD8"
-    },
-    {
-      "name": "redstone-md/veil",
-      "url": "https://github.com/redstone-md/veil",
-      "pushedAt": "2026-12-12T18:09:59Z",
-      "language": "Go",
-      "color": "#00ADD8"
-    },
-    {
-      "name": "redstone-md/moss",
-      "url": "https://github.com/redstone-md/moss",
-      "pushedAt": "2026-12-12T18:09:24Z",
-      "language": "Go",
-      "color": "#00ADD8"
     }
   ],
   "hours": {
     "timeZone": "CET",
     "counts": [
-      756,
+      755,
       663,
-      669,
-      554,
-      546,
+      667,
+      552,
+      545,
       436,
       349,
       300,
@@ -437,53 +431,53 @@
       120,
       185,
       347,
-      380,
-      501,
-      585,
+      379,
+      496,
+      584,
       620,
-      612,
-      699,
-      586,
-      701,
-      861
+      608,
+      694,
+      583,
+      697,
+      862
     ]
   },
   "commits": [
     {
-      "repo": "ForeverInLaw/windence",
-      "message": "Merge pull request #49 from ForeverInLaw/chore/release-1.5.0",
-      "url": "https://github.com/ForeverInLaw/windence/commit/d1b817d70a9ab47a825167382833c38d36be0c90",
-      "at": "2026-12-12T18:48:48Z"
-    },
-    {
-      "repo": "ForeverInLaw/windence",
-      "message": "chore(release): prepare Windence 1.5.0",
-      "url": "https://github.com/ForeverInLaw/windence/commit/963cfce22860ae3df7683d7a57e86510a6de38b9",
-      "at": "2026-12-12T18:20:50Z"
-    },
-    {
-      "repo": "ForeverInLaw/windence",
-      "message": "Merge pull request #48 from ForeverInLaw/feat/library-search",
-      "url": "https://github.com/ForeverInLaw/windence/commit/e55850267badc8cddd769b0c24d07f754cb0a81c",
-      "at": "2026-12-12T18:20:24Z"
+      "repo": "redstone-md/mosh-flutter",
+      "message": "Merge pull request #261 from redstone-md/feat/echo-contact",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/613a748b1d8c680ca03ffed26d9f6996762bd8ed",
+      "at": "2026-12-13T00:03:46Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "chore(release): prepare 0.37.1",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/1f3c052baf1d74c063fc9c5680fdf016387cec7c",
-      "at": "2026-12-12T18:13:11Z"
+      "message": "docs(echo): say which source a manual package build uses",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/7c698919288dd05a2f2ed840de300f1cbe9c0fd3",
+      "at": "2026-12-13T00:03:10Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "chore(moss): bump to relays that tell every session where to relay",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/88b9021ace91d36f3546c1e0941ba4b25a368b66",
-      "at": "2026-12-12T18:12:29Z"
+      "message": "fix(echo): retry a failed answer, keep other chats going, start audio…",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/5b1e725335f85ced4b9d2fd5724e6853713cb7ac",
+      "at": "2026-12-13T00:00:57Z"
     },
     {
       "repo": "redstone-md/mosh-flutter",
-      "message": "Merge pull request #259 from redstone-md/fix/call-rendezvous-reason",
-      "url": "https://github.com/redstone-md/mosh-flutter/commit/a2e3ea3f9c5b385d068070fce59bd50b466bd728",
-      "at": "2026-12-12T18:12:22Z"
+      "message": "refactor(echo): keep the history key in mosh-core's file key store",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/1e4b775febf910c6455522acabd1554c5472d957",
+      "at": "2026-12-12T23:55:42Z"
+    },
+    {
+      "repo": "redstone-md/mosh-flutter",
+      "message": "feat(echo): an always-online test contact for App Review",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/39a716b36e55c6db937709a386e8b3b683567e2e",
+      "at": "2026-12-12T23:49:34Z"
+    },
+    {
+      "repo": "redstone-md/mosh-flutter",
+      "message": "Merge pull request #260 from redstone-md/fix/android-app-name",
+      "url": "https://github.com/redstone-md/mosh-flutter/commit/6af536ff313726bfdea0b88e66398236f77947f4",
+      "at": "2026-12-12T22:44:21Z"
     }
   ]
 }
