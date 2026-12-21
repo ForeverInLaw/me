@@ -32,18 +32,18 @@ Must keep:
 - Selected Works list with real entries (name, year, role Client/Solo/Team, status Active/WIP/OSS/Archived, stack tags, link, optional screenshot in `screenshots/`).
 - Contact links: Telegram, GitHub, email (obfuscated), YouTube, Instagram, Spotify.
 
-Optional, may be dropped in a redesign: the "Slide to enter" entry screen, the light theme toggle.
+Form: the year of contributions is drawn as a block of flats at night, a window to a day. The page opens on it, flies in through today's window to the player, walks along the works as windows of the same wall, and ends on the block at sunrise.
 
 ## Brand Commitments
 
 - Name: ForeverInLaw; domain zaebal.dev.
 - Voice: short, dry, a little self-ironic, in English ("…mostly closed source and mostly after dark.").
-- The night-time rhythm and music are real parts of the identity; the colours are not binding (warm near-black with an amber accent now).
+- The night-time rhythm and music are real parts of the identity; the colours are not binding (the blues of a city night with lamplight in the windows now).
 
 ## Evidence on Hand
 
 - Project entries and screenshots: `index.html`, `screenshots/*.webp`.
-- GitHub stats SVGs: `assets/stats-*.svg`, `assets/chart-*.svg`.
+- GitHub activity of the last year: `assets/github.json`.
 - OG image `og.png`, favicon set.
 - No testimonials, client logos, or metrics; do not invent them.
 
