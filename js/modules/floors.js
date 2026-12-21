@@ -11,8 +11,10 @@ import { planWalk } from './walk-plan.js';
 // Kept in step with the same query in floors.css.
 const WALK_QUERY = '(min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference)';
 const SCRUB_LAG = 0.6;
-// How much of a window has to be on screen for its light to be on.
-const SHARE_TO_LIGHT = 0.5;
+// How much of a window has to be on screen, and how near its floor, for its
+// light to go on, and to stay on: apart, so that no spot on the way flickers.
+const TO_LIGHT = { share: 0.5, climb: 0.45 };
+const TO_STAY = { share: 0.3, climb: 0.55 };
 // How far, in percent of itself, a picture shifts behind its frame.
 const LOOK = 3;
 
@@ -81,7 +83,8 @@ function walk(section) {
         flats.forEach((flat, i) => {
             const { left, width, middle, top } = places[i];
             const across = Math.min(left + width, x + size.vw) - Math.max(left, x);
-            const lit = across > Math.min(width, size.vw) * SHARE_TO_LIGHT && Math.abs(top - y) < size.vh * 0.45;
+            const { share, climb } = flat.classList.contains('is-lit') ? TO_STAY : TO_LIGHT;
+            const lit = across > Math.min(width, size.vw) * share && Math.abs(top - y) < size.vh * climb;
             flat.classList.toggle('is-lit', lit);
             panes[i].classList.toggle('is-lit', lit);
             if (across > 0) flat.style.setProperty('--look', `${(clamp(-1, 1, (x + size.vw / 2 - middle) / size.vw) * LOOK).toFixed(2)}%`);
