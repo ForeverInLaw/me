@@ -154,6 +154,13 @@ export function initHero() {
         redraw();
     };
 
+    const letGo = () => {
+        if (!hover) return;
+        hover = null;
+        tip.classList.remove('is-visible');
+        redraw();
+    };
+
     const fly = () => {
         gsap.to(state, {
             t: 1,
@@ -203,13 +210,14 @@ export function initHero() {
             visible = entry.isIntersecting;
             if (visible) redraw();
         }).observe(stage);
-        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+        // Under a finger it is a tap that asks.
+        if (!matchMedia('(hover: hover) and (pointer: fine)').matches) {
+            stage.addEventListener('click', point);
+            window.addEventListener('scroll', letGo, { passive: true });
+            return;
+        }
         stage.addEventListener('pointermove', point);
-        stage.addEventListener('pointerleave', () => {
-            hover = null;
-            tip.classList.remove('is-visible');
-            redraw();
-        });
+        stage.addEventListener('pointerleave', letGo);
     };
 
     Promise.all([loadGithub(), built])

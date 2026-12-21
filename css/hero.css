@@ -87,14 +87,36 @@
     padding: 22px var(--edge);
 }
 
+/* The way round the page (ways.js): in the sky at first, then a bar over
+   whatever is there. */
 .ways {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
     display: flex;
+    justify-content: flex-end;
+    padding: 24px var(--edge);
+    pointer-events: none;
     gap: clamp(14px, 2vw, 30px);
     font-size: 15px;
     font-weight: 500;
 }
 
+.ways.is-over {
+    padding-block: 7px;
+    background: var(--bg);
+    translate: 0 -100%;
+}
+
+.ways.is-over:is(.is-open, :focus-within) {
+    translate: 0 0;
+    transition: translate var(--reveal-dur) var(--ease-smooth-out);
+}
+
 .ways a {
+    pointer-events: auto;
     padding: 8px 0;
     text-decoration: underline 1.5px transparent;
     text-underline-offset: 0.35em;
@@ -208,6 +230,15 @@
     inset: 54vh 0 auto;
 }
 
+/* Then the room has to be drawn: the wall, and the light behind the cover. */
+.night:not(.is-flying) .music {
+    background: linear-gradient(#141c3a, #2a3454 30% 70%, #171f3e);
+}
+
+.night:not(.is-flying) .np-card__art {
+    box-shadow: 0 0 26px 2px rgb(196 212 240 / 0.75), 0 0 150px 50px rgb(140 164 208 / 0.42);
+}
+
 .is-flying .music {
     position: absolute;
     inset: 0;
@@ -242,12 +273,17 @@
 }
 
 @media (max-width: 899px) {
+    /* Under the ways to find me, across the foot of the screen. */
     .night__legend {
-        display: none;
+        left: var(--edge);
+        bottom: 16px;
+        max-width: none;
+        font-size: 13px;
+        text-wrap: pretty;
     }
 
     .night__intro {
-        bottom: 22px;
+        bottom: 70px;
         gap: 16px;
     }
 
