@@ -11,6 +11,53 @@ void main() {
     gl_Position = vec4(position, 0.0, 1.0);
 }`;
 
+// The wall itself, on its own so that the wall of the works can be printed from
+// the same source (scripts/wall.mjs).
+export const MASONRY = `
+const float TILES = 20.0;  // to a panel, each way
+
+float hash(vec2 p) {
+    vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+}
+
+float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
+}
+
+float fbm(vec2 p) {
+    return noise(p) * 0.55 + noise(p * 2.3 + 7.1) * 0.3 + noise(p * 5.1 + 3.7) * 0.15;
+}
+
+// What only shows from close by: no two tiles are of one batch, each is worn
+// and pitted, its upper edge catches the sky, and here and there one has come off.
+float relief(vec2 p, vec2 tile) {
+    vec2 id = floor(p * TILES);
+    float batch = hash(id + 31.0);
+    vec2 up = vec2(0.0015, 0.004);
+    float pits = noise(p * 95.0) * 0.6 + noise(p * 210.0) * 0.4;
+    float above = noise((p + up) * 95.0) * 0.6 + noise((p + up) * 210.0) * 0.4;
+    float gone = step(0.985, batch) * step(max(abs(tile.x), abs(tile.y)), 0.44 + 0.06 * pits);
+    float edge = smoothstep(0.34, 0.42, tile.y) - smoothstep(-0.34, -0.42, tile.y);
+    return 0.10 * (batch - 0.5) + 0.34 * (pits - above) + 0.07 * edge * (1.0 - gone) - gone * (0.20 + 0.10 * pits);
+}
+
+// The bare wall at p, in panels, a pixel being foot of a panel wide.
+float masonry(vec2 p, float foot) {
+    float tone = 0.89 + 0.30 * (fbm(p * 3.0) - 0.5);
+    // Rain runs down from the sills.
+    tone -= 0.16 * smoothstep(0.45, 0.85, noise(vec2(p.x * 16.0, p.y * 1.4)));
+    float near = 1.0 - smoothstep(0.004, 0.02, foot);
+    vec2 tile = fract(p * TILES) - 0.5;
+    tone -= 0.09 * near * smoothstep(0.42, 0.48, max(abs(tile.x), abs(tile.y)));
+    float close = 1.0 - smoothstep(0.003, 0.009, foot);
+    if (close > 0.0) tone += close * relief(p, tile);
+    return tone;
+}
+`;
+
 export const FRAGMENT = `#version 300 es
 precision highp float;
 precision highp int;
@@ -35,7 +82,6 @@ const float GROUND = -0.55;
 const float ROOF = 7.32;
 const float SPARE = 14.0;  // dark weeks past today: the ones not lived yet
 const float DEPTH = 0.9;
-const float TILES = 20.0;  // to a panel, each way
 
 // Today's room is larger than the window lets on, since the camera ends up in it.
 const vec3 TODAY_LO = vec3(-1.3, -0.35, -1.7);
@@ -49,21 +95,7 @@ const vec3 TUBE = vec3(0.62, 0.92, 0.84);
 const vec3 TELLY = vec3(0.30, 0.48, 1.0);
 const vec3 PHYTO = vec3(1.0, 0.16, 0.66);
 
-float hash(vec2 p) {
-    vec3 q = fract(vec3(p.xyx) * 0.1031);
-    q += dot(q, q.yzx + 33.33);
-    return fract((q.x + q.y) * q.z);
-}
-
-float noise(vec2 p) {
-    vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
-    return mix(mix(hash(i), hash(i + vec2(1, 0)), u.x), mix(hash(i + vec2(0, 1)), hash(i + vec2(1, 1)), u.x), u.y);
-}
-
-float fbm(vec2 p) {
-    return noise(p) * 0.55 + noise(p * 2.3 + 7.1) * 0.3 + noise(p * 5.1 + 3.7) * 0.15;
-}
-
+${MASONRY}
 // 1 inside a..b, with edges as soft as the footprint of the pixel.
 float band(float x, float a, float b, float w) {
     return clamp((x - a) / w + 0.5, 0.0, 1.0) * clamp((b - x) / w + 0.5, 0.0, 1.0);
@@ -204,32 +236,12 @@ vec3 spill(vec2 p, vec2 cell) {
     return sum;
 }
 
-// What only shows from close by: no two tiles are of one batch, each is worn
-// and pitted, its upper edge catches the sky, and here and there one has come off.
-float relief(vec2 p, vec2 tile) {
-    vec2 id = floor(p * TILES);
-    float batch = hash(id + 31.0);
-    vec2 up = vec2(0.0015, 0.004);
-    float pits = noise(p * 95.0) * 0.6 + noise(p * 210.0) * 0.4;
-    float above = noise((p + up) * 95.0) * 0.6 + noise((p + up) * 210.0) * 0.4;
-    float gone = step(0.985, batch) * step(max(abs(tile.x), abs(tile.y)), 0.44 + 0.06 * pits);
-    float edge = smoothstep(0.34, 0.42, tile.y) - smoothstep(-0.34, -0.42, tile.y);
-    return 0.10 * (batch - 0.5) + 0.34 * (pits - above) + 0.07 * edge * (1.0 - gone) - gone * (0.20 + 0.10 * pits);
-}
-
 vec3 concrete(vec2 p, vec2 cell, vec2 w) {
-    float tone = 0.80 + 0.18 * hash(cell + 21.0) + 0.30 * (fbm(p * 3.0) - 0.5);
-    // Rain runs down from the sills.
-    tone -= 0.16 * smoothstep(0.45, 0.85, noise(vec2(p.x * 16.0, p.y * 1.4)));
     float foot = max(w.x, w.y);
-    float near = 1.0 - smoothstep(0.004, 0.02, foot);
-    vec2 tile = fract(p * TILES) - 0.5;
-    tone -= 0.09 * near * smoothstep(0.42, 0.48, max(abs(tile.x), abs(tile.y)));
-    float close = 1.0 - smoothstep(0.003, 0.009, foot);
-    if (close > 0.0) tone += close * relief(p, tile);
+    float tone = masonry(p, foot) + 0.18 * (hash(cell + 21.0) - 0.5);
     // The seams between panels, tarred over by hand.
     vec2 seam = min(fract(p), 1.0 - fract(p));
-    float tar = 0.008 + 0.014 * noise(p * 9.0) + close * 0.005 * (noise(p * 45.0) - 0.5);
+    float tar = 0.008 + 0.014 * noise(p * 9.0) + (1.0 - smoothstep(0.003, 0.009, foot)) * 0.005 * (noise(p * 45.0) - 0.5);
     tone *= 1.0 - 0.62 * max(band(seam.x, -1.0, tar, w.x), band(seam.y, -1.0, tar, w.y));
     return vec3(0.60, 0.62, 0.66) * max(tone, 0.05);
 }
