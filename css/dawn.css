@@ -39,8 +39,10 @@
     padding: clamp(70px, 9vh, 110px) var(--edge) 0;
 }
 
+/* Always a word to a line: on one line it would run into the links beside it. */
 .dawn h2 {
-    font-size: clamp(130px, 25vw, 430px);
+    width: min-content;
+    font-size: clamp(130px, min(25vw, 40vh), 430px);
 }
 
 .dawn__ways {
