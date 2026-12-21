@@ -9,7 +9,7 @@ import { attachPlaylistPeek } from './playlist-peek.js';
 const DATA_URL = 'assets/playlists.json';
 
 /**
- * Renders the playlists as a row of covers in the bio column. The covers are
+ * Renders the playlists as a row of covers under the player. The covers are
  * too small to carry their names; hovering, focusing or tapping one opens a
  * window with its name and description (playlist-peek.js).
  *

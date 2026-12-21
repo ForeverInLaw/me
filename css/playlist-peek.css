@@ -1,5 +1,5 @@
 /* The window over the playlist row (playlist-peek.js). It lives on <body>,
-   outside the bio column, whose own scrolling would clip it. The outer box
+   outside the scene the row stands in, which would clip it. The outer box
    moves and casts the shadow, drawn around whatever the card's clip leaves
    while it opens out of the tile. */
 .playlist-peek {
@@ -43,8 +43,6 @@
     position: relative;
     aspect-ratio: 1;
     overflow: hidden;
-    /* Concentric with the card: its radius less the 8px inset. */
-    border-radius: calc(var(--radius-lg) - 8px);
     background: var(--raised-hover);
 }
 

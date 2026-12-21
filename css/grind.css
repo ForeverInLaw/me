@@ -1,124 +1,33 @@
-/* The portfolio index: big names in rows, hairline rules, status on a dot. */
-.works__head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    padding-bottom: 18px;
-    border-bottom: 1px solid var(--line);
-}
-
-.works__head h2 {
-    font-size: 18px;
-    font-weight: 800;
-    font-stretch: 125%;
-}
-
-.works__count {
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.project-card {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 300px) 96px;
-    align-items: center;
-    gap: 28px;
-    padding: 24px 0;
-    border-bottom: 1px solid var(--line);
-}
-
-/* The name and its tags step aside under the pointer. Moved, not padded: a
-   narrowing column would re-wrap the name halfway through. */
-.project-card__main {
-    transition: transform 280ms var(--ease-smooth-out);
-}
-
-.project-card h3 {
-    font-size: clamp(30px, 3.4vw, 48px);
-    font-weight: 800;
-    font-stretch: 112%;
-    line-height: 1;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
-    transition: color 200ms var(--ease-smooth-out);
-}
-
-/* Only where the pointer hovers: on a touch screen a tap would leave the row
-   shifted and lit until the next tap elsewhere. */
-@media (hover: hover) {
-    a.project-card:hover .project-card__main {
-        transform: translateX(14px);
-    }
-
-    a.project-card:hover h3 {
-        color: var(--accent);
-    }
-}
-
-.project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 12px;
-}
-
-.project-tag {
-    padding: 2px 10px;
-    border-radius: 999px;
-    background: var(--raised);
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 500;
-}
-
-.project-card__desc {
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.5;
-}
-
-.project-meta {
-    display: grid;
-    justify-items: end;
-    gap: 2px;
-    color: var(--muted);
-    font-size: 13px;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.status {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-weight: 600;
-}
-
-.status::before {
-    content: "";
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
-}
-
-.status--active { color: var(--status-active); }
-.status--wip { color: var(--status-wip); }
-.status--oss { color: var(--status-oss); }
-.status--archived { color: var(--status-archived); }
-
 /* ── the grind: GitHub activity rendered from assets/github.json ── */
 
 .grind {
+    padding: clamp(90px, 12vw, 170px) var(--edge) clamp(80px, 10vw, 140px);
     /* One line of a list: a push, a commit. */
     --row-h: 36px;
+}
+
+/* The section's own measure, for the layouts below. */
+.grind__inside {
     container-type: inline-size;
+    max-width: 1560px;
+    margin: 0 auto;
+}
+
+.grind__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.grind__head h2 {
+    font-size: clamp(110px, 20vw, 340px);
+}
+
+.grind__total {
+    color: var(--muted);
+    font-size: 17px;
 }
 
 /* Under a finger the lines grow into proper touch targets. */
@@ -133,8 +42,7 @@
     margin-top: 28px;
     color: var(--muted);
     font-size: clamp(28px, 3.2vw, 44px);
-    font-weight: 700;
-    font-stretch: 112%;
+    font-weight: 600;
     line-height: 1.12;
     letter-spacing: -0.02em;
     text-wrap: balance;
@@ -175,9 +83,8 @@
 
 .heatmap,
 .pushes {
-    border-radius: var(--radius-lg);
     background: var(--panel);
-    padding: 20px;
+    padding: 24px;
 }
 
 /* The month labels already add height above the cells; trimming the top
@@ -212,9 +119,10 @@
     row-gap: 4px;
 }
 
+/* A window, taller than it is wide, like the ones it stands for. */
 .heatmap__cell {
-    aspect-ratio: 1;
-    border-radius: 2px;
+    aspect-ratio: 5 / 6;
+    border-radius: 1px;
     background: var(--raised);
     transition: opacity 200ms ease, box-shadow 120ms ease-out;
 }
@@ -232,6 +140,8 @@
 .heatmap__cell[data-level="2"] { background: var(--heat-2); }
 .heatmap__cell[data-level="3"] { background: var(--heat-3); }
 .heatmap__cell[data-level="4"] { background: var(--accent); }
+
+.heatmap__cell.is-loudest { background: var(--phyto); }
 
 /* An inset ring, not an outline: the scroll wrapper clips anything drawn
    outside the cell, which cut the ring off the edge rows. */
@@ -397,8 +307,7 @@
     max-width: 44ch;
     color: var(--muted);
     font-size: clamp(20px, 2.2cqi, 28px);
-    font-weight: 700;
-    font-stretch: 112%;
+    font-weight: 600;
     line-height: 1.3;
     letter-spacing: -0.015em;
     text-wrap: pretty;
@@ -431,7 +340,7 @@
 /* Side by side only when the section is wide enough for ~13px cells next
    to the list; otherwise the year takes the full width and the pushes drop
    under it. Measured on the section, not the viewport, because the pinned
-   bio column eats a different share at every width. */
+   page is not the only thing that sets it. */
 @container (max-width: 1100px) {
     /* The records and the dial keep their two columns underneath. */
     .grind__body {
@@ -510,132 +419,36 @@
     }
 }
 
-/* ── narrow: rows stack; touch screens get the inline screenshot reel ── */
+/* ── the grind's arrival (grind-reveal.js) ──
+   The two charts draw themselves as they come up the screen; the words and
+   the lists around them are simply there. A chart starts unlit (.is-staged)
+   and JS marks its pieces .is-lit in order; these transitions are all the
+   motion there is, so scrolling back simply unlights them. They wait for the
+   arrival to begin (.is-arriving): on from the start, they would play the
+   charts going dark, off screen, while the page is still coming in. */
 
-@media (max-width: 1100px) {
-    .project-card {
-        grid-template-columns: minmax(0, 1fr) 96px;
-        gap: 10px 20px;
-    }
-
-    /* Full width here, and the copy is kept short enough to read whole. */
-    .project-card__desc {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        max-width: 60ch;
-        -webkit-line-clamp: none;
-        line-clamp: none;
-    }
+/* A week lights top to bottom (--row), so the year sweeps in on a slant. */
+.grind.is-arriving .heatmap__cell {
+    transition:
+        background-color 600ms var(--ease-smooth-out) calc(var(--row, 0) * 30ms),
+        opacity 200ms ease,
+        box-shadow 120ms ease-out;
 }
 
-@media (max-width: 900px) {
-    .project-card {
-        padding: 20px 0;
-    }
-
-    a.project-card:hover .project-card__main {
-        transform: none;
-    }
+.grind.is-staged .heatmap__cell:not(.is-lit) {
+    background-color: var(--raised);
 }
 
-/* The way to the rest of the works on a phone (works-more.js): a last row of
-   the list, ruled like the others. Hidden everywhere else. */
-.works__more {
-    display: none;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 60px;
-    border: 0;
-    border-bottom: 1px solid var(--line);
-    background: none;
-    color: var(--fg);
-    font: inherit;
-    font-size: 16px;
-    font-weight: 600;
-    text-align: left;
-    cursor: pointer;
+/* The hours come up one after another, clockwise from midnight, each growing
+   out of the rim to its height. */
+.grind.is-arriving .dial__bar {
+    transition:
+        stroke 200ms var(--ease-smooth-out),
+        opacity 400ms var(--ease-smooth-out),
+        stroke-dashoffset var(--duration-very-slow) var(--ease-smooth-out);
 }
 
-.works__more::after {
-    content: "+";
-    color: var(--muted);
-    font-size: 22px;
-    font-weight: 400;
-    line-height: 1;
-}
-
-/* A phone opens on the projects that have a picture; the others wait behind
-   the button until it marks the list whole. All in CSS, so the list never
-   paints long and then shortens. Never beside the desktop stage, which lists
-   every project. */
-@media (max-width: 768px) {
-    .js:not(.has-stage) .projects:not(.is-whole) .project-list > li:has(> .project-card:not([data-screenshot])) {
-        display: none;
-    }
-
-    .js:not(.has-stage) .projects:not(.is-whole) .works__more:not([hidden]) {
-        display: flex;
-    }
-}
-
-/* Touch screens never get the desktop stage, so each card carries its own
-   shot, opening once as it scrolls into view and its picture is ready (see
-   works-reel.js). */
-@media (max-width: 768px) and (hover: none) {
-    .project-shot {
-        grid-column: 1 / -1;
-        display: grid;
-        grid-template-rows: 0fr;
-        overflow: hidden;
-        opacity: 0;
-        transition:
-            grid-template-rows var(--resize-dur) var(--resize-ease),
-            opacity 180ms ease-out;
-    }
-
-    .project-shot.is-open {
-        grid-template-rows: 1fr;
-        opacity: 1;
-    }
-
-    /* Opened above the screen, where the reader is already past it: all at
-       once, so the page can be held still in the same frame. */
-    .project-shot.is-passed {
-        transition: none;
-    }
-
-    .project-shot__frame {
-        overflow: hidden;
-        border-radius: var(--radius-md);
-        background: var(--panel);
-    }
-
-    /* The stage's frame (project-stage.css): one shape for every project,
-       the shot whole in it, its margins filled from its own edges. */
-    .project-shot img {
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        object-fit: contain;
-        background: var(--panel) no-repeat;
-        opacity: 0;
-        transform: scale(1.04);
-        transition:
-            opacity var(--reveal-dur) var(--reveal-ease) 60ms,
-            transform var(--reveal-dur) var(--reveal-ease) 60ms;
-    }
-
-    .project-shot.is-open img {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-/* Entrance: the bio column and the heading are simply there; the works list
-   cascades in once, row by row, each by its --i (set in index.html ahead of
-   the first paint). Without JS it all simply sits there, so nothing depends
-   on the animation. */
-.js .project-list > li {
-    animation: rise-in var(--stagger-dur) var(--stagger-ease) both;
-    animation-delay: calc(var(--i, 0) * var(--stagger-stagger));
+.grind.is-staged .dial__bar:not(.is-lit) {
+    opacity: 0;
+    stroke-dashoffset: 1;
 }

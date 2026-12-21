@@ -1,4 +1,4 @@
-// The live local time beside the handle in the bio column, with a word on
+// The live local time beside the handle at the top of the page, with a word on
 // what that hour is worth. Runs on a 1s interval, paused when the tab is
 // hidden. Minute and hour changes go through swapText (.t-text-swap), which
 // changes the text at once for anyone who asked for less motion.

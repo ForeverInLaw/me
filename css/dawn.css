@@ -1,0 +1,100 @@
+/* The end of the night (dawn.js): --dawn runs 0 to 1 as the section comes up,
+   and the sky, the block under it and the ink of the words go with it. */
+.dawn {
+    --dawn: 0;
+    --ink: color-mix(in oklab, #0b1536 calc(var(--dawn) * 100%), var(--fg));
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: clip;
+    background: linear-gradient(#5f86c4, #a9bfdc 42%, #f3d3bd 72%, #f6b893);
+    color: var(--ink);
+}
+
+/* The night over the morning, let go of as it comes. */
+.dawn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(var(--bg), var(--sky) 45%, var(--sky-low));
+    opacity: calc(1 - var(--dawn));
+}
+
+.dawn__block {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.dawn__words {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 40px clamp(40px, 8vw, 140px);
+    padding: clamp(70px, 9vh, 110px) var(--edge) 0;
+}
+
+.dawn h2 {
+    font-size: clamp(130px, 25vw, 430px);
+}
+
+.dawn__ways {
+    display: grid;
+    gap: 2px;
+    justify-self: end;
+    padding-top: 1.2vw;
+    font-size: clamp(19px, 1.7vw, 26px);
+    font-weight: 600;
+}
+
+.dawn__ways a {
+    display: inline-flex;
+    gap: 0.6em;
+    align-items: baseline;
+    padding: 5px 0;
+    text-decoration: underline 2px transparent;
+    text-underline-offset: 0.25em;
+    transition: text-decoration-color 200ms var(--ease-smooth-out);
+}
+
+.dawn__ways span {
+    font-weight: 400;
+}
+
+@media (hover: hover) {
+    .dawn__ways a:hover {
+        text-decoration-color: currentColor;
+    }
+}
+
+.dawn__note {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    padding: 0 var(--edge) 18px;
+    font-size: 14px;
+}
+
+.dawn :focus-visible {
+    outline-color: currentColor;
+}
+
+@media (max-width: 899px) {
+    .dawn__words {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .dawn h2 {
+        font-size: 40vw;
+    }
+
+    .dawn__ways {
+        justify-self: start;
+    }
+}

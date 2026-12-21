@@ -1,39 +1,41 @@
 :root {
     color-scheme: dark;
 
-    /* Ground and surfaces: a warm near-black page, one raised tone for the
-       bio column, one more for chips and cards sitting on it. */
-    --bg: #0c0b0a;
-    --panel: #141210;
-    --raised: #1e1b18;
-    --raised-hover: #292520;
-    --line: #27231e;
+    /* The night over the block, from overhead down to the horizon, and the
+       wall it falls on. Surfaces are the same blue, a step lighter each. */
+    --sky-high: #050d2a;
+    --sky: #0c2058;
+    --sky-low: #2a4a86;
+    --bg: #0a1331;
+    --panel: #111c42;
+    --raised: #1b2955;
+    --raised-hover: #26366a;
+    --line: #26345f;
 
-    --fg: #f3efe8;
-    --muted: #a09a8f;
-    --accent: #f0ad52;
-    --on-accent: #0c0b0a;
+    --fg: #f2f4fa;
+    --muted: #a3b0cf;
+    /* A lamp in a window, and the ink that reads on it. */
+    --accent: #ffb861;
+    --on-accent: #0a1331;
 
     /* The steps up to the accent: a day's or an hour's share of the work
        (the heatmap, the dial). */
-    --heat-1: #3a2e1d;
-    --heat-2: #6b4f27;
-    --heat-3: #a97a37;
+    --heat-1: #433c50;
+    --heat-2: #8a664a;
+    --heat-3: #cc8f4e;
+    /* The loudest day of the year: somebody's grow lamp. */
+    --phyto: #ff5fc4;
+
+    /* The page's side margins. */
+    --edge: clamp(20px, 3.4vw, 56px);
 
     --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-    /* Corner scale. A box nested in another uses calc(outer - gap) so the two
-       curves stay concentric. */
-    --radius-xs: 6px;
-    --radius-sm: 10px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 22px;
+    /* Corners are cut, not rounded: sheet metal, glass and paper. */
+    --radius-xs: 2px;
+    --radius-sm: 3px;
+    --radius-lg: 4px;
 
-    --bio-width: clamp(340px, 30vw, 440px);
-    /* How much of the bio column's gradient shows over its panel. Any more
-       and the muted text falls under 4.5:1 on the gradient's lightest tone. */
-    --glow-opacity: 0.45;
 
     /* Motion: the transitions.dev scale, as far as this site uses it. A value
        is picked by what the motion is (a text swap, a reveal), never by which
@@ -67,7 +69,7 @@
     --icon-swap-blur: var(--blur-small);
     --icon-swap-start-scale: 0.25;
     --icon-swap-ease: var(--ease-in-out);
-    /* Lines rising in one after another: the works list. */
+    /* Things arriving one after another. */
     --stagger-dur: var(--duration-very-slow);
     --stagger-distance: var(--distance-medium);
     --stagger-stagger: var(--duration-stagger);

@@ -164,15 +164,6 @@ ol {
     transform: scale(var(--icon-swap-start-scale));
 }
 
-/* How the works first come in: the list's rows one after another, then the
-   stage. Only where they start from, so each ends as it is styled. */
-@keyframes rise-in {
-    from {
-        opacity: 0;
-        transform: translateY(var(--stagger-distance));
-    }
-}
-
 /* Delays go with the durations: a cascade left with only its delays would
    hold each row back unseen and then snap it in, one after another. */
 @media (prefers-reduced-motion: reduce) {

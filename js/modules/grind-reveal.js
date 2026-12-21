@@ -7,7 +7,7 @@
 // there one piece at a time: flicked past, it still plays out in order, and
 // scrolling back undoes it. Each part goes by its own place on the screen, so
 // one a few screens down a phone waits to be seen. The easing is CSS
-// (works-scroll.css).
+// (grind.css).
 
 import { motionMs } from './motion-tokens.js';
 
@@ -87,7 +87,7 @@ export function stageGrind(section) {
             return shareAbove(box.top, box.height, mark);
         });
         // The transitions come on with the first step of the arrival, never
-        // with the staging itself (works-scroll.css).
+        // with the staging itself (grind.css).
         if (shares.some((share) => share > 0)) section.classList.add('is-arriving');
         parts.forEach(({ light }, i) => light(shares[i]));
     };
