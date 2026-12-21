@@ -32,7 +32,7 @@ Must keep:
 - Selected Works list with real entries (name, year, role Client/Solo/Team, status Active/WIP/OSS/Archived, stack tags, link, optional screenshot in `screenshots/`).
 - Contact links: Telegram, GitHub, email (obfuscated), YouTube, Instagram, Spotify.
 
-Form: the year of contributions is drawn as a block of flats at night, a window to a day. The page opens on it, flies in through today's window to the player, walks along the seven main works as windows of the same wall, lists the others at its foot, and ends on the block at sunrise.
+Form: the year of contributions is drawn as a block of flats at night, a window to a day. The page opens on it, flies in through today's window to the player, opens the seven main works one after another as full-screen photographs of objects, stretches the other eight open on one screen, and ends on the block at sunrise.
 
 ## Brand Commitments
 

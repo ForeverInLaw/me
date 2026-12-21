@@ -1,0 +1,218 @@
+/* The main works, a screen to each: a photograph of an object in the colours of
+   its own wall, and the name standing between the wall and the object. Where
+   things stand is worked out by scenes.js from the object's place in its
+   picture; here is what they look like, and how a frame opens. */
+
+.scenes {
+    /* How much scrolling a frame takes to open, and then stands open for. */
+    --opens: 65vh;
+    --stands: 55vh;
+    /* Tall enough for a phone whose address bar has slid away. */
+    --screen: 100vh;
+    --screen: 100lvh;
+}
+
+.scene__frame {
+    position: relative;
+    display: block;
+    height: var(--screen);
+    overflow: clip;
+    background: var(--ground);
+    color: var(--ink);
+}
+
+.scene__frame:focus-visible {
+    outline-offset: -8px;
+    outline-color: currentColor;
+}
+
+.scene__photo {
+    position: absolute;
+    top: var(--photo-top, 0);
+    left: var(--photo-left, auto);
+    right: var(--photo-right, 0);
+    width: auto;
+    max-width: none;
+    height: var(--photo-height, 100%);
+    transform: scale(var(--zoom, 1));
+    transform-origin: var(--middle, 50% 50%);
+    /* The picture runs out into the wall. */
+    --out: linear-gradient(90deg, transparent var(--clear, 0%), #000 var(--solid, 26%)), linear-gradient(transparent, #000 var(--photo-top, 0%));
+    mask-image: var(--out);
+    mask-composite: intersect;
+}
+
+/* The object once more, cut out, in front of the name. */
+.scene__object {
+    mask-image: var(--out), var(--cut);
+    mask-size: 100% 100%;
+}
+
+/* On an upright screen the picture is a band with the words under it. */
+.scenes.is-upright .scene__photo {
+    --out: linear-gradient(transparent, #000 16%), linear-gradient(#000 88%, transparent), linear-gradient(90deg, transparent, #000 var(--side), #000 calc(100% - var(--side)), transparent);
+}
+
+.scene h3 {
+    position: absolute;
+    top: var(--name-top, 12vh);
+    left: var(--edge);
+    padding: 0.1em 0 0.24em;
+    margin-top: -0.1em;
+    overflow: clip;
+    color: var(--word);
+    font-size: var(--name-size, 17vw);
+    white-space: nowrap;
+}
+
+.scene h3 span {
+    display: inline-block;
+}
+
+.scene__about {
+    position: absolute;
+    bottom: calc(5.5vh + 100lvh - 100svh);
+    left: var(--edge);
+    width: min(36ch, 31vw);
+    font-size: 17px;
+}
+
+.scenes.is-upright .scene__about {
+    right: var(--edge);
+    bottom: calc(28px + 100lvh - 100svh);
+    width: auto;
+    max-width: 60ch;
+    font-size: 16px;
+}
+
+/* ── each one's wall, ink and name ── */
+
+#redstone {
+    --ground: #101013;
+    --ink: #f4efe9;
+    --word: #f4efe9;
+    --cut: url(../assets/works/redstone-mask.webp);
+}
+
+#customerai {
+    --ground: #d9c9b6;
+    --ink: #1d1712;
+    --word: #1d1712;
+    --cut: url(../assets/works/customerai-mask.webp);
+}
+
+/* Its words stand on the dark rock, which has more room on the right. */
+.scenes:not(.is-upright) #customerai .scene__about {
+    right: var(--edge);
+    left: auto;
+    color: #f8eddd;
+}
+
+#g3 {
+    --ground: #4c3a24;
+    --ink: #fff0d9;
+    --word: #ffd9a0;
+    --cut: url(../assets/works/g3-mask.webp);
+}
+
+#mosh {
+    --ground: #2a271f;
+    --ink: #f3f0e2;
+    --word: #c9e070;
+    --cut: url(../assets/works/mosh-mask.webp);
+}
+
+#trellis {
+    --ground: #d9c9b1;
+    --ink: #231a12;
+    --word: #a8452c;
+    --cut: url(../assets/works/trellis-mask.webp);
+}
+
+/* The slab lies under its words, so it comes out of the dark further on. */
+#balansear {
+    --clear: 12%;
+    --solid: 46%;
+    --ground: #0b1424;
+    --ink: #eef3ff;
+    --word: #eef3ff;
+    --cut: url(../assets/works/balansear-mask.webp);
+}
+
+#reed {
+    --ground: #a99a89;
+    --ink: #1a120c;
+    --word: #2a1510;
+    --cut: url(../assets/works/reed-mask.webp);
+}
+
+/* ── opening ── */
+
+/* Every frame is held to the screen while the next one opens over it. For that
+   a scene starts under the last screen of the one before. */
+.scenes.is-live .works__lead::after {
+    content: "";
+    display: block;
+    height: calc(var(--opens) + 25vh);
+}
+
+.scenes.is-live .works__head {
+    position: sticky;
+    top: var(--lift, 0);
+    min-height: var(--screen);
+}
+
+.scenes.is-live .scene {
+    height: calc(var(--screen) + 2 * var(--opens) + var(--stands));
+    margin-top: calc(-1 * (var(--screen) + var(--opens)));
+    pointer-events: none;
+    /* A link to a project leads to its open frame. */
+    scroll-margin-top: calc(-1 * var(--opens) - 2px);
+}
+
+.scenes.is-live .scene:last-child {
+    height: calc(var(--screen) + var(--opens) + var(--stands));
+}
+
+.scenes.is-live .scene__frame {
+    position: sticky;
+    top: 0;
+    pointer-events: auto;
+    clip-path: inset(var(--inset, 100% 0 0 0));
+}
+
+/* The dark that falls on a frame while the next one opens. */
+.scenes.is-live .scene__frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #050a1c;
+    opacity: calc(var(--gone, 0) * 0.7);
+    pointer-events: none;
+}
+
+/* Only an open frame says what it is: letter by letter the name comes up
+   behind the object, and then the words. */
+.scenes.is-live .scene h3 span {
+    transform: translateY(125%);
+}
+
+.scenes.is-live .scene__about > * {
+    opacity: 0;
+    transform: translateY(14px);
+}
+
+.scenes.is-live .scene.is-open h3 span {
+    transform: none;
+    transition: transform 720ms var(--ease-smooth-out) calc(var(--i) * 38ms);
+}
+
+.scenes.is-live .scene.is-open .scene__about > * {
+    opacity: 1;
+    transform: none;
+    transition: opacity 420ms ease-out 380ms, transform 620ms var(--ease-smooth-out) 380ms;
+}
+
+.scenes.is-live .scene.is-open .scene__about > :last-child {
+    transition-delay: 500ms;
+}

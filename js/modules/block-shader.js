@@ -11,9 +11,8 @@ void main() {
     gl_Position = vec4(position, 0.0, 1.0);
 }`;
 
-// The wall itself, on its own so that the wall of the works can be printed from
-// the same source (scripts/wall.mjs).
-export const MASONRY = `
+// The wall itself.
+const MASONRY = `
 const float TILES = 20.0;  // to a panel, each way
 
 float hash(vec2 p) {
