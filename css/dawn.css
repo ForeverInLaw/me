@@ -2,7 +2,8 @@
    and the sky, the block under it and the ink of the words go with it. */
 .dawn {
     --dawn: 0;
-    --ink: color-mix(in oklab, #0b1536 calc(var(--dawn) * 100%), var(--fg));
+    /* It turns quickly: halfway, neither ink reads on the sky. */
+    --ink: color-mix(in oklab, #0b1536 calc(clamp(0, (var(--dawn) - 0.64) * 9, 1) * 100%), var(--fg));
     position: relative;
     display: flex;
     flex-direction: column;
