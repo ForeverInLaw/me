@@ -35,6 +35,7 @@ const float GROUND = -0.55;
 const float ROOF = 7.32;
 const float SPARE = 14.0;  // dark weeks past today: the ones not lived yet
 const float DEPTH = 0.9;
+const float TILES = 20.0;  // to a panel, each way
 
 // Today's room is larger than the window lets on, since the camera ends up in it.
 const vec3 TODAY_LO = vec3(-1.3, -0.35, -1.7);
@@ -203,16 +204,32 @@ vec3 spill(vec2 p, vec2 cell) {
     return sum;
 }
 
+// What only shows from close by: no two tiles are of one batch, each is worn
+// and pitted, its upper edge catches the sky, and here and there one has come off.
+float relief(vec2 p, vec2 tile) {
+    vec2 id = floor(p * TILES);
+    float batch = hash(id + 31.0);
+    vec2 up = vec2(0.0015, 0.004);
+    float pits = noise(p * 95.0) * 0.6 + noise(p * 210.0) * 0.4;
+    float above = noise((p + up) * 95.0) * 0.6 + noise((p + up) * 210.0) * 0.4;
+    float gone = step(0.985, batch) * step(max(abs(tile.x), abs(tile.y)), 0.44 + 0.06 * pits);
+    float edge = smoothstep(0.34, 0.42, tile.y) - smoothstep(-0.34, -0.42, tile.y);
+    return 0.10 * (batch - 0.5) + 0.34 * (pits - above) + 0.07 * edge * (1.0 - gone) - gone * (0.20 + 0.10 * pits);
+}
+
 vec3 concrete(vec2 p, vec2 cell, vec2 w) {
     float tone = 0.80 + 0.18 * hash(cell + 21.0) + 0.30 * (fbm(p * 3.0) - 0.5);
     // Rain runs down from the sills.
     tone -= 0.16 * smoothstep(0.45, 0.85, noise(vec2(p.x * 16.0, p.y * 1.4)));
-    float near = 1.0 - smoothstep(0.004, 0.02, max(w.x, w.y));
-    vec2 tile = abs(fract(p * 20.0) - 0.5);
-    tone -= 0.09 * near * smoothstep(0.42, 0.48, max(tile.x, tile.y));
+    float foot = max(w.x, w.y);
+    float near = 1.0 - smoothstep(0.004, 0.02, foot);
+    vec2 tile = fract(p * TILES) - 0.5;
+    tone -= 0.09 * near * smoothstep(0.42, 0.48, max(abs(tile.x), abs(tile.y)));
+    float close = 1.0 - smoothstep(0.003, 0.009, foot);
+    if (close > 0.0) tone += close * relief(p, tile);
     // The seams between panels, tarred over by hand.
     vec2 seam = min(fract(p), 1.0 - fract(p));
-    float tar = 0.008 + 0.014 * noise(p * 9.0);
+    float tar = 0.008 + 0.014 * noise(p * 9.0) + close * 0.005 * (noise(p * 45.0) - 0.5);
     tone *= 1.0 - 0.62 * max(band(seam.x, -1.0, tar, w.x), band(seam.y, -1.0, tar, w.y));
     return vec3(0.60, 0.62, 0.66) * max(tone, 0.05);
 }
@@ -226,15 +243,17 @@ vec3 facade(vec3 o, vec3 d, float t, float pixel) {
 
     vec3 street = vec3(1.0, 0.46, 0.14) * 0.20 * exp(-max(p.y - GROUND, 0.0) * 0.75) * (0.6 + 0.4 * sin(p.x * 0.9));
     vec3 light = ambient() * (0.55 + 0.45 * p.y / FLOORS) + street * (1.0 - uDawn);
-    vec3 col = concrete(p, cell, w) * light;
+    vec3 wall = concrete(p, cell, w);
+    vec3 thrown = spill(p, cell);
+    vec3 col = wall * light;
 
     bool home = p.y >= 0.0 && p.y < FLOORS;
     if (!home) {
         // The parapet above the top floor and the plinth under the first.
         col *= p.y < 0.0 ? 0.62 : 0.80;
-        return col + concrete(p, cell, w) * spill(p, cell) * 0.16;
+        return col + wall * thrown * 0.16;
     }
-    col += concrete(p, cell, w) * spill(p, cell) * 0.26;
+    col += wall * thrown * 0.26;
 
     vec4 r = openingOf(cell.x);
     bool loggia = isLoggia(cell.x);
@@ -242,7 +261,7 @@ vec3 facade(vec3 o, vec3 d, float t, float pixel) {
         vec3 painted = mix(vec3(0.24, 0.38, 0.46), vec3(0.52, 0.42, 0.26), step(0.55, hash(vec2(cell.x, 4.0))));
         float front = box(f, vec4(0.05, 0.06, 0.95, 0.385), w);
         float ribs = 0.86 + 0.14 * smoothstep(0.3, 0.5, abs(fract(f.x * 14.0) - 0.5)) * (1.0 - smoothstep(0.01, 0.05, w.x));
-        col = mix(col, painted * ribs * (light * 1.1 + spill(p, cell) * 0.25), front);
+        col = mix(col, painted * ribs * (light * 1.1 + thrown * 0.25), front);
     }
 
     float glass = box(f, r, w);
@@ -288,13 +307,30 @@ vec4 skyline(vec3 d) {
     return sum;
 }
 
+// How much of the pixel the block covers where the ray meets its wall at p: the
+// outline is as soft as the pixel's own footprint there, however slanted.
+float coverage(vec2 p, vec3 ray) {
+    vec2 perX = (uLook[0].xy * ray.z - ray.xy * uLook[0].z) / (ray.z * ray.z);
+    vec2 perY = (uLook[1].xy * ray.z - ray.xy * uLook[1].z) / (ray.z * ray.z);
+    vec2 w = max(sqrt(perX * perX + perY * perY) * uCam.z * 2.0 / uRes.y, 1e-5);
+    return band(p.x, 0.0, uWeeks + SPARE, w.x) * band(p.y, GROUND - 1.0, ROOF, w.y);
+}
+
+// A shoulder on the highlights, so a bright room keeps its colour.
+vec3 develop(vec3 col) {
+    return pow(1.0 - exp(-col * 1.55), vec3(1.0 / 2.2));
+}
+
 void main() {
     vec2 q = (2.0 * gl_FragCoord.xy - uRes) / uRes.y;
     q.y += uShift;
-    vec3 d = normalize(uLook * vec3(q, -uFocal));
+    vec3 ray = uLook * vec3(q, -uFocal);
+    vec3 d = normalize(ray);
     float pixel = 2.0 / (uRes.y * uFocal);
     vec3 col = vec3(0);
-    float alpha = 1.0;
+    // What stands behind the block, and how much of the pixel is the block's.
+    vec4 behind = vec4(0);
+    float cover = 1.0;
 
     if (uCam.z < 0.0) {
         col = todaysRoom(uCam - vec3(uToday, 0.0), d);
@@ -317,15 +353,16 @@ void main() {
         }
         vec3 p = o + d * toWall;
         bool built = toWall < 1e5 && p.y > GROUND && p.y < ROOF && p.x > 0.0 && p.x < uWeeks + SPARE;
+        if (wet == 0.0) {
+            cover = toWall < 1e5 ? coverage(p.xy, ray) : 0.0;
+            built = cover > 0.0;
+            if (cover < 1.0) behind = skyline(d);
+        }
         float far = walked + toWall;
         if (built) {
             col = facade(o, d, toWall, pixel * (1.0 + walked / max(toWall, 0.1)) * (wet > 0.0 ? 2.5 : 1.0));
             col = mix(haze(), col, exp(-max(far - 14.0, 0.0) * 0.0075));
-        } else if (wet == 0.0) {
-            vec4 city = skyline(d);
-            col = city.rgb;
-            alpha = city.a;
-        } else {
+        } else if (wet > 0.0) {
             col = haze() * 0.8;
         }
         if (wet > 0.0) {
@@ -334,11 +371,10 @@ void main() {
         }
     }
 
-    // A shoulder on the highlights, so a bright room keeps its colour.
-    col = 1.0 - exp(-col * 1.55);
-    col = pow(col, vec3(1.0 / 2.2));
-    col += (hash(gl_FragCoord.xy) - 0.5) / 255.0 * 2.0;
-    fragColor = vec4(clamp(col, 0.0, 1.0) * alpha, alpha);
+    float grain = (hash(gl_FragCoord.xy) - 0.5) / 255.0 * 2.0;
+    vec4 front = vec4(clamp(develop(col) + grain, 0.0, 1.0), 1.0) * cover;
+    vec4 back = vec4(clamp(develop(behind.rgb) + grain, 0.0, 1.0), 1.0) * behind.a;
+    fragColor = front + back * (1.0 - cover);
 }`;
 
 // What the scene (hero.js) has to know of the geometry above to put the camera
