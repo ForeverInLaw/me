@@ -1,7 +1,15 @@
 /* "Selected works" (floors.js): one wall, three floors, a project to a window.
    Each window's own --light is what it throws on the wall; --ratio is its
    shape and --tall its height, in hundredths of the screen's. */
+/* How far a window's light is on. Registered, so that colours mixed by it fade. */
+@property --on {
+    syntax: "<percentage>";
+    inherits: true;
+    initial-value: 0%;
+}
+
 .works {
+    --light-fade: 600ms var(--ease-in-out);
     /* A panel of the wall: grain, and the damp that runs down from the sills. */
     --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .8 0 0 0 0 .82 0 0 0 .6 -.2'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
     --damp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .0022' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .03 0 0 0 0 .04 0 0 0 0 .09 0 0 0 2.2 -.85'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
@@ -52,7 +60,7 @@
     /* Light adds to the wall; painted over it, it would only be fog. */
     mix-blend-mode: screen;
     opacity: 0;
-    transition: opacity 500ms var(--ease-in-out);
+    transition: opacity var(--light-fade);
     pointer-events: none;
 }
 
@@ -62,9 +70,11 @@
     position: absolute;
     inset: calc(100% + 1px) -2.2% auto;
     height: 12px;
-    background: linear-gradient(#3a487c, #1f2b59);
+    background: linear-gradient(
+        color-mix(in srgb, color-mix(in srgb, var(--light) 60%, #5c6a9c) var(--on), #3a487c),
+        color-mix(in srgb, color-mix(in srgb, var(--light) 22%, #1f2b59) var(--on), #1f2b59)
+    );
     box-shadow: 0 14px 18px -6px rgb(3 7 24 / 0.75);
-    transition: background-color 500ms;
 }
 
 /* Inside the frame, so nothing of the picture is lost behind it. */
@@ -101,7 +111,7 @@
     background: linear-gradient(200deg, #31487f, #101a40 42%, #070d26);
     box-shadow: inset 0 14px 26px 8px rgb(3 7 24 / 0.6);
     opacity: 0;
-    transition: opacity 260ms var(--ease-in-out);
+    transition: opacity var(--light-fade);
 }
 
 /* With JS the lights are off until the window is reached. */
@@ -119,46 +129,18 @@
 }
 
 .flat {
-    --frame: #59658f;
+    --frame: color-mix(in srgb, color-mix(in srgb, var(--light) 14%, #a9b0c6) var(--on), #59658f);
+    transition: --on var(--light-fade);
 }
 
 html:not(.js) .flat,
 .flat.is-lit {
-    --frame: color-mix(in srgb, var(--light) 14%, #a9b0c6);
+    --on: 100%;
 }
 
 html:not(.js) .flat__window::before,
 .flat.is-lit .flat__window::before {
     opacity: 0.46;
-}
-
-.flat.is-lit .flat__window::after {
-    background: linear-gradient(color-mix(in srgb, var(--light) 60%, #5c6a9c), color-mix(in srgb, var(--light) 22%, #1f2b59));
-}
-
-/* A tube catches on the second try. */
-@media (prefers-reduced-motion: no-preference) {
-    .flat.is-lit .flat__pane::after {
-        animation: tube-on 520ms linear;
-    }
-
-    .flat.is-lit .flat__window::before {
-        animation: tube-glow 520ms linear;
-    }
-}
-
-@keyframes tube-on {
-    0% { opacity: 0.93; }
-    14%, 24% { opacity: 0.35; }
-    34%, 58% { opacity: 0.85; }
-    100% { opacity: 0; }
-}
-
-@keyframes tube-glow {
-    0% { opacity: 0; }
-    14%, 24% { opacity: 0.2; }
-    34%, 58% { opacity: 0.05; }
-    100% { opacity: 0.46; }
 }
 
 /* Nothing to look at from outside: the curtains are drawn and lit from behind. */
