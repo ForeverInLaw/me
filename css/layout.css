@@ -10,7 +10,9 @@ body {
 .works__head h2,
 .grind__head h2,
 .dawn h2,
-.flat h3 {
+.flat h3,
+.doors h3,
+.door h4 {
     font-stretch: 62%;
     font-weight: 800;
     line-height: 0.88;

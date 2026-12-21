@@ -1,0 +1,123 @@
+/* The projects past the walk (doors.js): a list at the foot of the same wall,
+   and beside it, where there is a pointer to ask with, one window that shows
+   whichever of them is pointed at. Those with nothing to show keep it curtained. */
+.doors {
+    position: relative;
+    padding: 130px var(--edge) 140px;
+}
+
+.doors h3 {
+    font-size: clamp(56px, 7.4vw, 124px);
+}
+
+.doors ul {
+    margin-top: 34px;
+}
+
+.door {
+    border-top: 1px solid rgb(163 176 207 / 0.24);
+    /* Reached from the index, a row stops clear of the top of the screen. */
+    scroll-margin-top: 30vh;
+}
+
+.door:last-child {
+    border-bottom: 1px solid rgb(163 176 207 / 0.24);
+}
+
+.door__link {
+    display: grid;
+    gap: 6px 32px;
+    padding: 22px 0;
+}
+
+.door h4 {
+    font-size: clamp(34px, 3vw, 48px);
+    transition: color 300ms var(--ease-smooth-out);
+}
+
+.door:target h4,
+.door__link:focus-visible h4 {
+    color: color-mix(in srgb, var(--light) 80%, #fff);
+}
+
+@media (hover: hover) {
+    .door__link:hover h4 {
+        color: color-mix(in srgb, var(--light) 80%, #fff);
+    }
+}
+
+.doors__window {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .door__link {
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+        align-items: baseline;
+    }
+
+    .door .flat__meta {
+        grid-column: 2;
+    }
+}
+
+@media (min-width: 900px) and (hover: hover) {
+    .js .doors {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+        gap: 6vw;
+        align-items: start;
+    }
+
+    .doors__window {
+        position: sticky;
+        top: 24vh;
+        /* Sticky, it is a layer of its own, light and all: over the masonry. */
+        z-index: 2;
+        display: block;
+        margin-top: 60px;
+    }
+}
+
+/* ── its room ── */
+
+.doors__room {
+    position: relative;
+    aspect-ratio: 1.72;
+}
+
+.doors__room img {
+    position: absolute;
+    inset: var(--jamb);
+    width: calc(100% - 2 * var(--jamb));
+    height: calc(100% - 2 * var(--jamb));
+    object-fit: cover;
+    object-position: 50% 0;
+    opacity: 0;
+    transition: opacity 260ms var(--ease-in-out);
+}
+
+.doors__room img.is-shown {
+    opacity: 1;
+}
+
+/* Two halves, drawn aside for whoever has something to show. */
+.doors__curtain {
+    position: absolute;
+    inset: var(--jamb) 50% var(--jamb) var(--jamb);
+    background:
+        linear-gradient(rgb(255 255 255 / 0.22), transparent 55%, rgb(30 8 20 / 0.5)),
+        repeating-linear-gradient(90deg, rgb(60 20 10 / 0.42) 0 2px, transparent 9px 17px, rgb(60 20 10 / 0.30) 22px, transparent 30px 41px, rgb(60 20 10 / 0.42) 46px),
+        var(--light);
+    transform-origin: 0 0;
+    transition: transform 700ms var(--ease-smooth-out);
+}
+
+.doors__curtain:last-child {
+    inset: var(--jamb) var(--jamb) var(--jamb) 50%;
+    transform-origin: 100% 0;
+}
+
+.doors__window.is-open .doors__curtain {
+    transform: scaleX(0.07);
+}

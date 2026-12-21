@@ -1,5 +1,7 @@
 import { initHero } from './modules/hero.js';
 import { initFloors } from './modules/floors.js';
+import { initDoors } from './modules/doors.js';
+import { initWays } from './modules/ways.js';
 import { initDawn } from './modules/dawn.js';
 import { initAvatar } from './modules/avatar.js';
 import { initEmailLinks, initSocials } from './modules/socials.js';
@@ -13,6 +15,8 @@ import { prefersReducedMotion } from './modules/viewport.js';
 document.addEventListener('DOMContentLoaded', () => {
     const hero = initHero();
     initFloors();
+    initDoors();
+    initWays();
     initAvatar();
     initSocials();
     initEmailLinks();
@@ -21,6 +25,6 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!prefersReducedMotion()) stageGrind(document.querySelector('.grind'));
     });
     initPlaylists();
-    initLocalTime();
+    initLocalTime().catch((error) => console.error('No clock:', error));
     initDawn().catch((error) => console.error('No morning today:', error));
 });

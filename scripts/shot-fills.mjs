@@ -19,7 +19,7 @@ const FRAME_RATIO = 16 / 9;
 /** The screenshots the works list names, in its order. */
 export async function screenshotPaths() {
     const html = await readFile(new URL('index.html', ROOT), 'utf8');
-    return Array.from(html.matchAll(/<img src="(screenshots\/[^"]+)"/g), ([, path]) => path);
+    return Array.from(html.matchAll(/(?:src|data-shot)="(screenshots\/[^"]+)"/g), ([, path]) => path);
 }
 
 /**
