@@ -1,0 +1,423 @@
+/* "Selected works" (floors.js): one wall, three floors, a project to a window.
+   Each window's own --light is what it throws on the wall; --ratio is its
+   shape and --tall its height, in hundredths of the screen's. */
+.works {
+    /* A panel of the wall: grain, and the damp that runs down from the sills. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .8 0 0 0 0 .82 0 0 0 .6 -.2'/%3E%3C/filter%3E%3Crect width='320' height='320' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    --damp: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.007 .0022' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .03 0 0 0 0 .04 0 0 0 0 .09 0 0 0 2.2 -.85'/%3E%3C/filter%3E%3Crect width='900' height='900' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+    /* Small square tiles, the way these blocks were faced. */
+    --tiles: repeating-linear-gradient(rgb(6 10 30 / 0.20) 0 1px, transparent 1px 44px), repeating-linear-gradient(90deg, rgb(6 10 30 / 0.20) 0 1px, transparent 1px 44px);
+    --wall: #242a43;
+    --seam: #080d22;
+    position: relative;
+    /* The light around a window may reach past the page. */
+    overflow: clip;
+    background: var(--tiles), var(--grain), var(--damp), var(--wall);
+}
+
+.works__head h2 {
+    font-size: clamp(110px, 16.6vw, 300px);
+}
+
+.works__head p {
+    margin-top: 18px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.flat__link {
+    display: block;
+}
+
+.flat__link:focus-visible {
+    outline-offset: 12px;
+}
+
+/* ── the window ── */
+
+/* The opening in the wall: the light it throws around, then the pane, then
+   the thickness of the wall over the pane's edges. */
+.flat__window {
+    position: relative;
+    display: block;
+    aspect-ratio: var(--ratio);
+    background: #060b20;
+}
+
+.flat__window::before {
+    content: "";
+    position: absolute;
+    inset: -42% -30%;
+    background: radial-gradient(closest-side, var(--light) 34%, color-mix(in srgb, var(--light) 34%, transparent) 62%, color-mix(in srgb, var(--light) 9%, transparent) 82%, transparent);
+    /* Light adds to the wall; painted over it, it would only be fog. */
+    mix-blend-mode: screen;
+    opacity: 0;
+    transition: opacity 500ms var(--ease-in-out);
+    pointer-events: none;
+}
+
+/* The sill, lit from above by the room. */
+.flat__window::after {
+    content: "";
+    position: absolute;
+    inset: calc(100% + 1px) -2.2% auto;
+    height: 12px;
+    background: linear-gradient(#3a487c, #1f2b59);
+    box-shadow: 0 14px 18px -6px rgb(3 7 24 / 0.75);
+    transition: background-color 500ms;
+}
+
+/* Inside the frame, so nothing of the picture is lost behind it. */
+.flat__window img,
+.flat__curtain {
+    position: absolute;
+    inset: 7px;
+    width: calc(100% - 14px);
+    height: calc(100% - 14px);
+}
+
+.flat__window img {
+    object-fit: cover;
+    /* Slightly larger than its frame and shifted as it passes (--look), the
+       way a room slides behind a window you walk by. */
+    transform: scale(1.05) translateX(var(--look, 0%));
+    transform-origin: 50% 0;
+    object-position: 50% 0;
+}
+
+/* The pane clips the picture; the glow around it must stay unclipped, so the
+   clip is on a layer of its own. */
+.flat__pane {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+}
+
+/* The dark in the room, over the picture, with the evening sky in the glass. */
+.flat__pane::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(200deg, #31487f, #101a40 42%, #070d26);
+    box-shadow: inset 0 14px 26px 8px rgb(3 7 24 / 0.6);
+    opacity: 0;
+    transition: opacity 260ms var(--ease-in-out);
+}
+
+/* With JS the lights are off until the window is reached. */
+.js .flat:not(.is-lit) .flat__pane::after {
+    opacity: 0.93;
+}
+
+/* The frame, over the picture and the dark alike. */
+.flat__pane::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    box-shadow: inset 0 0 0 7px var(--frame), inset 0 0 0 8px rgb(3 7 24 / 0.5);
+}
+
+.flat {
+    --frame: #59658f;
+}
+
+html:not(.js) .flat,
+.flat.is-lit {
+    --frame: color-mix(in srgb, var(--light) 14%, #a9b0c6);
+}
+
+html:not(.js) .flat__window::before,
+.flat.is-lit .flat__window::before {
+    opacity: 0.46;
+}
+
+.flat.is-lit .flat__window::after {
+    background: linear-gradient(color-mix(in srgb, var(--light) 60%, #5c6a9c), color-mix(in srgb, var(--light) 22%, #1f2b59));
+}
+
+/* A tube catches on the second try. */
+@media (prefers-reduced-motion: no-preference) {
+    .flat.is-lit .flat__pane::after {
+        animation: tube-on 520ms linear;
+    }
+
+    .flat.is-lit .flat__window::before {
+        animation: tube-glow 520ms linear;
+    }
+}
+
+@keyframes tube-on {
+    0% { opacity: 0.93; }
+    14%, 24% { opacity: 0.35; }
+    34%, 58% { opacity: 0.85; }
+    100% { opacity: 0; }
+}
+
+@keyframes tube-glow {
+    0% { opacity: 0; }
+    14%, 24% { opacity: 0.2; }
+    34%, 58% { opacity: 0.05; }
+    100% { opacity: 0.46; }
+}
+
+/* Nothing to look at from outside: the curtains are drawn and lit from behind. */
+.flat__curtain {
+    background:
+        radial-gradient(70% 60% at 50% 30%, rgb(255 255 255 / 0.55), transparent 75%),
+        linear-gradient(transparent 60%, rgb(30 8 20 / 0.55)),
+        repeating-linear-gradient(90deg, rgb(60 20 10 / 0.42) 0 2px, transparent 9px 17px, rgb(60 20 10 / 0.30) 22px, transparent 30px 41px, rgb(60 20 10 / 0.42) 46px),
+        linear-gradient(90deg, transparent 49.6%, rgb(60 20 10 / 0.7) 49.9% 50.1%, transparent 50.4%),
+        var(--light);
+}
+
+/* ── the name, on the wall under its sill ── */
+
+.flat__sign {
+    container-type: inline-size;
+    position: relative;
+    margin-top: 34px;
+}
+
+.flat__words {
+    display: grid;
+    gap: 12px 40px;
+}
+
+.flat h3 {
+    font-size: clamp(60px, min(7vw, 12.5vh), 116px);
+    transition: color 300ms var(--ease-smooth-out);
+}
+
+.flat__about {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+}
+
+.flat__desc {
+    max-width: 58ch;
+    font-size: 15px;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+.flat__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.status {
+    font-weight: 600;
+}
+
+.status--active { color: var(--status-active); }
+.status--wip { color: var(--status-wip); }
+.status--oss { color: var(--status-oss); }
+.status--archived { color: var(--status-archived); }
+
+/* Under a narrow window the name keeps to one line. */
+@container (max-width: 739px) {
+    .flat h3 {
+        font-size: min(clamp(60px, min(7vw, 12.5vh), 116px), 13.4cqi);
+    }
+}
+
+@container (min-width: 740px) {
+    .flat h3 {
+        font-size: min(clamp(60px, min(7vw, 12.5vh), 116px), 10cqi);
+    }
+
+    .flat__words {
+        grid-template-columns: fit-content(56%) minmax(0, 1fr);
+    }
+
+    .flat__about {
+        padding-top: 4px;
+    }
+}
+
+@media (hover: hover) {
+    .flat__link:hover h3 {
+        color: color-mix(in srgb, var(--light) 80%, #fff);
+    }
+
+    .flat.is-lit .flat__link:hover .flat__window::before {
+        opacity: 0.68;
+    }
+}
+
+/* ── in a column ── */
+
+.works {
+    padding: 110px var(--edge) 90px;
+}
+
+.floor {
+    display: grid;
+    gap: 76px;
+    margin-top: 76px;
+}
+
+/* Room for two abreast, but not for a walk. */
+@media (min-width: 900px) {
+    .floor {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        gap: 90px 7vw;
+    }
+}
+
+.plan {
+    display: none;
+}
+
+/* The same condition as WALK_QUERY in floors.js: a wall to walk along. */
+@media (min-width: 900px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+    .js .works {
+        /* Where the sills are, and what a hundredth of the screen is worth to
+           a window: a low screen gives more of itself to the words. */
+        --sill: 72vh;
+        --unit: 1vh;
+        padding: 0;
+    }
+
+    .js .works__stage {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .js .works__wall {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 300vh;
+        background: none;
+        will-change: transform;
+    }
+
+    /* Each floor hangs where the walk needs it (floors.js sets its left). The
+       wall runs on past both its ends, so no edge of it is ever on screen. */
+    .js .floor {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+        width: max-content;
+        height: 100vh;
+        margin: 0;
+        padding: 0 9vw;
+        background: linear-gradient(var(--seam) 7px, transparent 7px), var(--tiles), var(--grain), var(--damp), var(--wall);
+    }
+
+    .js .floor:nth-of-type(1) { padding-left: calc(9vw + min(46vw, 760px)); }
+    .js .floor:nth-of-type(2) { top: 100vh; }
+    .js .floor:nth-of-type(3) { top: 200vh; }
+
+    .js .floor--back {
+        flex-direction: row-reverse;
+    }
+
+    .js .works__head {
+        position: absolute;
+        z-index: 1;
+        top: 0;
+        left: var(--edge);
+        display: grid;
+        align-content: center;
+        width: min(46vw, 760px);
+        height: 100vh;
+    }
+
+    .js .works__head h2 {
+        max-width: 4em;
+    }
+
+    /* All the sills of a floor are in one line, the names under them. */
+    .js .flat {
+        position: relative;
+        display: grid;
+        align-content: end;
+        flex: none;
+        width: calc(var(--tall) * var(--ratio) * var(--unit));
+        margin: 0 5vw;
+        padding-bottom: calc(100vh - var(--sill));
+    }
+
+    .js .flat__sign {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        margin-top: 32px;
+    }
+
+    .js .flat__link {
+        position: relative;
+    }
+
+    /* The seam to the next panel. */
+    .js .flat::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: -5vw;
+        width: 7px;
+        background: var(--seam);
+    }
+
+    @media (max-height: 840px) {
+        .js .works {
+            --sill: 64vh;
+            --unit: 0.88vh;
+        }
+
+        .js .flat__sign {
+            margin-top: 24px;
+        }
+    }
+
+    /* Where we are on the wall. */
+    .js .plan {
+        position: absolute;
+        right: var(--edge);
+        top: 20px;
+        display: grid;
+        gap: 4px;
+        padding: 8px;
+        background: #0a1331;
+    }
+
+    .plan__floor {
+        display: flex;
+        gap: 4px;
+    }
+
+    .plan__pane {
+        width: 18px;
+        height: 13px;
+        border: 0;
+        background: #2a3868;
+        cursor: pointer;
+        transition: background-color 300ms;
+    }
+
+    .plan__pane.is-lit {
+        background: var(--light);
+    }
+
+    @media (hover: hover) {
+        .plan__pane:hover {
+            background: var(--fg);
+        }
+    }
+}

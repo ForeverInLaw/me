@@ -24,7 +24,12 @@ const CARD_HTML = `
         </div>
     </a>`.trim();
 
-export function initSpotify() {
+// Spotify names its covers by size: this is the 300px one it sends, asked for
+// at 640px, since the cover hangs on the wall as large as a poster.
+const posterOf = (url) => safeUrl(url).replace('ab67616d00001e02', 'ab67616d0000b273');
+
+/** `onCover` hears the address of each new cover, for the room it hangs in (hero.js). */
+export function initSpotify({ onCover } = {}) {
     const spotifyWidget = document.getElementById('spotify-now-playing');
     const spotifyTitle = document.querySelector('.spotify-title');
 
@@ -96,7 +101,9 @@ export function initSpotify() {
         swapText(card.querySelector('.np-card__title .t-text-swap'), t.name);
         swapText(card.querySelector('.np-card__artist .t-text-swap'), t.artists);
         card.querySelector('.np-card__bar').style.transform = barScale(data);
-        return swapAlbumArt(card.querySelector('.np-card__art'), safeUrl(t.albumArt));
+        const cover = posterOf(t.albumArt);
+        if (cover) onCover?.(cover);
+        return swapAlbumArt(card.querySelector('.np-card__art'), cover);
     }
 
     /** Puts `text` in the card's place. Asked again for what it shows, it leaves it be. */

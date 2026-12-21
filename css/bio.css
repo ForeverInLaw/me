@@ -1,41 +1,14 @@
-/* The pinned bio column: who, what, where to find, what is playing. */
-.bio {
-    display: flex;
-    flex-direction: column;
-    gap: 26px;
-    padding: 44px 40px 36px;
-}
-
-/* The surface under the column: the flat panel, and over it the gradient
-   bio-glow.js draws, let in once its first frame is there. */
-.bio-glow {
-    overflow: hidden;
-    background: var(--panel);
-}
-
-.bio-glow canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    transition: opacity var(--reveal-dur) var(--reveal-ease);
-}
-
-.bio-glow.is-lit canvas {
-    opacity: var(--glow-opacity);
-}
-
+/* Who this is, where to find them (hero.css places both), and what is playing. */
 .who {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
 }
 
 .who__avatar {
     flex: none;
-    width: 64px;
-    height: 64px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     background: var(--raised);
     overflow: hidden;
@@ -55,7 +28,7 @@
 }
 
 .who__meta {
-    color: var(--muted);
+    color: var(--fg);
     font-size: 14px;
     line-height: 1.45;
 }
@@ -64,26 +37,6 @@
     color: var(--accent);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
-}
-
-.bio__name {
-    font-size: clamp(40px, 3.6vw, 54px);
-    font-weight: 900;
-    font-stretch: 125%;
-    line-height: 0.92;
-    letter-spacing: -0.03em;
-}
-
-.bio__line {
-    max-width: 34ch;
-    color: var(--muted);
-    font-size: 18px;
-    line-height: 1.5;
-}
-
-.bio__line strong {
-    color: var(--fg);
-    font-weight: 500;
 }
 
 /* Icon tiles in one row, sized by the column, with a line under them that
@@ -354,17 +307,11 @@
     }
 }
 
-/* ── music: now playing + playlists, pinned to the bottom of the column ── */
-
-.music {
-    display: grid;
-    gap: 10px;
-    margin-top: auto;
-}
+/* ── music: the player (its place in the scene is hero.css) ── */
 
 .music__title {
-    color: var(--muted);
-    font-size: 13px;
+    color: var(--fg);
+    font-size: 17px;
     font-weight: 500;
     transition: opacity 0.3s ease;
 }
@@ -373,21 +320,6 @@
     opacity: 0.45;
 }
 
-#spotify-now-playing {
-    /* Named, since the cover's corner is worked out from it. */
-    --np-radius: var(--radius-xl);
-    min-height: 88px;
-    border-radius: var(--np-radius);
-    background: var(--raised);
-    overflow: hidden;
-    transition: background-color 200ms var(--ease-smooth-out);
-}
-
-@media (hover: hover) {
-    #spotify-now-playing:hover {
-        background: var(--raised-hover);
-    }
-}
 
 .np-card {
     animation: fade-in var(--reveal-dur) var(--reveal-ease);
@@ -399,10 +331,8 @@
 .np-placeholder {
     display: flex;
     align-items: center;
-    gap: 14px;
-    --np-pad: 12px;
-    min-height: 88px;
-    padding: var(--np-pad);
+    gap: var(--poster-gap);
+    min-height: var(--poster);
 }
 
 @keyframes fade-in {
@@ -414,16 +344,12 @@
        glitch, so this slot barely scales. */
     --icon-swap-start-scale: 0.94;
     position: relative;
-    flex: 0 0 64px;
-    width: 64px;
-    height: 64px;
-    /* Concentric with the card around it: its corner, less the gap between.
-       That comes to the playlist covers' corner below. */
-    border-radius: calc(var(--np-radius) - var(--np-pad));
+    flex: none;
+    width: var(--poster);
+    height: var(--poster);
+    /* A poster on the wall of the room (block-shader.js draws the same one
+       behind it), so it has the corners of paper. */
     overflow: hidden;
-    background: var(--raised-hover);
-    outline: 1px solid oklch(1 0 0 / 0.1);
-    outline-offset: -1px;
 }
 
 .np-card__art img {
@@ -434,19 +360,19 @@
 
 .np-card__badge {
     position: absolute;
-    right: 4px;
-    bottom: 4px;
+    right: 14px;
+    bottom: 14px;
     display: grid;
     place-items: center;
-    width: 16px;
-    height: 16px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
     background: var(--spotify);
 }
 
 .np-card__badge svg {
-    width: 10px;
-    height: 10px;
+    width: 18px;
+    height: 18px;
     fill: #000;
 }
 
@@ -454,10 +380,10 @@
    when the music starts and shrinks away, quicker, when it stops. */
 .np-card__pulse {
     position: absolute;
-    top: 5px;
-    left: 5px;
-    width: 8px;
-    height: 8px;
+    top: 16px;
+    left: 16px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background: var(--spotify);
     transition:
@@ -515,20 +441,23 @@
 }
 
 .np-card__title {
-    font-size: 16px;
-    font-weight: 700;
+    font-size: clamp(44px, 6.2vw, 112px);
+    font-stretch: 62%;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.015em;
 }
 
 .np-card__artist {
-    color: var(--muted);
-    font-size: 13px;
+    color: var(--fg);
+    font-size: clamp(18px, 1.7vw, 26px);
 }
 
 .np-card__progress {
-    height: 3px;
-    margin-top: 8px;
+    height: 4px;
+    margin-top: 18px;
     border-radius: 2px;
-    background: var(--line);
+    background: rgb(255 255 255 / 0.18);
     overflow: hidden;
 }
 
@@ -565,15 +494,14 @@ html:not(.js) .np-placeholder {
 .np-card__title .np-ghost { --ghost-w: 62%; }
 .np-card__artist .np-ghost { --ghost-w: 38%; }
 
+/* No cover to stand beside: the words take the column all the same. */
 .np-message {
+    margin-left: calc(var(--poster) + var(--poster-gap));
     animation: fade-in var(--reveal-dur) var(--reveal-ease);
     display: grid;
-    place-items: center;
-    min-height: 88px;
-    padding: 12px 16px;
-    color: var(--muted);
-    font-size: 13px;
-    text-align: center;
+    align-items: center;
+    min-height: var(--poster);
+    font-size: 18px;
 }
 
 .playlists {
@@ -632,7 +560,7 @@ html:not(.js) .np-placeholder {
 .socials__caption,
 .playlists__caption {
     min-height: 1.5em;
-    color: var(--muted);
+    color: var(--fg);
     font-size: 13px;
 }
 
@@ -656,21 +584,16 @@ html:not(.js) .np-placeholder {
     font-size: 13px;
 }
 
-@media (max-width: 900px) {
-    .bio {
-        padding: 32px 20px 28px;
+@media (max-width: 899px) {
+    .np-card,
+    .np-placeholder {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
     }
 
-    /* Stacked, the surface ends where the works begin: it thins out into the
-       page behind it over its last stretch rather than stopping at a line. */
-    .bio-glow {
-        mask-image: linear-gradient(to bottom, #000 calc(100% - 180px), transparent);
-    }
-
-    /* Stacked, the column can be tablet-wide; the music block keeps the
-       width it was drawn for instead of swelling its covers across it. */
-    .music {
-        max-width: 480px;
-        margin-top: 4px;
+    .np-message {
+        min-height: 0;
+        margin-left: 0;
     }
 }

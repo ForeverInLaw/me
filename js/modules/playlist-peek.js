@@ -18,7 +18,7 @@ import { createShotStack } from './shot-stack.js';
 const WIDTH = 248;        // css/playlist-peek.css sets the same width
 const INSET = 8;          // card padding around the cover
 const COVER = WIDTH - INSET * 2;
-const CARD_RADIUS = 16;   // --radius-lg
+const CARD_RADIUS = 4;   // --radius-lg
 const GAP = 12;           // between the card and the row
 const EDGE = 12;          // keep-out from the viewport edges
 const SLIDE = { duration: 0.45, ease: 'expo.out' };

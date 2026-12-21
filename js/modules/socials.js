@@ -1,4 +1,4 @@
-// The places to find me: a row of icon tiles in the bio column. The tiles are
+// The places to find me: a row of icon tiles in the opening scene. The tiles are
 // too small to carry their names, so the line under them reads the one being
 // hovered or focused - its name and the handle to look for there. One reading
 // blurs into the next where it stands (softSwap).
@@ -78,11 +78,17 @@ export function initSocials() {
     row.addEventListener('pointerleave', rest);
     rest();
 
-    const email = row.querySelector('.social--email');
-    const address = email && addressOf(email.dataset);
-    if (!address) return;
-    email.addEventListener('click', (event) => {
-        event.preventDefault();
-        window.location.href = `mailto:${address}`;
+}
+
+/** Makes every email link on the page open a letter to the address it keeps in pieces. */
+export function initEmailLinks() {
+    document.querySelectorAll('a[data-user][data-host]').forEach((link) => {
+        const address = addressOf(link.dataset);
+        const label = link.querySelector('[data-address]');
+        if (label) label.textContent = address;
+        link.addEventListener('click', (event) => {
+            event.preventDefault();
+            window.location.href = `mailto:${address}`;
+        });
     });
 }

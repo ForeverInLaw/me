@@ -1,25 +1,26 @@
-import { initBioGlow } from './modules/bio-glow.js';
+import { initHero } from './modules/hero.js';
+import { initFloors } from './modules/floors.js';
+import { initDawn } from './modules/dawn.js';
 import { initAvatar } from './modules/avatar.js';
-import { initProjectStage } from './modules/project-stage.js';
-import { initWorksReel } from './modules/works-reel.js';
-import { initWorksMore } from './modules/works-more.js';
-import { initSocials } from './modules/socials.js';
+import { initEmailLinks, initSocials } from './modules/socials.js';
 import { initSpotify } from './modules/spotify.js';
 import { initGithubActivity } from './modules/github-activity.js';
+import { stageGrind } from './modules/grind-reveal.js';
 import { initPlaylists } from './modules/playlists.js';
 import { initLocalTime } from './modules/local-time.js';
-import { initWorksScroll } from './modules/works-scroll.js';
+import { prefersReducedMotion } from './modules/viewport.js';
 
 document.addEventListener('DOMContentLoaded', () => {
-    initBioGlow();
+    const hero = initHero();
+    initFloors();
     initAvatar();
-    initProjectStage();
-    initWorksReel();
-    initWorksMore();
     initSocials();
-    initSpotify();
-    // The scroll scene stages what the grind rendered, so it waits for it.
-    initGithubActivity().then(initWorksScroll);
+    initEmailLinks();
+    initSpotify({ onCover: hero.hangCover });
+    initGithubActivity().then(() => {
+        if (!prefersReducedMotion()) stageGrind(document.querySelector('.grind'));
+    });
     initPlaylists();
     initLocalTime();
+    initDawn().catch((error) => console.error('No morning today:', error));
 });
