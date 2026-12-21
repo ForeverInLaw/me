@@ -62,8 +62,9 @@
 	<link rel="stylesheet" href="css/layout.css">
 	<link rel="stylesheet" href="css/hero.css">
 	<link rel="stylesheet" href="css/bio.css">
-	<link rel="stylesheet" href="css/floors.css">
-	<link rel="stylesheet" href="css/doors.css">
+	<link rel="stylesheet" href="css/works.css">
+	<link rel="stylesheet" href="css/scenes.css">
+	<link rel="stylesheet" href="css/rows.css">
 	<link rel="stylesheet" href="css/grind.css">
 	<link rel="stylesheet" href="css/day-dial.css">
 	<link rel="stylesheet" href="css/preview.css">
@@ -150,12 +151,14 @@
 			</div>
 		</section>
 
-		<!-- Two floors of one wall, a project to a window (floors.js), and a list of
-		     the other projects under them (doors.js). -->
+		<!-- Works. The main ones are scenes: a frame that opens to the whole
+		     screen and stands there, the name tucked behind the object
+		     (scenes.js, scenes.css). The others are rows of one screen that
+		     stretch open in turn (rows.js, rows.css). Without motion both are
+		     plain columns. -->
 		<section class="works" id="works" aria-labelledby="works-title">
-			<div class="works__walk">
-			<div class="works__stage">
-				<div class="works__wall">
+			<div class="scenes">
+				<div class="works__lead">
 				<header class="works__head">
 					<h2 id="works-title">Selected works</h2>
 					<p>15 projects of&hellip; many</p>
@@ -177,174 +180,168 @@
 						<li><a href="#whispertocode">WhisperToCode</a></li>
 					</ul>
 				</header>
-				<ul class="floor">
-					<li class="flat flat--big" id="redstone" style="--light: #ff6a1f; --ratio: 1.777; --tall: 60; --sill: 71">
-						<a class="flat__link" href="https://redstone.md" target="_blank" rel="noopener noreferrer">
-							<span class="flat__window"><span class="flat__pane"><img class="flat__room" src="screenshots/redstone.webp" alt="The redstone.md home page: From idea to launch" width="2200" height="1238" loading="lazy" decoding="async"></span></span>
-							<div class="flat__sign">
-								<div class="flat__words">
-									<h3>Redstone</h3>
-									<div class="flat__about">
-										<p class="flat__desc">Multilingual portfolio site for the redstone.md R&amp;D collective, which I designed, animated and took from the first sketch to production.</p>
-										<p class="flat__meta"><span class="status status--active">Active</span><span>2026</span><span>Client</span><span>Design, Motion, Docker</span></p>
-									</div>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="flat" id="customerai" style="--light: #b7c4dd; --ratio: 1.774; --tall: 40; --sill: 53">
-						<a class="flat__link" href="https://redstone.md/projects/customerai" target="_blank" rel="noopener noreferrer">
-							<span class="flat__window"><span class="flat__pane"><img class="flat__room" src="screenshots/customerai-flow.webp" alt="A conversation laid out as nodes on the CustomerAI canvas" width="660" height="372" loading="lazy" decoding="async"></span></span>
-							<div class="flat__sign">
-								<div class="flat__words">
-									<h3>CustomerAI</h3>
-									<div class="flat__about">
-										<p class="flat__desc">Visual editor for AI support conversations, where decision branches, agents and tools are wired together on a canvas and a chat can be handed over to a human operator.</p>
-										<p class="flat__meta"><span class="status status--active">Active</span><span>2026</span><span>Team</span><span>Next.js, AI, MongoDB</span></p>
-									</div>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="flat" id="g3" style="--light: #f2b36b; --ratio: 1.282; --tall: 44; --sill: 63">
-						<a class="flat__link" href="https://github.com/redstone-md/g3" target="_blank" rel="noopener noreferrer">
-							<span class="flat__window"><span class="flat__pane"><img class="flat__room" src="screenshots/g3-box.webp" alt="g3 pictured as a storage server standing in a sunlit room" width="1090" height="850" loading="lazy" decoding="async"></span></span>
-							<div class="flat__sign">
-								<div class="flat__words">
-									<h3>g3</h3>
-									<div class="flat__about">
-										<p class="flat__desc">S3-compatible API backed by Google Drive. A single Go binary pools several Drive accounts, keeps object metadata in SQLite and ships with a web panel.</p>
-										<p class="flat__meta"><span class="status status--oss">OSS</span><span>2026</span><span>Team</span><span>Go, S3, Google Drive, Next.js</span></p>
-									</div>
-								</div>
-							</div>
-						</a>
-					</li>
-				</ul>
-				<ul class="floor floor--back">
-					<li class="flat flat--big" id="mosh" style="--light: #b9e04c; --ratio: 1.6; --tall: 60; --sill: 71">
-						<a class="flat__link" href="https://github.com/redstone-md/mosh-flutter" target="_blank" rel="noopener noreferrer">
-							<span class="flat__window"><span class="flat__pane"><img class="flat__room" src="screenshots/mosh.webp" alt="A chat in Mosh with a file and a voice message" width="2160" height="1350" loading="lazy" decoding="async"></span></span>
-							<div class="flat__sign">
-								<div class="flat__words">
-									<h3>Mosh</h3>
-									<div class="flat__about">
-										<p class="flat__desc">Desktop-first decentralized messenger on the Moss runtime, with private 1:1 chats built around OpenMLS, tracker-based discovery and fingerprints confirmed out of band.</p>
-										<p class="flat__meta"><span class="status status--wip">WIP</span><span>2026</span><span>Team</span><span>Flutter, Rust, OpenMLS</span></p>
-									</div>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="flat" id="trellis" style="--light: #ff9b4a; --ratio: 1.292; --tall: 50; --sill: 61">
-						<a class="flat__link" href="https://redstone.md/projects/owork365" target="_blank" rel="noopener noreferrer">
-							<span class="flat__window"><span class="flat__pane"><img class="flat__room" src="screenshots/trellis-plan.webp" alt="The day plan in Trellis, visits on a timeline by technician" width="912" height="706" loading="lazy" decoding="async"></span></span>
-							<div class="flat__sign">
-								<div class="flat__words">
-									<h3>Trellis</h3>
-									<div class="flat__about">
-										<p class="flat__desc">Field-service platform where dispatchers plan visits on a Gantt schedule and technicians fill in forms, collect signatures and generate PDF reports from a mobile portal.</p>
-										<p class="flat__meta"><span class="status status--active">Active</span><span>2026</span><span>Client</span><span>Next.js, tRPC, Prisma, PostgreSQL</span></p>
-									</div>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="flat" id="balansear" style="--light: #3f7dff; --ratio: 0.94; --tall: 48; --sill: 66">
-						<a class="flat__link" href="https://redstone.md/projects/balansear" target="_blank" rel="noopener noreferrer">
-							<span class="flat__window"><span class="flat__pane"><img class="flat__room" src="screenshots/balansear-metrics.webp" alt="Balansear metrics: queries per second by node" width="440" height="468" loading="lazy" decoding="async"></span></span>
-							<div class="flat__sign">
-								<div class="flat__words">
-									<h3>Balansear</h3>
-									<div class="flat__about">
-										<p class="flat__desc">Authoritative DNS that answers with a healthy server picked by the client's ASN and location, and keeps cached answers apart for each client network.</p>
-										<p class="flat__meta"><span class="status status--active">Active</span><span>2026</span><span>Team</span><span>Go, DNS, Geo-routing</span></p>
-									</div>
-								</div>
-							</div>
-						</a>
-					</li>
-					<li class="flat flat--big" id="reed" style="--light: #f0e25a; --ratio: 1.6; --tall: 60; --sill: 71">
-						<a class="flat__link" href="https://redstone.md/projects/crooked-arm-s-tma" target="_blank" rel="noopener noreferrer">
-							<span class="flat__window"><span class="flat__pane"><img class="flat__room" src="screenshots/reed.webp" alt="Screens of Reed: tickets, the admin panel and the support panel" width="2200" height="1375" loading="lazy" decoding="async"></span></span>
-							<div class="flat__sign">
-								<div class="flat__words">
-									<h3>Reed</h3>
-									<div class="flat__about">
-										<p class="flat__desc">Telegram Mini App for customer support, with ticket queues, file sharing and live updates inside Telegram and an interface that follows the user's Telegram theme.</p>
-										<p class="flat__meta"><span class="status status--active">Active</span><span>2026</span><span>Client</span><span>Next.js, Telegram Mini App, MongoDB</span></p>
-									</div>
-								</div>
-							</div>
-						</a>
-					</li>
-				</ul>
 				</div>
-				<div class="plan" aria-hidden="true"></div>
+				<article class="scene" id="redstone">
+					<a class="scene__frame" href="https://redstone.md" target="_blank" rel="noopener noreferrer">
+						<img class="scene__photo" src="assets/works/redstone.webp" alt="A red faceted stone, split like the redstone.md mark, standing in dark rock" width="2100" height="1400" loading="lazy" decoding="async">
+						<h3>Redstone</h3>
+						<img class="scene__photo scene__object" src="assets/works/redstone.webp" alt="" width="2100" height="1400" loading="lazy" decoding="async">
+						<div class="scene__about">
+							<p class="work__desc">Multilingual portfolio site for the redstone.md R&amp;D collective, which I designed, animated and took from the first sketch to production.</p>
+							<p class="work__meta"><span class="status status--active">Active</span><span>2026</span><span>Client</span><span>Design, Motion, Docker</span></p>
+						</div>
+					</a>
+				</article>
+				<article class="scene" id="customerai">
+					<a class="scene__frame" href="https://redstone.md/projects/customerai" target="_blank" rel="noopener noreferrer">
+						<img class="scene__photo" src="assets/works/customerai.webp" alt="Two clay shells facing each other, joined by threads" width="1536" height="1024" loading="lazy" decoding="async">
+						<h3>CustomerAI</h3>
+						<img class="scene__photo scene__object" src="assets/works/customerai.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+						<div class="scene__about">
+							<p class="work__desc">Visual editor for AI support conversations, where decision branches, agents and tools are wired together on a canvas and a chat can be handed over to a human operator.</p>
+							<p class="work__meta"><span class="status status--active">Active</span><span>2026</span><span>Team</span><span>Next.js, AI, MongoDB</span></p>
+						</div>
+					</a>
+				</article>
+				<article class="scene" id="g3">
+					<a class="scene__frame" href="https://github.com/redstone-md/g3" target="_blank" rel="noopener noreferrer">
+						<img class="scene__photo" src="assets/works/g3.webp" alt="A storage server with the g3 panel on its screen, in a sunlit room" width="1254" height="1254" loading="lazy" decoding="async">
+						<h3>g3</h3>
+						<img class="scene__photo scene__object" src="assets/works/g3.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+						<div class="scene__about">
+							<p class="work__desc">S3-compatible API backed by Google Drive. A single Go binary pools several Drive accounts, keeps object metadata in SQLite and ships with a web panel.</p>
+							<p class="work__meta"><span class="status status--oss">OSS</span><span>2026</span><span>Team</span><span>Go, S3, Google Drive, Next.js</span></p>
+						</div>
+					</a>
+				</article>
+				<article class="scene" id="mosh">
+					<a class="scene__frame" href="https://github.com/redstone-md/mosh-flutter" target="_blank" rel="noopener noreferrer">
+						<img class="scene__photo" src="assets/works/mosh.webp" alt="Two stones, a dark and a light one, that fit into each other" width="1200" height="1200" loading="lazy" decoding="async">
+						<h3>Mosh</h3>
+						<img class="scene__photo scene__object" src="assets/works/mosh.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
+						<div class="scene__about">
+							<p class="work__desc">Desktop-first decentralized messenger on the Moss runtime, with private 1:1 chats built around OpenMLS, tracker-based discovery and fingerprints confirmed out of band.</p>
+							<p class="work__meta"><span class="status status--wip">WIP</span><span>2026</span><span>Team</span><span>Flutter, Rust, OpenMLS</span></p>
+						</div>
+					</a>
+				</article>
+				<article class="scene" id="trellis">
+					<a class="scene__frame" href="https://redstone.md/projects/owork365" target="_blank" rel="noopener noreferrer">
+						<img class="scene__photo" src="assets/works/trellis.webp" alt="A wooden planning board with coloured blocks on its rails" width="1254" height="1254" loading="lazy" decoding="async">
+						<h3>Trellis</h3>
+						<img class="scene__photo scene__object" src="assets/works/trellis.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+						<div class="scene__about">
+							<p class="work__desc">Field-service platform where dispatchers plan visits on a Gantt schedule and technicians fill in forms, collect signatures and generate PDF reports from a mobile portal.</p>
+							<p class="work__meta"><span class="status status--active">Active</span><span>2026</span><span>Client</span><span>Next.js, tRPC, Prisma, PostgreSQL</span></p>
+						</div>
+					</a>
+				</article>
+				<article class="scene" id="balansear">
+					<a class="scene__frame" href="https://redstone.md/projects/balansear" target="_blank" rel="noopener noreferrer">
+						<img class="scene__photo" src="assets/works/balansear.webp" alt="A slab of slate with one of its grooves inlaid in blue" width="1536" height="1024" loading="lazy" decoding="async">
+						<h3>Balansear</h3>
+						<img class="scene__photo scene__object" src="assets/works/balansear.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+						<div class="scene__about">
+							<p class="work__desc">Authoritative DNS that answers with a healthy server picked by the client's ASN and location, and keeps cached answers apart for each client network.</p>
+							<p class="work__meta"><span class="status status--active">Active</span><span>2026</span><span>Team</span><span>Go, DNS, Geo-routing</span></p>
+						</div>
+					</a>
+				</article>
+				<article class="scene" id="reed">
+					<a class="scene__frame" href="https://redstone.md/projects/crooked-arm-s-tma" target="_blank" rel="noopener noreferrer">
+						<img class="scene__photo" src="assets/works/reed.webp" alt="A wooden box of glass cards, one of them being taken out" width="1254" height="1254" loading="lazy" decoding="async">
+						<h3>Reed</h3>
+						<img class="scene__photo scene__object" src="assets/works/reed.webp" alt="" width="1254" height="1254" loading="lazy" decoding="async">
+						<div class="scene__about">
+							<p class="work__desc">Telegram Mini App for customer support, with ticket queues, file sharing and live updates inside Telegram and an interface that follows the user's Telegram theme.</p>
+							<p class="work__meta"><span class="status status--active">Active</span><span>2026</span><span>Client</span><span>Next.js, Telegram Mini App, MongoDB</span></p>
+						</div>
+					</a>
+				</article>
 			</div>
-			</div>
-			<div class="doors">
-				<div class="doors__list">
-				<h3>Also in the block</h3>
-				<ul>
-					<li class="door" id="axiome-chat" style="--light: #5b86ff">
-						<a class="door__link" href="https://t.me/axiome_ai_bot" target="_blank" rel="noopener noreferrer" data-shot="screenshots/axiome.webp">
-							<h4>Axiome Chat</h4>
-							<p class="flat__desc">Chat with Google Gemini that runs as a Next.js site and as a Telegram Web App, and takes payment in crypto.</p>
-							<p class="flat__meta"><span class="status status--archived">Archived</span><span>2025</span><span>Client</span><span>Next.js, AI</span></p>
+			<div class="rows">
+				<ul class="rows__stage" aria-label="More projects">
+					<li class="row" id="axiome-chat" style="--light: #5b86ff">
+						<a class="row__link" href="https://t.me/axiome_ai_bot" target="_blank" rel="noopener noreferrer">
+							<div class="row__pic"><img src="screenshots/axiome.webp" alt="" width="1865" height="1139" loading="lazy" decoding="async"></div>
+							<h3>Axiome Chat</h3>
+							<div class="row__about">
+								<p class="work__desc">Chat with Google Gemini that runs as a Next.js site and as a Telegram Web App, and takes payment in crypto.</p>
+								<p class="work__meta"><span class="status status--archived">Archived</span><span>2025</span><span>Client</span><span>Next.js, AI</span></p>
+							</div>
 						</a>
 					</li>
-					<li class="door" id="cosymc" style="--light: #43cfc4">
-						<a class="door__link" href="https://dev.cosymc.net/" target="_blank" rel="noopener noreferrer" data-shot="screenshots/cosymc.webp">
-							<h4>CosyMC</h4>
-							<p class="flat__desc">The web side of a Minecraft project: a portal tied into the game launcher, where players also manage their skins.</p>
-							<p class="flat__meta"><span class="status status--active">Active</span><span>2025</span><span>Team</span><span>Next.js, GameDev</span></p>
+					<li class="row" id="cosymc" style="--light: #43cfc4">
+						<a class="row__link" href="https://dev.cosymc.net/" target="_blank" rel="noopener noreferrer">
+							<div class="row__pic"><img src="screenshots/cosymc.webp" alt="" width="2556" height="1292" loading="lazy" decoding="async"></div>
+							<h3>CosyMC</h3>
+							<div class="row__about">
+								<p class="work__desc">The web side of a Minecraft project: a portal tied into the game launcher, where players also manage their skins.</p>
+								<p class="work__meta"><span class="status status--active">Active</span><span>2025</span><span>Team</span><span>Next.js, GameDev</span></p>
+							</div>
 						</a>
 					</li>
-					<li class="door" id="eugen-hergert" style="--light: #9ad07c">
-						<a class="door__link" href="https://eliasklarherz.eugenhergert.com/" target="_blank" rel="noopener noreferrer" data-shot="screenshots/elias.webp">
-							<h4>Eugen Hergert</h4>
-							<p class="flat__desc">Personal website for a German children's book author, pre-rendered so search engines read it whole, with sections that reveal on scroll, served from Docker through a Cloudflare Tunnel.</p>
-							<p class="flat__meta"><span class="status status--active">Active</span><span>2025</span><span>Client</span><span>Next.js, TypeScript, Docker</span></p>
+					<li class="row" id="eugen-hergert" style="--light: #9ad07c">
+						<a class="row__link" href="https://eliasklarherz.eugenhergert.com/" target="_blank" rel="noopener noreferrer">
+							<div class="row__pic"><img src="screenshots/elias.webp" alt="" width="1920" height="1080" loading="lazy" decoding="async"></div>
+							<h3>Eugen Hergert</h3>
+							<div class="row__about">
+								<p class="work__desc">Personal website for a German children's book author, pre-rendered so search engines read it whole, with sections that reveal on scroll, served from Docker through a Cloudflare Tunnel.</p>
+								<p class="work__meta"><span class="status status--active">Active</span><span>2025</span><span>Client</span><span>Next.js, TypeScript, Docker</span></p>
+							</div>
 						</a>
 					</li>
-					<li class="door" id="naturalis-by-anastasiia" style="--light: #f3dcc8">
-						<a class="door__link" href="https://naturalis.beauty" target="_blank" rel="noopener noreferrer" data-shot="screenshots/naturalis.webp">
-							<h4>Naturalis by Anastasiia</h4>
-							<p class="flat__desc">Landing page in German and Russian for a cosmetics and wellness business, with a parallax hero, before-and-after comparisons and services that animate in as the page scrolls.</p>
-							<p class="flat__meta"><span class="status status--archived">Archived</span><span>2025</span><span>Client</span><span>Next.js, GSAP, i18n, Motion</span></p>
+					<li class="row" id="naturalis-by-anastasiia" style="--light: #f3dcc8">
+						<a class="row__link" href="https://naturalis.beauty" target="_blank" rel="noopener noreferrer">
+							<div class="row__pic"><img src="screenshots/naturalis.webp" alt="" width="2555" height="1293" loading="lazy" decoding="async"></div>
+							<h3>Naturalis by Anastasiia</h3>
+							<div class="row__about">
+								<p class="work__desc">Landing page in German and Russian for a cosmetics and wellness business, with a parallax hero, before-and-after comparisons and services that animate in as the page scrolls.</p>
+								<p class="work__meta"><span class="status status--archived">Archived</span><span>2025</span><span>Client</span><span>Next.js, GSAP, i18n, Motion</span></p>
+							</div>
 						</a>
 					</li>
-					<li class="door" id="moss" style="--light: #ffb057">
-						<a class="door__link" href="https://github.com/redstone-md/moss" target="_blank" rel="noopener noreferrer" data-shot="screenshots/moss.webp">
-							<h4>Moss</h4>
-							<p class="flat__desc">Embeddable P2P mesh core in Go that ships as a C library, with Noise-encrypted transport, tracker bootstrapping, scored pubsub and FFI examples for five languages.</p>
-							<p class="flat__meta"><span class="status status--wip">WIP</span><span>2026</span><span>Team</span><span>Go, CGO, P2P, Noise</span></p>
+					<li class="row" id="moss" style="--light: #ffb057">
+						<a class="row__link" href="https://github.com/redstone-md/moss" target="_blank" rel="noopener noreferrer">
+							<div class="row__pic"><img src="assets/works/moss.webp" alt="" width="1000" height="1000" loading="lazy" decoding="async"></div>
+							<h3>Moss</h3>
+							<div class="row__about">
+								<p class="work__desc">Embeddable P2P mesh core in Go that ships as a C library, with Noise-encrypted transport, tracker bootstrapping, scored pubsub and FFI examples for five languages.</p>
+								<p class="work__meta"><span class="status status--wip">WIP</span><span>2026</span><span>Team</span><span>Go, CGO, P2P, Noise</span></p>
+							</div>
 						</a>
 					</li>
-					<li class="door" id="shield" style="--light: #ff8a5c">
-						<a class="door__link" href="https://github.com/redstone-md/shield" target="_blank" rel="noopener noreferrer">
-							<h4>Shield</h4>
-							<p class="flat__desc">Self-hosted Telegram moderation and anti-spam bot. Fast local checks score every message, harder cases go on to LLM and vision models, and Lua plugins add project-specific rules.</p>
-							<p class="flat__meta"><span class="status status--oss">OSS</span><span>2026</span><span>Team</span><span>Go, Telegram, AI, Lua</span></p>
+					<li class="row" id="shield" style="--light: #ff8a5c">
+						<a class="row__link" href="https://github.com/redstone-md/shield" target="_blank" rel="noopener noreferrer">
+							<div class="row__pic"></div>
+							<h3>Shield</h3>
+							<div class="row__about">
+								<p class="work__desc">Self-hosted Telegram moderation and anti-spam bot. Fast local checks score every message, harder cases go on to LLM and vision models, and Lua plugins add project-specific rules.</p>
+								<p class="work__meta"><span class="status status--oss">OSS</span><span>2026</span><span>Team</span><span>Go, Telegram, AI, Lua</span></p>
+							</div>
 						</a>
 					</li>
-					<li class="door" id="foreverlaw-escrow" style="--light: #ffd27a">
-						<a class="door__link" href="https://github.com/ForeverInLaw/ForeverLaw-Escrow/" target="_blank" rel="noopener noreferrer">
-							<h4>ForeverLaw Escrow</h4>
-							<p class="flat__desc">Escrow bot that holds a payment between two people until their deal closes, and takes Telegram Stars, crypto or Bitpapa.</p>
-							<p class="flat__meta"><span class="status status--oss">OSS</span><span>2025</span><span>Client</span><span>Node.js, MySQL</span></p>
+					<li class="row" id="foreverlaw-escrow" style="--light: #ffd27a">
+						<a class="row__link" href="https://github.com/ForeverInLaw/ForeverLaw-Escrow/" target="_blank" rel="noopener noreferrer">
+							<div class="row__pic"></div>
+							<h3>ForeverLaw Escrow</h3>
+							<div class="row__about">
+								<p class="work__desc">Escrow bot that holds a payment between two people until their deal closes, and takes Telegram Stars, crypto or Bitpapa.</p>
+								<p class="work__meta"><span class="status status--oss">OSS</span><span>2025</span><span>Client</span><span>Node.js, MySQL</span></p>
+							</div>
 						</a>
 					</li>
-					<li class="door" id="whispertocode" style="--light: #ff9f6e">
-						<a class="door__link" href="https://github.com/ForeverInLaw/whispertocode" target="_blank" rel="noopener noreferrer">
-							<h4>WhisperToCode</h4>
-							<p class="flat__desc">Cross-platform push-to-talk dictation: hold a key, speak, and a speech-to-text model types the words into whichever input has focus, in several languages.</p>
-							<p class="flat__meta"><span class="status status--oss">OSS</span><span>2025</span><span>Solo</span><span>Python, Automation, Speech Recognition, ML/AI</span></p>
+					<li class="row" id="whispertocode" style="--light: #ff9f6e">
+						<a class="row__link" href="https://github.com/ForeverInLaw/whispertocode" target="_blank" rel="noopener noreferrer">
+							<div class="row__pic"></div>
+							<h3>WhisperToCode</h3>
+							<div class="row__about">
+								<p class="work__desc">Cross-platform push-to-talk dictation: hold a key, speak, and a speech-to-text model types the words into whichever input has focus, in several languages.</p>
+								<p class="work__meta"><span class="status status--oss">OSS</span><span>2025</span><span>Solo</span><span>Python, Automation, Speech Recognition, ML/AI</span></p>
+							</div>
 						</a>
 					</li>
 				</ul>
-				</div>
 			</div>
 		</section>
 

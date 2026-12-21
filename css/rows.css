@@ -1,0 +1,154 @@
+/* The other works, all on one screen: a row of squeezed letters and a strip of
+   picture to each. The row whose turn it is stretches open (rows.js). Without
+   the script, or with motion reduced, it is a plain list. */
+
+.rows__stage {
+    padding-block: 8vh;
+}
+
+.row {
+    color: var(--fg);
+}
+
+.row__link {
+    display: grid;
+    gap: 14px var(--edge);
+    padding: 28px var(--edge);
+}
+
+.row h3 {
+    font-size: clamp(44px, 5vw, 80px);
+}
+
+.row__about {
+    max-width: 56ch;
+}
+
+.row__pic {
+    overflow: clip;
+    /* With no picture to show, a wall in the dark with a little of its light. */
+    background: radial-gradient(120% 160% at 100% 100%, color-mix(in oklab, var(--light) 60%, var(--bg)), color-mix(in oklab, var(--light) 14%, var(--bg)) 70%);
+}
+
+.row__pic:empty {
+    min-height: 60px;
+}
+
+.row__pic img {
+    width: 100%;
+    height: 100%;
+    max-height: 60vh;
+    object-fit: cover;
+}
+
+.row .work__meta {
+    color: color-mix(in srgb, var(--muted) 60%, var(--fg));
+}
+
+.status {
+    font-weight: 600;
+}
+
+.row .status--active { color: var(--status-active); }
+.row .status--wip { color: var(--status-wip); }
+.row .status--oss { color: var(--status-oss); }
+.row .status--archived { color: var(--status-archived); }
+
+@media (min-width: 768px) {
+    .row__link {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .row__pic {
+        grid-area: 1 / 2 / span 2;
+    }
+}
+
+/* ── one screen ── */
+
+.rows.is-live .rows__stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    padding: 0;
+    overflow: clip;
+}
+
+/* Where the page is when a row has its turn: what a link to it leads to. */
+.rows__turn {
+    position: absolute;
+}
+
+.rows.is-live {
+    position: relative;
+}
+
+.rows.is-live .row {
+    position: absolute;
+    inset: 0 0 auto;
+    overflow: clip;
+}
+
+.rows.is-live .row__link {
+    display: block;
+    height: 100%;
+    padding: 0;
+}
+
+.rows.is-live .row__link:focus-visible {
+    outline-offset: -4px;
+}
+
+.rows.is-live .row__pic {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 52vw;
+    height: var(--open);
+    transform: translateY(-50%);
+}
+
+.rows.is-live .row__pic img {
+    max-height: none;
+}
+
+.rows.is-live .row h3 {
+    position: absolute;
+    top: 0;
+    left: var(--edge);
+    font-size: var(--name-size);
+    line-height: 1;
+    white-space: nowrap;
+    transform-origin: 0 0;
+}
+
+.rows.is-live .row__about {
+    position: absolute;
+    bottom: 24px;
+    left: var(--edge);
+    width: min(56ch, 39vw);
+    opacity: calc(var(--opened) * 3 - 2);
+}
+
+/* On an upright screen the open picture is a band between the name and the
+   words, drawn out of its strip. */
+.rows.is-live.is-upright .row__pic {
+    top: calc(var(--opened) * var(--open) * 0.27);
+    width: calc(34vw + 66vw * var(--opened));
+    height: calc((1 - var(--opened)) * 100% + var(--opened) * var(--open) * 0.36);
+    transform: none;
+}
+
+.rows.is-live.is-upright .row__about {
+    right: var(--edge);
+    bottom: 14px;
+    width: auto;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.rows.is-live.is-upright .work__meta {
+    margin-top: 6px;
+    font-size: 14px;
+}

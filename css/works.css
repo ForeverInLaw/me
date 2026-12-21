@@ -1,0 +1,62 @@
+/* What the scenes and the rows of the works have in common, and their heading. */
+
+.works__head {
+    display: grid;
+    align-content: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 84px var(--edge) 48px;
+}
+
+.works__head h2 {
+    font-size: clamp(110px, min(17vw, 36vh), 330px);
+}
+
+.works__head > p {
+    margin-top: 20px;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+/* Every project by name, and the way straight to it. */
+.index {
+    columns: 2;
+    column-gap: 28px;
+    margin-top: 32px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.index a {
+    display: inline-block;
+    padding: 4px 0;
+    text-decoration: underline 1.5px transparent;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 200ms var(--ease-smooth-out);
+}
+
+@media (hover: hover) {
+    .index a:hover {
+        text-decoration-color: currentColor;
+    }
+}
+
+@media (min-width: 768px) {
+    .index {
+        columns: 4;
+        max-width: 1100px;
+    }
+}
+
+.work__desc {
+    line-height: 1.45;
+    text-wrap: pretty;
+}
+
+.work__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 18px;
+    margin-top: 10px;
+    font-size: 15px;
+}
