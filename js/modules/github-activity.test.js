@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { commitTitle, compactNumber, levelFor, levelThresholds, timeAgo } from './github-activity.js';
+import { commitTitle, compactNumber, timeAgo } from './github-activity.js';
+import { levelFor, levelThresholds } from './levels.js';
 import { dayCounts, hourCounts, reposToRead, toStats } from '../../scripts/github-stats.mjs';
 
 test('compactNumber keeps small values and shortens thousands', () => {
