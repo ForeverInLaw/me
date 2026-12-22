@@ -16,7 +16,6 @@ import bpy  # isort: skip -- brings the other one with it
 import desk
 import scans
 import shoot
-from bpy_extras.object_utils import world_to_camera_view
 
 LENS, AWAY = 85, 22.7
 
@@ -29,28 +28,6 @@ def eye(frame):
     lens.sensor_width = frame[0] * LENS / (AWAY + 0.2)
 
 
-def written(frame):
-    """The places in shares of the frame. Lying flat under a camera that looks
-    straight down, each is a plain turned rectangle."""
-    scene = bpy.context.scene
-    scene.render.resolution_x, scene.render.resolution_y = (
-        round(side * 1000) for side in frame
-    )
-    bpy.context.view_layer.update()
-    spots = {}
-    for name, (middle, wide, high, turn) in desk.places.items():
-        here = world_to_camera_view(scene, scene.camera, middle)
-        near = (AWAY + 0.2) / (AWAY + 0.2 - middle.y)
-        spots[name] = {
-            "x": here.x,
-            "y": 1 - here.y,
-            "wide": wide * near / frame[0],
-            "high": high * near / frame[1],
-            "turn": -turn,
-        }
-    return spots
-
-
 def photograph(out, view, width, samples):
     lay, frame, around = desk.VIEWS[view]
     shoot.empty()
@@ -59,7 +36,7 @@ def photograph(out, view, width, samples):
     lay()
     eye(frame)
     with open(f"{out}/{view}.json", "w", encoding="utf-8") as file:
-        json.dump(written(frame), file)
+        json.dump(shoot.written(desk.places, frame), file)
 
     scene = bpy.context.scene
     render = scene.render

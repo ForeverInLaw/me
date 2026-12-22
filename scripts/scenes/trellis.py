@@ -154,8 +154,8 @@ def sheet(right, down, wide, high):
     )
 
 
-def build():
-    painted_wall((0.27, 0.070, 0.016), (0.46, 0.145, 0.040))
+def planner():
+    """The board with the day on it."""
     board()
     for order, row, start, hours, paint in VISITS:
         middle = on_board(
@@ -165,6 +165,11 @@ def build():
     # the one a dispatcher has just moved from Petr to Eva
     visit("443", on_board(2.3, ROWS + 3.5 * ROW), 2, PLANNED, math.radians(3.5))
     sheet(2.8, 1.7, 1.17, 1.58)
+
+
+def build():
+    painted_wall((0.27, 0.070, 0.016), (0.46, 0.145, 0.040))
+    planner()
     lamp((5.5, 6.0, 5.5), (-0.3, 0, -0.1), (0.9, 0.9), 900, (1.0, 0.90, 0.76))
     lamp((-8, 7, 1), (0, 0, 0), (2, 5), 130, (0.80, 0.89, 1.0))
     lamp((-3, 9, 6), (0, 0, 0), (0.3, 6), 60, (1.0, 0.95, 0.88))

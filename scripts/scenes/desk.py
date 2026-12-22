@@ -127,16 +127,20 @@ def printout(x, z, turn, scale=1.0):
     note("sheet", wide * scale, high * scale, x, z, turn, 0.08 * scale)
 
 
-def table():
+def oak_board():
+    """Oak stained almost black, its grain along the picture."""
     oak = Material("oak", IOR=1.45)
     along = {"scale": 0.2, "turn": math.pi / 2}
     grain = oak.scan(surface("oak_veneer_01", "diff"), color=True, **along)
     oak.color(oak.blend(0.68, grain, (0.035, 0.012, 0.007)))
     worn = oak.scan(surface("oak_veneer_01", "rough"), **along)
     oak.rough(oak.span(worn, 0.3, 0.65))
-    oak.bump(oak.scan(surface("oak_veneer_01", "disp"), **along), 0.012)
+    return oak.bump(oak.scan(surface("oak_veneer_01", "disp"), **along), 0.012)
+
+
+def table():
     corners = [(-14, 0, -10), (14, 0, -10), (14, 0, 10), (-14, 0, 10)]
-    mesh("table", corners, [(0, 1, 2, 3)], oak, False)
+    mesh("table", corners, [(0, 1, 2, 3)], oak_board(), False)
 
 
 def keyboard():
