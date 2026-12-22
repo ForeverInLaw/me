@@ -3,7 +3,7 @@
 // Whoever is taken somewhere by a link has not scrolled away from it: it stays
 // until they scroll on by themselves.
 
-import { clamp, onScroll } from './scrolling.js';
+import { clamp, onHand, onScroll, placeLinked } from './scrolling.js';
 
 // By here it has scrolled out of sight, and can be taken for the bar unseen.
 const GONE = 80;
@@ -34,9 +34,11 @@ export function initWays() {
     };
     onScroll(look);
 
-    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((type) => window.addEventListener(type, () => { led = false; }, { passive: true }));
+    const letGo = () => { led = false; };
+    onHand(letGo);
+    window.addEventListener('pointerdown', letGo); // on the scrollbar
     window.addEventListener('click', ({ target }) => {
-        if (!target.closest('a[href^="#"]')) return;
+        if (!placeLinked(target)) return;
         led = true;
         look();
     });
