@@ -1,5 +1,5 @@
-// assets/github.json (scripts/github-stats.mjs), asked for once: the block of
-// flats lights its windows from it and the GitHub section draws the rest.
+// assets/github.json (scripts/github-stats.mjs), asked for once: the
+// sheet on the desk quotes it and the GitHub section draws the rest.
 
 import { fetchJson } from './remote.js';
 

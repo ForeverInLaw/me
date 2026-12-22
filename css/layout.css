@@ -5,11 +5,10 @@ body {
 }
 
 /* The display voice of the page: Archivo at its narrowest, set tall and tight
-   like lettering painted on the end wall of a block. */
-.night__name,
+   like the lettering of a record sleeve. */
+.tabletop__name,
 .works__head h2,
 .grind__head h2,
-.dawn h2,
 .scene h3,
 .credit h3 {
     font-stretch: 62%;

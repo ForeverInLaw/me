@@ -1,0 +1,48 @@
+/* The way round the page (ways.js): over the desk at first, then a bar over
+   whatever is there. */
+.ways {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: flex-end;
+    padding: 24px var(--edge);
+    pointer-events: none;
+    gap: clamp(14px, 2vw, 30px);
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.ways.is-over {
+    padding-block: 7px;
+    background: var(--bg);
+    translate: 0 -100%;
+}
+
+.ways.is-over:is(.is-open, :focus-within) {
+    translate: 0 0;
+    transition: translate var(--reveal-dur) var(--ease-smooth-out);
+}
+
+.ways a {
+    pointer-events: auto;
+    padding: 8px 0;
+    text-decoration: underline 1.5px transparent;
+    text-underline-offset: 0.35em;
+    transition: text-decoration-color 200ms var(--ease-smooth-out);
+}
+
+@media (hover: hover) {
+    .ways a:hover {
+        text-decoration-color: currentColor;
+    }
+}
+
+@media (max-width: 767px) {
+    .ways {
+        gap: 12px;
+        font-size: 14px;
+    }
+}

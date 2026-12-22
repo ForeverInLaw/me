@@ -6,7 +6,7 @@
     min-height: 100vh;
     min-height: 100svh;
     padding: 84px var(--edge) 48px;
-    /* The last of the sunset, behind the roofs. */
+    /* The last of the sun. */
     background: linear-gradient(var(--bg) 30%, var(--ember));
 }
 
