@@ -127,7 +127,10 @@
 
 /* ── the record ── */
 
-.label {
+/* Cut inside of what is blended with the photograph: were it the same element,
+   Chrome would leave a black line on the sleeve, along the edge of the cut. */
+.label__sight {
+    height: 100%;
     clip-path: polygon(var(--in-sight));
 }
 
