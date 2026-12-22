@@ -52,22 +52,19 @@
     display: block;
 }
 
-.credit a:is(:focus-visible, :active),
-.credit a:is(:focus-visible, :active) .credit__when {
-    background: var(--tone);
-    color: var(--bg);
+/* .is-pointed: under the mouse (credits.js). */
+.credits:has(.is-pointed) a:not(.is-pointed) {
+    opacity: 0.3;
 }
 
-@media (hover: hover) {
-    .credits:has(a:hover) a:not(:hover) {
-        opacity: 0.3;
-    }
+.credit a.is-pointed {
+    transition-duration: var(--duration-micro);
+}
 
-    .credit a:hover,
-    .credit a:hover .credit__when {
-        background: var(--tone);
-        color: var(--bg);
-    }
+.credit a:is(.is-pointed, :focus-visible, :active),
+.credit a:is(.is-pointed, :focus-visible, :active) .credit__when {
+    background: var(--tone);
+    color: var(--bg);
 }
 
 @media (max-width: 767px) {
