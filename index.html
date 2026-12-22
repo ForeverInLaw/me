@@ -67,6 +67,8 @@
 	<link rel="stylesheet" href="css/desk-places.css">
 	<link rel="stylesheet" href="css/desk.css">
 	<link rel="stylesheet" href="css/works.css">
+	<link rel="stylesheet" href="css/shelf-places.css">
+	<link rel="stylesheet" href="css/shelf.css">
 	<link rel="stylesheet" href="css/scenes.css">
 	<link rel="stylesheet" href="css/credits.css">
 	<link rel="stylesheet" href="css/grind.css">
@@ -158,23 +160,33 @@
 			<div class="scenes">
 				<div class="works__lead">
 				<header class="works__head">
-					<h2 id="works-title">Selected works</h2>
-					<p>13 projects of&hellip; many</p>
-					<ul class="index" aria-label="All projects">
-						<li><a href="#redstone">Redstone</a></li>
-						<li><a href="#customerai">CustomerAI</a></li>
-						<li><a href="#g3">g3</a></li>
-						<li><a href="#mosh">Mosh</a></li>
-						<li><a href="#trellis">Trellis</a></li>
-						<li><a href="#balansear">Balansear</a></li>
-						<li><a href="#reed">Reed</a></li>
-						<li><a href="#moss">Moss</a></li>
-						<li><a href="#shield">Shield</a></li>
-						<li><a href="#whispertocode">WhisperToCode</a></li>
-						<li><a href="#cosymc">CosyMC</a></li>
-						<li><a href="#eugen-hergert">Eugen Hergert</a></li>
-						<li><a href="#naturalis-by-anastasiia">Naturalis by Anastasiia</a></li>
-					</ul>
+					<div class="shelf">
+						<picture>
+							<source media="(max-width: 767px)" srcset="assets/shelf/shelf-tall.webp" width="1170" height="3545">
+							<img class="shelf__photo" src="assets/shelf/shelf.webp" alt="A shelf in the last sun: a split red stone, a telephone handset, a drive enclosure, a split tally stick, a planning board, a freight wagon at a green signal and a ticket dispenser" width="3120" height="2187" loading="lazy" decoding="async">
+						</picture>
+						<h2 id="works-title" data-at="paint">Selected works</h2>
+						<ul class="shelf__tags" aria-label="Main projects">
+							<li><a class="print" data-at="redstone" href="#redstone">Redstone</a></li>
+							<li><a class="print" data-at="customerai" href="#customerai">CustomerAI</a></li>
+							<li><a class="print" data-at="g3" href="#g3">g3</a></li>
+							<li><a class="print" data-at="mosh" href="#mosh">Mosh</a></li>
+							<li><a class="print" data-at="trellis" href="#trellis">Trellis</a></li>
+							<li><a class="print" data-at="balansear" href="#balansear">Balansear</a></li>
+							<li><a class="print" data-at="reed" href="#reed">Reed</a></li>
+						</ul>
+						<div class="shelf__rest">
+							<p>13 projects of&hellip; many</p>
+							<ul aria-label="Other projects">
+								<li><a href="#moss">Moss</a></li>
+								<li><a href="#shield">Shield</a></li>
+								<li><a href="#whispertocode">WhisperToCode</a></li>
+								<li><a href="#cosymc">CosyMC</a></li>
+								<li><a href="#eugen-hergert">Eugen Hergert</a></li>
+								<li><a href="#naturalis-by-anastasiia">Naturalis by Anastasiia</a></li>
+							</ul>
+						</div>
+					</div>
 				</header>
 				</div>
 				<article class="scene" id="redstone">

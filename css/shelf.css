@@ -1,0 +1,150 @@
+/* What the works open with: a shelf with a thing of every main project on it, a
+   photograph (scripts/scenes/shelf.py). Their names are printed on its tags, the
+   heading is painted on its wall. tabletop.css places things by [data-at]. */
+.works__head {
+    container-type: inline-size;
+    position: relative;
+    display: grid;
+    align-items: center;
+    justify-items: center;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: clip;
+}
+
+/* Out of the dark the desk ends in. */
+.works__head::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: 14vh;
+    background: linear-gradient(var(--bg), #0000);
+    pointer-events: none;
+}
+
+.shelf {
+    container-type: inline-size;
+    position: relative;
+    width: min(100cqw, max(900px, 100svh * var(--frame)));
+    aspect-ratio: var(--frame);
+}
+
+/* There is more wall in it than the frame, for a window of another shape. */
+.shelf__photo {
+    position: absolute;
+    inset: -45% -15%;
+    width: 130%;
+    height: 190%;
+    max-width: none;
+    mask: linear-gradient(#0000, #000 22%, #000 80%, #0000);
+}
+
+/* The same wall photographed under cream paint, seen through the letters: the
+   light falls on them, and the things stand in front. */
+.shelf h2 {
+    --paint: url(../assets/shelf/shelf-paint.webp);
+    display: grid;
+    align-content: end;
+    justify-content: center;
+    background: var(--paint) 0 0 / 100% 100% var(--fg);
+    background-clip: text;
+    color: transparent;
+    font-size: 17.9cqw;
+    white-space: nowrap;
+}
+
+/* A tag and the thing above it. */
+.shelf__tags a {
+    display: grid;
+    place-items: center;
+    color: #1d1512;
+    font-size: 2.05cqw;
+    font-stretch: 62%;
+    font-weight: 800;
+    line-height: 1;
+    transition: background-color var(--duration-quick);
+}
+
+.shelf__tags a::before {
+    content: "";
+    position: absolute;
+    inset: -480% 0 0;
+}
+
+.shelf__rest {
+    position: absolute;
+    top: 77%;
+    left: 4.6%;
+    display: grid;
+    gap: 0.5em;
+    font-size: max(15px, 1.25cqw);
+}
+
+.shelf__rest p {
+    color: var(--muted);
+}
+
+.shelf__rest ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 1.6em;
+    font-weight: 500;
+}
+
+.shelf__rest a {
+    display: inline-block;
+    padding-block: 4px;
+    text-decoration: underline 1.5px transparent;
+    text-underline-offset: 0.3em;
+    transition: text-decoration-color 200ms var(--ease-smooth-out);
+}
+
+@media (hover: hover) {
+    .shelf__tags a:hover {
+        background: #ffbf5e;
+    }
+
+    .shelf__rest a:hover {
+        text-decoration-color: currentColor;
+    }
+}
+
+@media (max-width: 767px) {
+    /* Three shelves, one above the other. */
+    .shelf {
+        width: min(100cqw, 520px);
+    }
+
+    .shelf__photo {
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        mask: linear-gradient(#0000, #000 8%, #000 94%, #0000);
+    }
+
+    .shelf h2 {
+        --paint: url(../assets/shelf/shelf-tall-paint.webp);
+        justify-content: start;
+        font-size: 31cqw;
+        white-space: normal;
+    }
+
+    .shelf__tags a {
+        font-size: 5.6cqw;
+    }
+
+    .shelf__tags a::before {
+        inset: -420% 0 0;
+    }
+
+    .shelf__rest {
+        top: 87.5%;
+        right: 4.6%;
+    }
+
+    .shelf__rest ul {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}

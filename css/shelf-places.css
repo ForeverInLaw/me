@@ -1,0 +1,26 @@
+/* Written by scripts/scenes/shelf_pack.py out of the scene itself, not by hand:
+   where each thing of the shelf stands in the frame of its photograph. */
+
+@media (min-width: 768px) {
+    .shelf { --frame: 2.0851; }
+    .shelf [data-at="redstone"] { --x: 9.42%; --y: 69.70%; --w: 9.70%; --h: 5.96%; }
+    .shelf [data-at="customerai"] { --x: 25.24%; --y: 69.70%; --w: 9.70%; --h: 5.96%; }
+    .shelf [data-at="g3"] { --x: 39.03%; --y: 69.70%; --w: 9.70%; --h: 5.96%; }
+    .shelf [data-at="mosh"] { --x: 52.04%; --y: 69.70%; --w: 9.70%; --h: 5.96%; }
+    .shelf [data-at="trellis"] { --x: 65.06%; --y: 69.70%; --w: 9.70%; --h: 5.96%; }
+    .shelf [data-at="balansear"] { --x: 80.63%; --y: 69.70%; --w: 9.70%; --h: 5.96%; }
+    .shelf [data-at="reed"] { --x: 93.90%; --y: 69.70%; --w: 9.70%; --h: 5.96%; }
+    .shelf [data-at="paint"] { --x: 50.00%; --y: 30.98%; --w: 89.88%; --h: 35.51%; }
+}
+
+@media (max-width: 767px) {
+    .shelf { --frame: 0.3300; }
+    .shelf [data-at="redstone"] { --x: 23.47%; --y: 40.25%; --w: 28.80%; --h: 2.80%; }
+    .shelf [data-at="customerai"] { --x: 73.50%; --y: 40.25%; --w: 28.80%; --h: 2.80%; }
+    .shelf [data-at="g3"] { --x: 19.68%; --y: 62.26%; --w: 28.80%; --h: 2.80%; }
+    .shelf [data-at="mosh"] { --x: 52.27%; --y: 62.26%; --w: 28.80%; --h: 2.80%; }
+    .shelf [data-at="reed"] { --x: 83.35%; --y: 62.26%; --w: 28.80%; --h: 2.80%; }
+    .shelf [data-at="trellis"] { --x: 24.99%; --y: 84.27%; --w: 28.80%; --h: 2.80%; }
+    .shelf [data-at="balansear"] { --x: 75.01%; --y: 84.27%; --w: 28.80%; --h: 2.80%; }
+    .shelf [data-at="paint"] { --x: 50.00%; --y: 19.04%; --w: 89.91%; --h: 25.03%; }
+}
