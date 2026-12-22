@@ -5,7 +5,7 @@ import io
 import urllib.request
 import zipfile
 
-from kit import CACHE
+from files import CACHE
 
 SURFACES = (
     "Metal009",
@@ -16,13 +16,18 @@ SURFACES = (
     "SurfaceImperfections013",
     "SurfaceImperfections015",
 )
-PLANES = {"painted_concrete_02": ("rough", "disp"), "oak_veneer_01": ("diff", "rough", "disp")}
+PLANES = {
+    "painted_concrete_02": ("rough", "disp"),
+    "oak_veneer_01": ("diff", "rough", "disp"),
+}
 PLANE = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/{0}/{0}_{1}_4k.jpg"
 STUDIO = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_09_2k.hdr"
 
 
 def fetch(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})) as answer:
+    with urllib.request.urlopen(
+        urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    ) as answer:
         return answer.read()
 
 
@@ -31,7 +36,9 @@ def gather():
     for name in SURFACES:
         if (scans / name).exists():
             continue
-        archive = zipfile.ZipFile(io.BytesIO(fetch(f"https://ambientcg.com/get?file={name}_2K-JPG.zip")))
+        archive = zipfile.ZipFile(
+            io.BytesIO(fetch(f"https://ambientcg.com/get?file={name}_2K-JPG.zip"))
+        )
         (scans / name).mkdir(parents=True)
         for entry in archive.namelist():
             if entry.endswith(".jpg") and "/" not in entry:

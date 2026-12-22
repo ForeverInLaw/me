@@ -18,7 +18,10 @@ QUALITIES = range(86, 60, -4)
 
 
 def pack(renders, name):
-    photo, picture = WORKS / f"{name}.webp", Image.open(renders / f"{name}.png").convert("RGB")
+    photo, picture = (
+        WORKS / f"{name}.webp",
+        Image.open(renders / f"{name}.png").convert("RGB"),
+    )
     for quality in QUALITIES:
         picture.save(photo, quality=quality, method=6)
         if photo.stat().st_size <= HEAVIEST:
@@ -29,7 +32,13 @@ def pack(renders, name):
     mask.save(WORKS / f"{name}-mask.webp", quality=90, method=6)
     left, top, right, bottom = cut.point(lambda alpha: 255 * (alpha > 40)).getbbox()
     width, height = cut.size
-    print(name, [round(n, 3) for n in (left / width, top / height, right / width, bottom / height)])
+    print(
+        name,
+        [
+            round(n, 3)
+            for n in (left / width, top / height, right / width, bottom / height)
+        ],
+    )
 
 
 for scene in sys.argv[2:]:

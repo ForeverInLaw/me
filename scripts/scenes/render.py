@@ -10,8 +10,8 @@ Writes <name>.png, and <name>-alone.png with the object cut out.
 import importlib
 import sys
 
-import kit
 import scans
+import shoot
 
 SCENES = ("customerai", "g3", "mosh", "balansear", "reed")
 
@@ -20,9 +20,9 @@ def main(out, width, samples, *names):
     scans.gather()
     for name in names or SCENES:
         scene = importlib.import_module(name)
-        kit.empty()
+        shoot.empty()
         scene.build()
-        kit.develop(f"{out}/{name}", int(width), int(samples), scene.BEHIND)
+        shoot.develop(f"{out}/{name}", int(width), int(samples), scene.BEHIND)
 
 
 main(*sys.argv[1:])
