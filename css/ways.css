@@ -26,11 +26,11 @@
 }
 
 /* It becomes the bar out of sight, not on the way there. */
-.ways.is-bar:not(.is-sliding, :focus-within) {
+.ways.is-bar:not(.is-sliding, :has(:focus-visible)) {
     transition: none;
 }
 
-.ways.is-bar:is(.is-open, :focus-within) {
+.ways.is-bar:is(.is-open, :has(:focus-visible)) {
     translate: 0 0;
 }
 
