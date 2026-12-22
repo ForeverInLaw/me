@@ -1,5 +1,7 @@
 // The way round the page (.ways, ways.css). It lies over the desk and scrolls
 // away with it, and comes back over the page as a bar for whoever turns back up.
+// Whoever is taken somewhere by a link has not scrolled away from it: it stays
+// until they scroll on by themselves.
 
 import { clamp, onScroll } from './scrolling.js';
 
@@ -14,17 +16,28 @@ export function initWays() {
     let last = window.scrollY;
     let climbed = 0;
     let bar = false;
-    onScroll(() => {
+    let open = false;
+    let led = false; // by a link, and not scrolled by hand since
+    const look = () => {
         // Without the bounce at either end of the page, which is no turning back.
         const y = clamp(window.scrollY, 0, document.documentElement.scrollHeight - window.innerHeight);
         climbed = y < last ? climbed + last - y : 0;
-        last = y;
-        if (y > GONE) bar = true;
+        if (led || y > GONE) bar = true;
         else if (y < 1) bar = false;
-        const open = bar && climbed > TURN;
+        if (led || climbed > TURN) open = bar;
+        else if (y > last || !bar) open = false;
+        last = y;
         ways.classList.toggle('is-bar', bar);
         ways.classList.toggle('is-open', open);
         // Only what has been open has anywhere to slide from.
         if (open || !bar) ways.classList.toggle('is-sliding', open);
+    };
+    onScroll(look);
+
+    ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((type) => window.addEventListener(type, () => { led = false; }, { passive: true }));
+    window.addEventListener('click', ({ target }) => {
+        if (!target.closest('a[href^="#"]')) return;
+        led = true;
+        look();
     });
 }
