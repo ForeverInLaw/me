@@ -36,8 +36,13 @@
     height: var(--photo-height, 100%);
     transform: scale(var(--zoom, 1));
     transform-origin: var(--middle, 50% 50%);
-    /* The picture runs out into the wall. */
-    --out: linear-gradient(90deg, transparent var(--clear, 0%), #000 var(--solid, 26%)), linear-gradient(transparent, #000 var(--photo-top, 0%));
+    /* Painted once: a masked picture this large is a dropped frame to repaint. */
+    will-change: transform;
+    /* The picture runs out into the wall, wherever it starts: what is under the
+       words on the left is mostly wall. */
+    --from: max(0px, var(--clear, 8vw) - var(--photo-left, 0px));
+    --to: max(26%, 48vw - var(--photo-left, 0px));
+    --out: linear-gradient(90deg, transparent var(--from), #000 var(--to)), linear-gradient(transparent, #000 var(--photo-top, 0%));
     mask-image: var(--out);
     mask-composite: intersect;
 }
@@ -95,54 +100,46 @@
 }
 
 #customerai {
-    --ground: #d9c9b6;
-    --ink: #1d1712;
-    --word: #1d1712;
+    --ground: #4a3d35;
+    --ink: #fff3e4;
+    --word: #f3d9b8;
     --cut: url(../assets/works/customerai-mask.webp);
 }
 
-/* Its words stand on the dark rock, which has more room on the right. */
-.scenes:not(.is-upright) #customerai .scene__about {
-    right: var(--edge);
-    left: auto;
-    color: #f8eddd;
-}
-
 #g3 {
-    --ground: #4c3a24;
-    --ink: #fff0d9;
-    --word: #ffd9a0;
+    --ground: #182530;
+    --ink: #eef6fb;
+    --word: #cfe4ee;
     --cut: url(../assets/works/g3-mask.webp);
 }
 
+/* The moss stays clear of its words. */
 #mosh {
-    --ground: #2a271f;
+    --clear: 20vw;
+    --ground: #0d120e;
     --ink: #f3f0e2;
     --word: #c9e070;
     --cut: url(../assets/works/mosh-mask.webp);
 }
 
 #trellis {
-    --ground: #d9c9b1;
-    --ink: #231a12;
-    --word: #a8452c;
+    --ground: #3b251f;
+    --ink: #fff0e6;
+    --word: #ffb794;
     --cut: url(../assets/works/trellis-mask.webp);
 }
 
-/* The slab lies under its words, so it comes out of the dark further on. */
 #balansear {
-    --clear: 12%;
-    --solid: 46%;
-    --ground: #0b1424;
+    --ground: #061222;
     --ink: #eef3ff;
-    --word: #eef3ff;
+    --word: #a9c4ff;
     --cut: url(../assets/works/balansear-mask.webp);
 }
 
 #reed {
-    --ground: #a99a89;
-    --ink: #1a120c;
-    --word: #2a1510;
+    --ground: #3f2e0b;
+    --ink: #fff4d6;
+    --word: #ffd75e;
     --cut: url(../assets/works/reed-mask.webp);
 }
 

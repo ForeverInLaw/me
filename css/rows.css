@@ -26,12 +26,8 @@
 
 .row__pic {
     overflow: clip;
-    /* With no picture to show, a wall in the dark with a little of its light. */
+    /* Until the picture is there, a wall in the dark with a little of its light. */
     background: radial-gradient(120% 160% at 100% 100%, color-mix(in oklab, var(--light) 60%, var(--bg)), color-mix(in oklab, var(--light) 14%, var(--bg)) 70%);
-}
-
-.row__pic:empty {
-    min-height: 60px;
 }
 
 .row__pic img {
@@ -111,6 +107,8 @@
 
 .rows.is-live .row__pic img {
     max-height: none;
+    /* Painted once, and not all eight again as the rows change height. */
+    will-change: transform;
 }
 
 .rows.is-live .row h3 {
