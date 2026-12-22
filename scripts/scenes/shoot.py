@@ -69,11 +69,10 @@ def camera(aim, aside, above, distance, shift=(0, 0), focus=0.0, blur=0.26, lens
     eye.dof.aperture_fstop = blur
 
 
-def develop(path, width, samples, behind=()):
-    """Renders the picture, and `-alone` with the things `behind` taken away."""
+def engine(samples):
+    """Cycles on the graphics card, and the look every picture here has."""
     scene = bpy.context.scene
-    render = scene.render
-    render.engine = "CYCLES"
+    scene.render.engine = "CYCLES"
     if "cycles" not in bpy.context.preferences.addons:
         bpy.ops.preferences.addon_enable(module="cycles")
     devices = bpy.context.preferences.addons["cycles"].preferences
@@ -85,16 +84,29 @@ def develop(path, width, samples, behind=()):
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
     scene.cycles.denoiser = "OPENIMAGEDENOISE"
-    render.resolution_x, render.resolution_y = width, width * 2 // 3
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
+
+
+def cut_out(samples):
+    """From here on only the shapes matter: what is not there is transparent."""
+    scene = bpy.context.scene
+    scene.cycles.samples = samples
+    scene.cycles.use_denoising = False
+    scene.render.film_transparent = True
+    scene.render.image_settings.color_mode = "RGBA"
+
+
+def develop(path, width, samples, behind=()):
+    """Renders the picture, and `-alone` with the things `behind` taken away."""
+    scene = bpy.context.scene
+    render = scene.render
+    engine(samples)
+    render.resolution_x, render.resolution_y = width, width * 2 // 3
     render.filepath = f"{path}.png"
     bpy.ops.render.render(write_still=True)
     for thing in scene.objects:
         thing.hide_render = thing.name.split(".")[0] in behind
-    scene.cycles.samples = 48
-    scene.cycles.use_denoising = False
-    render.film_transparent = True
-    render.image_settings.color_mode = "RGBA"
+    cut_out(48)
     render.filepath = f"{path}-alone.png"
     bpy.ops.render.render(write_still=True)
