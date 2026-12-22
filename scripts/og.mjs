@@ -20,6 +20,8 @@ const browser = await chromium.launch({ channel: 'chrome' });
 
 try {
     const page = await browser.newPage({ viewport: SIZE, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+    // The card outlives whatever is playing while it is taken.
+    await page.route('**/api/now-playing', (route) => route.abort());
     await page.goto(new URL(CARD, server.resolvedUrls.local[0]).href);
     await page.waitForSelector('html[data-ready]');
     await page.screenshot({ path: OUT });
