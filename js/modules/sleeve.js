@@ -16,10 +16,14 @@ export function createSleeve(el) {
             fill: 'forwards',
         }).finished;
     const covers = () => [...el.querySelectorAll('.sleeve__over')];
+    let asked = 0; // counts the changes, so that a cover late to load is not laid after them
 
-    /** Slides the cover at `src` in over whatever shows. */
+    /** Slides the cover at `src` in over whatever shows, once there is a picture to slide. */
     const lay = async (src) => {
+        const turn = ++asked;
         const cover = Object.assign(new Image(), { src, alt: '', className: 'sleeve__over' });
+        const loaded = await cover.decode().then(() => true, () => false);
+        if (!loaded || turn !== asked) return;
         el.append(cover);
         await slide(cover, [AWAY, 'none']);
         // Whatever it went over is out of sight now.
@@ -29,6 +33,7 @@ export function createSleeve(el) {
 
     /** Slides everything back out, from wherever it has got to. */
     const clear = () => {
+        asked += 1;
         covers().forEach(async (cover) => {
             await slide(cover, [getComputedStyle(cover).transform, AWAY]);
             cover.remove();
