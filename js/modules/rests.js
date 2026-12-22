@@ -8,7 +8,7 @@
 
 import { createGlide } from './glide.js';
 import { settle } from './scene-plan.js';
-import { onScrollEnd } from './scrolling.js';
+import { onScrollEnd, send, wasSent } from './scrolling.js';
 
 // How long a frame holds back the first flick past it.
 const HOLD_MS = 1100;
@@ -53,8 +53,6 @@ export function initRests(spans) {
     ['wheel', 'touchmove'].forEach((type) => window.addEventListener(type, byHand, { passive: true }));
     // A fling may still be running when a link is followed, so how lately the
     // hand moved does not tell that the next move of the page is the link's.
-    let sent = false;
-    const send = () => { sent = true; };
     window.addEventListener('keydown', send);
     window.addEventListener('popstate', send);
     window.addEventListener('click', ({ target }) => { if (target.closest('a[href^="#"]')) send(); });
@@ -67,10 +65,9 @@ export function initRests(spans) {
         const y = hold({
             stops: spans().slice(1).map(({ from }) => from),
             y: scrollY,
-            byHand: !sent && now - moved < HAND_MS,
+            byHand: !wasSent() && now - moved < HAND_MS,
             now,
         });
-        sent = false;
         if (y !== scrollY) window.scrollTo({ top: y, behavior: 'instant' });
         if ((y - furthest) * heading < -TURN) heading = -heading;
         else if ((y - furthest) * heading < 0) return;
