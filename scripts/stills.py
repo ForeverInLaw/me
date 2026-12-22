@@ -655,41 +655,6 @@ def whispertocode():
 ASIDE = ((-1.25, -10.2, 2.05), (-1.25, 0, 1.52))
 
 
-def mosh():
-    """Two stones, a dark and a pale one, that fit nothing but each other."""
-    studio((0.075, 0.10, 0.045), (0.05, 0.05, 0.04), (0.1, 0, 1.4), None, True, camera=ASIDE)
-    radius = 1.22
-
-    def half(turned):
-        """Half of the round, its thin tail cut short."""
-        far = [(radius * math.sin(a), radius * math.cos(a)) for a in (math.pi * k / 48 for k in range(5, 49))]
-        near = [(-radius / 2 * math.sin(a) * -1, -radius / 2 + radius / 2 * -math.cos(a)) for a in (math.pi * k / 24 for k in range(1, 25))]
-        back = [(-radius / 2 * math.sin(a), radius / 2 - radius / 2 * math.cos(a)) for a in (math.pi * k / 24 for k in range(1, 20))]
-        shape = far + [(-x, z) for x, z in near] + [(-x, z) for x, z in back]
-        return [(-x, -z) for x, z in shape] if turned else shape
-
-    pale, dark = rock((0.40, 0.36, 0.29), 2.4), rock((0.035, 0.034, 0.036), 2.4)
-    for turned, material, off in ((False, pale, (0.10, 0.02)), (True, dark, (-0.10, -0.02))):
-        stone = slab(half(turned), 0.95, material, 0)
-        smaller = stone.modifiers.new("fine", "REMESH")
-        smaller.mode = "VOXEL"
-        smaller.voxel_size = 0.022
-        smaller.use_remove_disconnected = True
-        rounder = stone.modifiers.new("round", "SMOOTH")
-        rounder.iterations = 26
-        rounder.factor = 0.8
-        rumple(stone, [(0.7, 0.05), (0.16, 0.022), (0.04, 0.007)])
-        stone.location = (off[0], 0.1, 1.24 + off[1])
-        stone.rotation_euler = (0, math.radians(24), math.radians(-16))
-        for face in stone.data.polygons:
-            face.use_smooth = True
-    moss = Material("moss", 0.95, Subsurface_Weight=0.1)
-    moss.paint(moss.noise(16, 10, 0.7), shades((0.065, 0.10, 0.02), 0.45, 1.6))
-    for x, y, size, flat in ((-1.25, -0.62, 0.46, 0.5), (-1.75, -0.35, 0.34, 0.5), (1.25, -0.42, 0.55, 0.5), (1.85, 0.0, 0.5, 0.6), (0.15, -0.95, 0.30, 0.4), (-2.6, 0.5, 0.5, 0.5), (0.72, -0.85, 0.24, 0.5)):
-        cushion = ball(size, (x, y, 0.06), moss, (1.35, 1, flat), (0, 0, x), fine=7)
-        rumple(cushion, [(0.32, 0.16), (0.07, 0.07), (0.022, 0.045)])
-
-
 def trellis():
     """A day's visits as blocks on the rails of a wooden board, vine and all."""
     studio((0.42, 0.20, 0.12), (0.26, 0.15, 0.09), (0.1, 0, 1.4), sun=6, camera=ASIDE)
@@ -714,28 +679,9 @@ def trellis():
         put((0.10, 1.0, 0.10), (x, 0.75, 0.05), edge)
 
 
-def balansear():
-    """A beam in balance: one great stone against three small ones."""
-    studio((0.03, 0.055, 0.13), (0.055, 0.07, 0.11), (0.1, 0, 1.3), camera=ASIDE)
-    cobalt = ceramic((0.015, 0.07, 0.62), 0.25)
-    ball(0.52, (-0.2, 0, 0.52), cobalt)
-    ash = wood((0.42, 0.24, 0.11), "x")
-    box((3.0, 0.62, 0.11), (-0.12, 0, 1.085), ash, bevel=0.02)
-    slate = rock((0.075, 0.075, 0.08), 2.6)
-    pale = [rock(c, 3) for c in ((0.36, 0.33, 0.29), (0.20, 0.19, 0.19), (0.46, 0.42, 0.36))]
-    ball(0.60, (-0.92, 0, 1.56), slate, (1.05, 0.9, 0.78), (0.1, 0.05, 0.4), 0.4)
-    top = 1.14
-    for radius, x, material, flat in ((0.36, 0.95, pale[0], 0.62), (0.27, 0.99, pale[1], 0.66), (0.18, 0.94, pale[2], 0.75)):
-        top += radius * flat
-        ball(radius, (x, 0, top), material, (1, 0.9, flat), (0, 0, radius * 9), 0.22)
-        top += radius * flat * 0.93
-
-
 STILLS = {
     "redstone": redstone,
-    "mosh": mosh,
     "trellis": trellis,
-    "balansear": balansear,
     "axiome-chat": axiome_chat,
     "cosymc": cosymc,
     "eugen-hergert": eugen_hergert,
@@ -746,7 +692,7 @@ STILLS = {
 }
 
 # The name of the main works goes between the wall and the object.
-BEHIND_NAMES = ("redstone", "mosh", "trellis", "balansear")
+BEHIND_NAMES = ("redstone", "trellis")
 
 
 def main(out, width, samples, *names):

@@ -2,6 +2,7 @@
 <meta charset="utf-8">
 <title>What is printed on the things in the scenes</title>
 <style>
+	@import url("https://fonts.googleapis.com/css2?family=Noto+Emoji:wght@700&display=block");
 	@font-face { font-family: Archivo; src: url(../../fonts/archivo-latin-wdth.woff2); font-weight: 100 900; font-stretch: 62% 125%; }
 	* { margin: 0; box-sizing: border-box; }
 	body { width: max-content; font-family: Archivo; color: #17130c; }
@@ -48,7 +49,28 @@
 	#g3-strip i { height: 24px; background: #0b2436; }
 	#g3-strip i::before { content: ""; display: block; width: max(24px, var(--used)); height: 100%; background: #1d9bf0; }
 	#g3-strip span { font-size: 80px; font-weight: 600; }
+
+	/* 500 to a unit, burnt into the wood */
+	#mosh-tally { position: relative; width: 3100px; height: 850px; color: #1d0d05; text-shadow: 0 0 10px #4d260d, 0 0 26px #8a5327; }
+	#mosh-tally strong { position: absolute; inset: 0 760px 0 150px; display: flex; justify-content: space-between; align-items: center; font: 700 430px/1 "Noto Emoji"; }
+	#mosh-tally p { position: absolute; left: 150px; right: 130px; display: flex; justify-content: space-between; font-size: 84px; line-height: 1; font-weight: 600; letter-spacing: .06em; }
+	#mosh-tally p:first-of-type { top: 40px; }
+	#mosh-tally p:last-of-type { bottom: 40px; }
+	#mosh-tally b { font-size: 170px; font-weight: 750; letter-spacing: 0; line-height: .8; }
+
+	/* 700 to a unit */
+	.crate { width: 1680px; height: 665px; padding: 90px 110px 80px; display: flex; flex-direction: column; justify-content: space-between; color: #eef3ff; }
+	.crate b { font-size: 215px; font-weight: 800; font-stretch: 72%; line-height: .9; }
+	.crate span { font-size: 92px; font-weight: 600; }
+	.plate { width: 920px; height: 420px; padding: 44px 60px; background: #0a0d12; color: #f3f6ff; }
+	.plate b { display: block; font-size: 205px; font-weight: 800; font-stretch: 76%; line-height: 1; }
+	.plate span { font-size: 105px; font-weight: 600; }
 </style>
+<section id="mosh-tally"><p>7ea6b8092ca0ecdd<b>Alex</b></p><strong><span>&#x1F344;</span><span>&#x1F511;</span><span>&#x1F422;</span><span>&#x1F525;</span></strong><p>7ea6b8092ca0ecdd<b>Maya</b></p></section>
+<section id="balansear-one" class="crate"><b>vpn.example.com</b><span>Query from a client’s ASN</span></section>
+<section id="balansear-two" class="crate"><b>test.com</b><span>Query from a client’s ASN</span></section>
+<section id="balansear-alive" class="plate"><b>1.1.1.1</b><span style="color:#3ddc84">alive, 5 ms</span></section>
+<section id="balansear-down" class="plate"><b>10.0.0.1</b><span style="color:#ff5a4d">down</span></section>
 <section id="customerai-hello" class="node"><header><b style="color:#2fc79a">SEND MESSAGE</b>hello</header><p>Hi! It’s a demo flow…</p><ul><li>Next</li></ul></section>
 <section id="customerai-topic" class="node"><header><b style="color:#4d9fe8">ASK FOR A CHOICE</b>topic</header><p>How can we help you?</p><ul><li>Order status</li><li>Other question</li><li>No reply</li></ul></section>
 <section id="customerai-tool" class="node"><header><b style="color:#e6a23c">CALL TOOL</b>order</header><p>Order status</p><ul><li>Next</li></ul></section>

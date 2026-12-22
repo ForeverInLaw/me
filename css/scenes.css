@@ -122,11 +122,16 @@
 
 /* The moss stays clear of its words. */
 #mosh {
-    --clear: 20vw;
-    --ground: #0d120e;
+    --clear: 30vw;
+    --ground: #181907;
     --ink: #f3f0e2;
-    --word: #c9e070;
+    --word: #f2b34c;
     --cut: url(../assets/works/mosh-mask.webp);
+}
+
+/* The tally reaches far to the left. */
+.scenes:not(.is-upright) #mosh .scene__about {
+    width: min(36ch, 27vw);
 }
 
 #trellis {
@@ -136,8 +141,10 @@
     --cut: url(../assets/works/trellis-mask.webp);
 }
 
+/* So does the gravel. */
 #balansear {
-    --ground: #061222;
+    --clear: 36vw;
+    --ground: #142c4c;
     --ink: #eef3ff;
     --word: #a9c4ff;
     --cut: url(../assets/works/balansear-mask.webp);

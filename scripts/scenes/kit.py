@@ -6,7 +6,8 @@ from pathlib import Path
 
 import bpy  # isort: skip -- brings the other two with it
 import bmesh
-from mathutils import Vector
+import numpy as np
+from mathutils import Matrix, Vector
 
 CACHE = Path(__file__).resolve().parents[2] / "node_modules/.cache/scenes"
 
@@ -84,6 +85,21 @@ class Material:
         self.feed(self.node("ShaderNodeTexCoord").outputs["UV"], node.inputs[0])
         return node.outputs[0]
 
+    def stencil(self, path, width, height, middle=0.0):
+        """A print on whatever faces the camera, `width` by `height` about a
+        point as high as `middle` over the origin of the thing; returns its color, and where there is any."""
+        node = self.node("ShaderNodeTexImage", extension="CLIP")
+        node.image = bpy.data.images.load(str(path), check_existing=True)
+        apart = self.node("ShaderNodeSeparateXYZ")
+        self.feed(self.node("ShaderNodeTexCoord").outputs["Object"], apart.inputs[0])
+        flat = self.node("ShaderNodeCombineXYZ")
+        self.feed(self.math("SUBTRACT", 0.5, self.math("DIVIDE", apart.outputs["X"], width)), flat.inputs["X"])
+        self.feed(self.math("ADD", 0.5, self.math("DIVIDE", self.math("SUBTRACT", apart.outputs["Z"], middle), height)), flat.inputs["Y"])
+        self.feed(flat.outputs[0], node.inputs[0])
+        facing = self.node("ShaderNodeSeparateXYZ")
+        self.feed(self.node("ShaderNodeTexCoord").outputs["Normal"], facing.inputs[0])
+        return node.outputs["Color"], self.math("MULTIPLY", node.outputs["Alpha"], self.math("GREATER_THAN", facing.outputs["Y"], 0.4))
+
     def noise(self, scale, detail=3, shift=None, stretch=None):
         node = self.node("ShaderNodeTexNoise")
         node.inputs["Scale"].default_value = scale
@@ -98,6 +114,10 @@ class Material:
         for socket, size in zip(shift.inputs, (37.0, 53.0, 71.0)):
             self.feed(self.math("MULTIPLY", number, size), socket)
         return number, shift.outputs[0]
+
+    def piece(self):
+        """A number of its own for every loose piece of a mesh."""
+        return self.node("ShaderNodeNewGeometry").outputs["Random Per Island"]
 
     def span(self, value, low, high, start=0.0, end=1.0):
         node = self.node("ShaderNodeMapRange")
@@ -131,6 +151,15 @@ class Material:
         self.bumped = node.outputs[0]
         self.feed(self.bumped, self.shader.inputs["Normal"])
         return self
+
+
+def painted_wall(dark, light):
+    """Painted concrete, by the colors of its stains."""
+    wall = Material("wall")
+    stain = wall.scan(surface("painted_concrete_02", "rough"), 0.055)
+    wall.color(wall.blend(wall.span(stain, 0, 1, 0.3, 0.8), dark, light))
+    wall.rough(wall.span(stain, 0.4, 0.8)).bump(wall.scan(surface("painted_concrete_02", "disp"), 0.055), 0.12)
+    mesh("wall", [(-40, 0, -5), (40, 0, -5), (40, 0, 30), (-40, 0, 30)], [(0, 1, 2, 3)], wall, False)
 
 
 def plastic(name, color, dusty=None, gloss=0.22):
@@ -242,6 +271,59 @@ def lathe(name, profile, at, towards, material, segments=96):
     thing.location = at
     thing.rotation_euler = Vector(towards).to_track_quat("Z", "Y").to_euler()
     return thing
+
+
+def sweep(name, path, profile, material, up=Vector((0, 0, 1))):
+    """A closed profile of (aside, up) drawn along a path."""
+    points, count, last = [], len(profile), len(path) - 1
+    for i, place in enumerate(path):
+        along = (path[min(i + 1, last)] - path[max(i - 1, 0)]).normalized()
+        side = along.cross(up).normalized()
+        points += [place + side * a + up * b for a, b in profile]
+    faces = [tuple(range(count)), tuple(range(last * count, (last + 1) * count))]
+    faces += [(i * count + k, i * count + (k + 1) % count, (i + 1) * count + (k + 1) % count, (i + 1) * count + k) for i in range(last) for k in range(count)]
+    return soften(mesh(name, points, faces, material), 0.006, 2)
+
+
+def scatter(name, shapes, places, turns, sizes, material, smooth=True):
+    """Thousands of small things as one mesh: `shapes` of (points, faces) in
+    turn, each at its place, with its 3x3 turn and its size."""
+    points, loops, totals, first = [], [], [], 0
+    for kind, (shape, faces) in enumerate(shapes):
+        own = slice(kind, None, len(shapes))
+        copies = np.einsum("nij,vj->nvi", turns[own], shape) * sizes[own][:, None, None] + places[own][:, None, :]
+        starts = first + np.arange(len(copies)) * len(shape)
+        flat = np.concatenate([np.asarray(f) for f in faces])
+        points.append(copies.reshape(-1, 3))
+        loops.append((starts[:, None] + flat[None, :]).ravel())
+        totals.append(np.tile([len(f) for f in faces], len(copies)))
+        first += copies.shape[0] * copies.shape[1]
+    points, loops, totals = np.concatenate(points), np.concatenate(loops), np.concatenate(totals)
+    data = bpy.data.meshes.new(name)
+    data.vertices.add(len(points))
+    data.vertices.foreach_set("co", points.ravel().astype(np.float32))
+    data.loops.add(len(loops))
+    data.loops.foreach_set("vertex_index", loops.astype(np.int32))
+    data.polygons.add(len(totals))
+    data.polygons.foreach_set("loop_start", np.concatenate([[0], np.cumsum(totals)[:-1]]).astype(np.int32))
+    data.update(calc_edges=True)
+    data.materials.append(material.block)
+    if smooth:
+        data.shade_smooth()
+    thing = bpy.data.objects.new(name, data)
+    bpy.context.scene.collection.objects.link(thing)
+    return thing
+
+
+def turned(rng, count, normals=None, lean=0.0):
+    """Turns that spin at random about `normals`, or about anything at all."""
+    if normals is None:
+        normals = rng.normal(size=(count, 3))
+    up = normals + rng.normal(size=(count, 3)) * lean
+    up /= np.linalg.norm(up, axis=1, keepdims=True)
+    side = np.cross(up, rng.normal(size=(count, 3)))
+    side /= np.linalg.norm(side, axis=1, keepdims=True)
+    return np.stack([side, np.cross(up, side), up], axis=2)
 
 
 def tube(name, path, radius, material, smooth=True):

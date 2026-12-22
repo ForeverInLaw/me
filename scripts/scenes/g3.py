@@ -13,6 +13,7 @@ from kit import (
     lathe,
     mesh,
     metal,
+    painted_wall,
     plastic,
     printed,
     prism,
@@ -20,7 +21,6 @@ from kit import (
     rounded,
     scanned,
     screw,
-    surface,
     tube,
 )
 
@@ -41,11 +41,7 @@ def block(name, low, high, material, edge=0.012):
 
 
 def around():
-    wall = Material("wall")
-    stain = wall.scan(surface("painted_concrete_02", "rough"), 0.055)
-    wall.color(wall.blend(wall.span(stain, 0, 1, 0.3, 0.8), (0.028, 0.062, 0.088), (0.055, 0.105, 0.14)))
-    wall.rough(wall.span(stain, 0.4, 0.8)).bump(wall.scan(surface("painted_concrete_02", "disp"), 0.055), 0.12)
-    mesh("wall", [(-40, 0, -5), (40, 0, -5), (40, 0, 30), (-40, 0, 30)], [(0, 1, 2, 3)], wall, False)
+    painted_wall((0.028, 0.062, 0.088), (0.055, 0.105, 0.14))
     top = Material("desk", IOR=1.5)
     grease = top.scan(scanned("SurfaceImperfections003", "Opacity"), 0.13, 0.2)
     top.color(top.blend(top.span(top.scan(scanned("SurfaceImperfections015", "Opacity"), 0.2), 0, 0.3), (0.018, 0.026, 0.034), (0.10, 0.12, 0.135)))
