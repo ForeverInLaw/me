@@ -162,7 +162,7 @@
     inset: auto 0 0;
     z-index: 1;
     height: 46vh;
-    background: linear-gradient(transparent, rgb(5 11 36 / 0.86) 72%);
+    background: linear-gradient(transparent, rgb(12 9 8 / 0.86) 72%);
     opacity: calc(1 - var(--leave));
     pointer-events: none;
 }
@@ -232,11 +232,11 @@
 
 /* Then the room has to be drawn: the wall, and the light behind the cover. */
 .night:not(.is-flying) .music {
-    background: linear-gradient(#141c3a, #2a3454 30% 70%, #171f3e);
+    background: linear-gradient(#1a1411, #3d2d22 30% 70%, #1d1612);
 }
 
 .night:not(.is-flying) .np-card__art {
-    box-shadow: 0 0 26px 2px rgb(196 212 240 / 0.75), 0 0 150px 50px rgb(140 164 208 / 0.42);
+    box-shadow: 0 0 26px 2px rgb(255 217 168 / 0.7), 0 0 150px 50px rgb(214 128 62 / 0.38);
 }
 
 .is-flying .music {

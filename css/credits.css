@@ -7,6 +7,7 @@
     min-height: 100vh;
     min-height: 100svh;
     padding: 10vh 0;
+    background: linear-gradient(var(--ember), var(--bg) 85%);
 }
 
 .credit {

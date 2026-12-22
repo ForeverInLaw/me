@@ -1,28 +1,30 @@
 :root {
     color-scheme: dark;
 
-    /* The night over the block, from overhead down to the horizon, and the
-       wall it falls on. Surfaces are the same blue, a step lighter each. */
-    --sky-high: #050d2a;
-    --sky: #0c2058;
-    --sky-low: #2a4a86;
-    --bg: #0a1331;
-    --panel: #111c42;
-    --raised: #1b2955;
-    --raised-hover: #26366a;
-    --line: #26345f;
+    /* The sunset over the block, from overhead down to the horizon. */
+    --sky-high: #1b0f12;
+    --sky: #6b2a17;
+    --sky-low: #e8893c;
+    /* What it leaves behind: a warm near-black, the last glow over it, and the
+       surfaces, a step lighter each. */
+    --bg: #0c0b0a;
+    --ember: #43200f;
+    --panel: #161310;
+    --raised: #231e19;
+    --raised-hover: #302922;
+    --line: #2e2822;
 
-    --fg: #f2f4fa;
-    --muted: #a3b0cf;
+    --fg: #f3efe8;
+    --muted: #aaa396;
     /* A lamp in a window, and the ink that reads on it. */
-    --accent: #ffb861;
-    --on-accent: #0a1331;
+    --accent: #f0ad52;
+    --on-accent: #0c0b0a;
 
     /* The steps up to the accent: a day's or an hour's share of the work
        (the heatmap, the dial). */
-    --heat-1: #433c50;
-    --heat-2: #8a664a;
-    --heat-3: #cc8f4e;
+    --heat-1: #3a2e1d;
+    --heat-2: #6b4f27;
+    --heat-3: #a97a37;
     /* The loudest day of the year: somebody's grow lamp. */
     --phyto: #ff5fc4;
 

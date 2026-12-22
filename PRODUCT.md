@@ -32,13 +32,13 @@ Must keep:
 - Selected Works list with real entries (name, year, role Client/Solo/Team, status Active/WIP/OSS/Archived, stack tags, link, and for the main ones a picture in `assets/works/`).
 - Contact links: Telegram, GitHub, email (obfuscated), YouTube, Instagram, Spotify.
 
-Form: the year of contributions is drawn as a block of flats at night, a window to a day. The page opens on it, flies in through today's window to the player, opens the seven main works one after another as full-screen photographs of objects, lists six others by name on one quiet screen, and ends on the block at sunrise.
+Form: the year of contributions is drawn as a block of flats at sunset, a window to a day. The page opens on it, flies in through today's window to the player, opens the seven main works one after another as full-screen photographs of objects, lists six others by name on one quiet screen, and ends on the block at sunrise.
 
 ## Brand Commitments
 
 - Name: ForeverInLaw; domain zaebal.dev.
 - Voice: short, dry, a little self-ironic, in English ("…mostly closed source and mostly after dark.").
-- The night-time rhythm and music are real parts of the identity; the colours are not binding (the blues of a city night with lamplight in the windows now).
+- The night-time rhythm and music are real parts of the identity; the colours are not binding (a sunset over the block, a warm near-black after it and amber lamplight now).
 
 ## Evidence on Hand
 

@@ -197,7 +197,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: #050a1c;
+    background: #080605;
     opacity: calc(var(--gone, 0) * 0.7);
     pointer-events: none;
 }

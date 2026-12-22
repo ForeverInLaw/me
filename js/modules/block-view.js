@@ -14,7 +14,7 @@ const SLOW_FRAME_MS = 26;
 const SLOW_FRAMES = 6;
 const MIN_QUALITY = 0.45;
 
-const NIGHT = { high: new THREE.Color(0.02, 0.042, 0.115), low: new THREE.Color(0.012, 0.016, 0.034), beam: new THREE.Color(0.1, 0.17, 0.36) };
+const EVENING = { high: new THREE.Color(0.055, 0.03, 0.03), low: new THREE.Color(0.022, 0.012, 0.009), beam: new THREE.Color(0.34, 0.115, 0.04) };
 const MORNING = { high: new THREE.Color(0.2, 0.24, 0.36), low: new THREE.Color(0.16, 0.12, 0.11), beam: new THREE.Color(1.25, 0.68, 0.36) };
 
 function createRenderer(canvas, context) {
@@ -44,11 +44,11 @@ function createUniforms() {
         uHover: { value: new THREE.Vector3() }, // the window under the pointer: week, floor, strength
         uCover: { value: dark }, // what is playing, on the wall of today's room
         uCoverOn: { value: 0 },
-        uDawn: { value: 0 }, // 0 night, 1 morning
+        uDawn: { value: 0 }, // 0 sunset, 1 morning
     };
 }
 
-/** The sky from above and the moon, or the sun, from the left; the one shadow falls once. */
+/** The sky from above and the low sun from the left; the one shadow falls once. */
 function createLight(scene) {
     const sky = new THREE.HemisphereLight(0xffffff, 0xffffff, Math.PI);
     const beam = new THREE.DirectionalLight(0xffffff, Math.PI);
@@ -64,9 +64,9 @@ function createLight(scene) {
             beam.position.set(week - 16, 27, 24);
         },
         setDawn(dawn) {
-            sky.color.lerpColors(NIGHT.high, MORNING.high, dawn);
-            sky.groundColor.lerpColors(NIGHT.low, MORNING.low, dawn);
-            beam.color.lerpColors(NIGHT.beam, MORNING.beam, dawn);
+            sky.color.lerpColors(EVENING.high, MORNING.high, dawn);
+            sky.groundColor.lerpColors(EVENING.low, MORNING.low, dawn);
+            beam.color.lerpColors(EVENING.beam, MORNING.beam, dawn);
         },
     };
 }
