@@ -4,6 +4,7 @@ looks at them from +y."""
 import math
 
 import bpy  # isort: skip -- brings the other one with it
+import numpy as np
 from bpy_extras.object_utils import world_to_camera_view
 from files import CACHE
 from mathutils import Vector
@@ -112,6 +113,21 @@ def engine(samples):
     scene.cycles.denoiser = "OPENIMAGEDENOISE"
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
+
+
+def outline(things):
+    """The two corners of the box around `things`, as they are rendered."""
+    graph = bpy.context.evaluated_depsgraph_get()
+    spots = []
+    for thing in things:
+        made = thing.evaluated_get(graph)
+        flat = np.empty(len(made.to_mesh().vertices) * 3)
+        made.to_mesh().vertices.foreach_get("co", flat)
+        place = np.array(thing.matrix_world)
+        spots.append(flat.reshape(-1, 3) @ place[:3, :3].T + place[:3, 3])
+        made.to_mesh_clear()
+    spots = np.concatenate(spots)
+    return Vector(spots.min(axis=0)), Vector(spots.max(axis=0))
 
 
 def cut_out(samples):
