@@ -1,12 +1,12 @@
-/* global gsap, ScrollTrigger -- loaded as a classic script before the modules (index.html). */
 // The main works as scenes. Scrolling lifts the next one in as a small frame
 // around its object and opens it to the whole screen; once open, the name comes
 // up letter by letter behind the object, the words follow, and the frame stands
-// for a while before the next. The first time a scene opens it also holds back
-// a hard flick, so that its words are not scrolled past by accident.
+// for a while before the next. Where the scrolling may stop is up to rests.js.
 
 import { prefersReducedMotion } from './viewport.js';
-import { openFrame, settle } from './scene-plan.js';
+import { initRests } from './rests.js';
+import { carry, openFrame } from './scene-plan.js';
+import { clamp } from './scrolling.js';
 import { isUpright, typeReady, widthPerPixel } from './type-fit.js';
 
 // The pictures: their proportions, the box of the object in them (left, top,
@@ -38,13 +38,7 @@ const ZOOM = 0.16;
 // Open and shut apart, so that a trembling hand does not replay the name.
 const OPEN_AT = 0.985;
 const SHUT_AT = 0.5;
-// How long a scene holds back the first scroll past it, and how lately a hand
-// must have moved the page for it to be that and not a link.
-const HOLD_MS = 1100;
-const HAND_MS = 1200;
-const REST = { delay: 0.08, duration: { min: 0.3, max: 0.8 }, ease: 'power2.inOut' };
 
-const { clamp } = gsap.utils;
 const px = (value) => `${value.toFixed(1)}px`;
 
 function splitName(title) {
@@ -82,7 +76,7 @@ function setUpright({ set, size, edge, perPixel, words, head }) {
     const across = Math.max(width, (width * 0.92) / (right - left));
     const photo = { width: Math.min(across, ((room - above) * 0.94 * set.ratio) / (bottom - top)) };
     photo.height = photo.width / set.ratio;
-    photo.left = clamp(Math.min(0, width - photo.width), Math.max(0, width - photo.width), width / 2 - photo.width * (left + right) / 2);
+    photo.left = clamp(width / 2 - photo.width * (left + right) / 2, Math.min(0, width - photo.width), Math.max(0, width - photo.width));
     const tall = photo.height * (bottom - top);
     const nameTop = head + Math.max(0, room - above - tall) / 2;
     photo.top = nameTop + above - photo.height * top;
@@ -93,10 +87,95 @@ function setUpright({ set, size, edge, perPixel, words, head }) {
     };
 }
 
+/** Puts the picture and the name of `scene` in their places; returns its small frame. */
+function place({ frame, set }, { upright, size, edge, ...measured }) {
+    const given = { set, size, edge, head: 76, ...measured };
+    const { photo, name, middle } = upright ? setUpright(given) : setWide(given);
+    Object.entries({
+        '--photo-left': px(photo.left),
+        '--object-left': px(photo.width * set.box[0]),
+        '--photo-right': 'auto',
+        '--photo-top': px(photo.top),
+        '--photo-height': px(photo.height),
+        // Narrower than the screen, it runs out to the sides as well.
+        '--side': photo.width < size.width - 1 ? '14%' : '0%',
+        '--name-size': px(name.size),
+        '--name-top': px(name.top),
+        '--middle': `${px(middle.x - photo.left)} ${px(middle.y - photo.top)}`,
+    }).forEach(([key, value]) => frame.style.setProperty(key, value));
+    const share = upright ? SMALL_UPRIGHT : SMALL;
+    const small = { width: size.width * share.width, height: size.height * share.height };
+    small.left = clamp(middle.x - small.width / 2, edge, size.width - edge - small.width);
+    small.top = clamp(middle.y - small.height / 2, size.height * 0.1, size.height * 0.94 - small.height);
+    return small;
+}
+
+const screenOf = ([{ frame }]) => ({ width: frame.clientWidth, height: frame.clientHeight });
+
+/**
+ * Lays the scenes out for the window as it is. Returns the `size` of the
+ * screen, how far a frame scrolls while it `opens`, and the `spans` where
+ * nothing moves: before the first scene, then while each of them stands.
+ */
+function lay(stack, scenes) {
+    const upright = isUpright(scenes[0].frame);
+    stack.classList.toggle('is-upright', upright);
+    const size = screenOf(scenes);
+    const edge = parseFloat(getComputedStyle(scenes[0].title).left);
+    const measured = scenes.map(({ title, about }) => ({
+        perPixel: widthPerPixel(title),
+        depth: /[gjpqy]/.test(title.textContent) ? DEPTH_WITH_TAIL : DEPTH,
+        words: size.height - about.offsetTop + 20,
+    }));
+    const lead = stack.querySelector('.works__head');
+    lead.style.setProperty('--lift', px(Math.min(0, size.height - lead.offsetHeight)));
+
+    const down = (el) => el.getBoundingClientRect().top + window.scrollY;
+    const start = down(stack);
+    const opens = parseFloat(getComputedStyle(scenes[0].el).scrollMarginTop) * -1 - 2;
+    scenes.forEach((scene, i) => {
+        const from = down(scene.el);
+        Object.assign(scene, {
+            small: place(scene, { upright, size, edge, ...measured[i] }),
+            from,
+            held: from + opens,
+            drawn: null,
+        });
+    });
+    const end = start + stack.offsetHeight - size.height;
+    const spans = [
+        { from: start, to: scenes[0].from },
+        ...scenes.map(({ held }, i) => ({ from: held, to: scenes[i + 1]?.from ?? end })),
+    ];
+    return { size, opens, spans };
+}
+
+/** Shows the scenes as they are with the page at `y`. */
+function draw(scenes, { size, opens }, y) {
+    scenes.forEach((scene, i) => {
+        const { el, frame, small, from } = scene;
+        const share = clamp((y - from) / opens);
+        const next = scenes[i + 1];
+        const gone = next ? clamp((y - next.from) / opens) : 0;
+        // Most of them are far from here and stay as they are.
+        const drawn = `${share} ${gone}`;
+        if (drawn === scene.drawn) return;
+        scene.drawn = drawn;
+        const { inset, grown } = openFrame(share, small, size);
+        // Out of sight, under the next one or not yet up, nothing is painted;
+        // the keyboard still gets there.
+        frame.style.opacity = share === 0 || gone === 1 ? 0 : '';
+        frame.style.setProperty('--inset', inset.map(px).join(' '));
+        frame.style.setProperty('--zoom', (1 + ZOOM * (1 - grown)).toFixed(4));
+        frame.style.setProperty('--gone', gone.toFixed(3));
+        if (share >= OPEN_AT) el.classList.add('is-open');
+        else if (share < SHUT_AT) el.classList.remove('is-open');
+    });
+}
+
 export function initScenes() {
     const stack = document.querySelector('.scenes');
     if (!stack) return;
-    const lead = stack.querySelector('.works__head');
     const live = !prefersReducedMotion();
     const scenes = Array.from(stack.querySelectorAll('.scene'), (el) => ({
         el,
@@ -104,126 +183,40 @@ export function initScenes() {
         frame: el.querySelector('.scene__frame'),
         title: el.querySelector('h3'),
         about: el.querySelector('.scene__about'),
-        seen: false,
-        since: null,
     }));
     stack.classList.toggle('is-live', live);
     if (live) scenes.forEach(({ title }) => splitName(title));
 
-    const lay = () => {
-        const [{ frame }] = scenes;
-        const upright = isUpright(frame);
-        stack.classList.toggle('is-upright', upright);
-        const size = { width: frame.clientWidth, height: frame.clientHeight };
-        const edge = parseFloat(getComputedStyle(scenes[0].title).left);
-        const measured = scenes.map(({ title, about }) => ({
-            perPixel: widthPerPixel(title),
-            depth: /[gjpqy]/.test(title.textContent) ? DEPTH_WITH_TAIL : DEPTH,
-            words: size.height - about.offsetTop + 20,
-        }));
-        const start = stack.getBoundingClientRect().top + window.scrollY;
-        lead.style.setProperty('--lift', px(Math.min(0, size.height - lead.offsetHeight)));
-        scenes.forEach((scene, i) => {
-            const given = { set: scene.set, size, edge, head: 76, ...measured[i] };
-            const { photo, name, middle } = upright ? setUpright(given) : setWide(given);
-            Object.entries({
-                '--photo-left': px(photo.left),
-                '--object-left': px(photo.width * scene.set.box[0]),
-                '--photo-right': 'auto',
-                '--photo-top': px(photo.top),
-                '--photo-height': px(photo.height),
-                // Narrower than the screen, it runs out to the sides as well.
-                '--side': photo.width < size.width - 1 ? '14%' : '0%',
-                '--name-size': px(name.size),
-                '--name-top': px(name.top),
-                '--middle': `${px(middle.x - photo.left)} ${px(middle.y - photo.top)}`,
-            }).forEach(([key, value]) => scene.frame.style.setProperty(key, value));
-            const share = upright ? SMALL_UPRIGHT : SMALL;
-            const small = { width: size.width * share.width, height: size.height * share.height };
-            small.left = clamp(edge, size.width - edge - small.width, middle.x - small.width / 2);
-            small.top = clamp(size.height * 0.1, size.height * 0.94 - small.height, middle.y - small.height / 2);
-            const from = scene.el.getBoundingClientRect().top + window.scrollY;
-            Object.assign(scene, { small, from });
-        });
-        const opens = parseFloat(getComputedStyle(scenes[0].el).scrollMarginTop) * -1 - 2;
-        scenes.forEach((scene, i) => {
-            scene.held = scene.from + opens;
-            scene.until = scenes[i + 1]?.from ?? stack.offsetHeight + start - size.height;
-        });
-        return { start, size, opens, spans: [{ from: start, to: scenes[0].from }, ...scenes.map(({ held, until }) => ({ from: held, to: until }))] };
+    let plan = lay(stack, scenes);
+    let y = window.scrollY;
+    const look = () => {
+        // The browser moves a page that has changed shape before relay() hears.
+        const { width, height } = screenOf(scenes);
+        if (width !== plan.size.width || height !== plan.size.height) return;
+        y = window.scrollY;
+        draw(scenes, plan, y);
     };
-
-    let plan = lay();
-    window.addEventListener('resize', () => { plan = lay(); if (live) draw(); });
-    typeReady().then(() => { plan = lay(); if (live) draw(); });
+    const relay = () => {
+        const before = plan.spans;
+        plan = lay(stack, scenes);
+        if (!live) return;
+        const there = carry(before, plan.spans, y);
+        if (there !== y) window.scrollTo({ top: there, behavior: 'instant' });
+        look();
+    };
+    // Whatever is above a scene moves it, not only the window: hence the page.
+    new ResizeObserver(relay).observe(document.body);
+    typeReady().then(relay);
     if (!live) return;
 
-    function draw() {
-        const y = window.scrollY;
-        scenes.forEach(({ el, frame, small, from }, i) => {
-            const share = clamp(0, 1, (y - from) / plan.opens);
-            const { inset, grown } = openFrame(share, small, plan.size);
-            const next = scenes[i + 1];
-            const gone = next ? clamp(0, 1, (y - next.from) / plan.opens) : 0;
-            // Out of sight, under the next one or not yet up, nothing is painted;
-            // the keyboard still gets there.
-            frame.style.opacity = share === 0 || gone === 1 ? 0 : '';
-            frame.style.setProperty('--inset', inset.map(px).join(' '));
-            frame.style.setProperty('--zoom', (1 + ZOOM * (1 - grown)).toFixed(4));
-            frame.style.setProperty('--gone', gone.toFixed(3));
-            if (share >= OPEN_AT) el.classList.add('is-open');
-            else if (share < SHUT_AT) el.classList.remove('is-open');
-        });
-    }
-
-    let moved = -Infinity;
-    const byHand = () => { moved = performance.now(); };
-    ['wheel', 'touchstart', 'touchmove'].forEach((type) => window.addEventListener(type, byHand, { passive: true }));
-
-    // While a frame stands nothing on the screen moves, so putting the page back
-    // to where it opened cannot be seen: the scroll is simply spent on it.
-    const holdBack = () => {
-        const now = performance.now();
-        const passed = scenes.filter(({ seen, held }) => !seen && window.scrollY >= held - 1);
-        if (now - moved > HAND_MS) {
-            passed.forEach((scene) => { scene.seen = true; });
-            return;
-        }
-        const [scene] = passed;
-        if (!scene) return;
-        scene.since ??= now;
-        if (now - scene.since > HOLD_MS) scene.seen = true;
-        else window.scrollTo({ top: scene.held, behavior: 'instant' });
-    };
-
-    let asked = 0;
-    window.addEventListener('scroll', () => {
-        holdBack();
-        cancelAnimationFrame(asked);
-        asked = requestAnimationFrame(draw);
-    }, { passive: true });
-
-    ScrollTrigger.create({
-        trigger: stack,
-        start: 'top top',
-        end: 'bottom bottom',
-        snap: {
-            ...REST,
-            // settle() minds the direction, and a throw is let run out first.
-            directional: false,
-            inertia: false,
-            snapTo: (progress, self) => {
-                const length = self.end - self.start;
-                return (settle(plan.spans, self.start + progress * length, self.direction) - self.start) / length;
-            },
-        },
-        onRefresh: () => { plan = lay(); draw(); },
-    });
+    // First of all that listen to the scrolling: it may put the page back.
+    initRests(() => plan.spans);
+    window.addEventListener('scroll', look, { passive: true });
 
     // A link reached by the keyboard is shown open.
     stack.addEventListener('focusin', ({ target }) => {
         const scene = target.matches(':focus-visible') && scenes.find(({ frame }) => frame === target);
         if (scene) window.scrollTo({ top: scene.held, behavior: 'instant' });
     });
-    draw();
+    look();
 }

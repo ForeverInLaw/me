@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { shareAbove } from './grind-reveal.js';
+import { shareAbove } from './scrolling.js';
 
 test('shareAbove is how much of a box has crossed the line', () => {
     assert.equal(shareAbove(700, 200, 600), 0); // still under the line

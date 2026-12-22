@@ -1,6 +1,7 @@
 // The sums behind the scenes of the works (scenes.js): no page needed.
 
-const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+import { clamp } from './scrolling.js';
+
 const mix = (from, to, share) => from + (to - from) * share;
 const easeOut = (share) => 1 - (1 - share) ** 3;
 const easeInOut = (share) => (share < 0.5 ? 4 * share ** 3 : 1 - (2 - 2 * share) ** 3 / 2);
@@ -39,4 +40,18 @@ export function settle(spans, y, direction) {
     const ahead = spans.find(({ from }) => from > y);
     if (!behind || !ahead || y <= behind.to) return y;
     return direction < 0 ? behind.to : ahead.from;
+}
+
+/**
+ * Where a page that was at `y` belongs once it has been laid out anew and its
+ * spans have gone from `before` to `after`: at the same frame, as far into its
+ * stand. What is below the frames moves along with them.
+ */
+export function carry(before, after, y) {
+    if (y < before[0].from) return y;
+    if (y > before.at(-1).to) return y - before.at(-1).to + after.at(-1).to;
+    const i = before.findLastIndex(({ from }) => from <= y);
+    const past = y - before[i].to;
+    if (past > 0) return past * 2 < before[i + 1].from - before[i].to ? after[i].to : after[i + 1].from;
+    return clamp(after[i].from + y - before[i].from, after[i].from, after[i].to);
 }
