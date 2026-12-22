@@ -5,7 +5,7 @@
 
 import { renderDayDial } from './day-dial.js';
 import { calendarDays, describeDay } from './day-label.js';
-import { loadGithub } from './github-data.js';
+import { commitTitle, loadGithub } from './github-data.js';
 import { renderRecords } from './grind-records.js';
 import { levelFor, levelThresholds } from './levels.js';
 
@@ -29,16 +29,6 @@ export function timeAgo(iso, now = Date.now()) {
         if (Math.abs(seconds) >= size) return relative.format(Math.round(seconds / size), unit);
     }
     return 'just now';
-}
-
-/**
- * What a commit's line says. A merge goes by the branch it brought in:
- * "Merge pull request #163 from org/branch" opens on words every merge shares
- * and leaves the telling part where a narrow line cuts it off.
- */
-export function commitTitle(message) {
-    const merge = /^Merge pull request #(\d+) from [^/]+\/(.+)$/.exec(message);
-    return merge ? `Merge ${merge[2]} (#${merge[1]})` : message;
 }
 
 const el = (tag, className, text) => {
@@ -110,7 +100,7 @@ function renderHeatmap(section, counts, dayAt, total) {
         tip.textContent = describeDay(counts[Number(i)], dayAt(Number(i)));
         const cell = event.target.getBoundingClientRect();
         const box = panel.getBoundingClientRect();
-        // Showing, it travels to the cell (works.css). Hidden, it is put there
+        // Showing, it travels to the cell (grind.css). Hidden, it is put there
         // unseen first, so it comes up over the cell rather than flying in.
         const hidden = !tip.classList.contains('is-visible');
         if (hidden) tip.style.transition = 'none';
