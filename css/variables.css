@@ -72,6 +72,11 @@
     --tt-ease: var(--ease-out);
     --tt-move-dur: 160ms;
     --tt-move-ease: var(--ease-smooth-out);
+    /* A name coming up from behind an edge, and its words after it. */
+    --rise-dur: 720ms;
+    --words-dur: 420ms;
+    /* A place in the page opening out of the link to it. */
+    --open-dur: 760ms;
     /* A cassette out of its row, and a cover into the sleeve. */
     --slide-dur: 500ms;
     --slide-ease: cubic-bezier(0.3, 0.7, 0.1, 1);
