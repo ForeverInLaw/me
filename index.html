@@ -160,31 +160,33 @@
 			<div class="scenes">
 				<div class="works__lead">
 				<header class="works__head">
+					<!-- The heading is thirteen letters and there are thirteen projects, so
+					     each letter is one of them (scripts/scenes/shelf.py, letters.js). -->
 					<div class="shelf">
 						<picture>
-							<source media="(max-width: 767px)" srcset="assets/shelf/shelf-tall.webp" width="1170" height="3545">
-							<img class="shelf__photo" src="assets/shelf/shelf.webp" alt="A shelf in the last sun: a split red stone, a telephone handset, a drive enclosure, a split tally stick, a planning board, a freight wagon at a green signal and a ticket dispenser" width="3120" height="2187" loading="lazy" decoding="async">
+							<source media="(max-width: 767px)" srcset="assets/shelf/shelf-tall.webp" width="1170" height="3702">
+							<img class="shelf__photo" src="assets/shelf/shelf.webp" alt="" width="3120" height="2187" loading="lazy" decoding="async">
 						</picture>
-						<h2 id="works-title" data-at="paint">Selected works</h2>
-						<ul class="shelf__tags" aria-label="Main projects">
-							<li><a class="print" data-at="redstone" href="#redstone">Redstone</a></li>
-							<li><a class="print" data-at="customerai" href="#customerai">CustomerAI</a></li>
-							<li><a class="print" data-at="g3" href="#g3">g3</a></li>
-							<li><a class="print" data-at="mosh" href="#mosh">Mosh</a></li>
-							<li><a class="print" data-at="trellis" href="#trellis">Trellis</a></li>
-							<li><a class="print" data-at="balansear" href="#balansear">Balansear</a></li>
-							<li><a class="print" data-at="reed" href="#reed">Reed</a></li>
+						<h2 class="unseen" id="works-title">Selected works</h2>
+						<ul aria-label="Projects">
+							<li><a href="#redstone"><i class="shelf__turned" data-at="redstone-turned"></i><span class="print shelf__tag" data-at="redstone">Redstone</span><i class="shelf__hit" data-at="redstone-hit"></i></a></li>
+							<li><a href="#moss"><i class="shelf__turned" data-at="moss-turned"></i><span class="print shelf__tag" data-at="moss">Moss</span><i class="shelf__hit" data-at="moss-hit"></i></a></li>
+							<li><a href="#mosh"><i class="shelf__turned" data-at="mosh-turned"></i><span class="print shelf__tag" data-at="mosh">Mosh</span><i class="shelf__hit" data-at="mosh-hit"></i></a></li>
+							<li><a href="#shield"><i class="shelf__turned" data-at="shield-turned"></i><span class="print shelf__tag" data-at="shield">Shield</span><i class="shelf__hit" data-at="shield-hit"></i></a></li>
+							<li><a href="#customerai"><i class="shelf__turned" data-at="customerai-turned"></i><span class="print shelf__tag" data-at="customerai">CustomerAI</span><i class="shelf__hit" data-at="customerai-hit"></i></a></li>
+							<li><a href="#whispertocode"><i class="shelf__turned" data-at="whispertocode-turned"></i><span class="print shelf__tag shelf__tag--long" data-at="whispertocode">WhisperToCode</span><i class="shelf__hit" data-at="whispertocode-hit"></i></a></li>
+							<li><a href="#cosymc"><i class="shelf__turned" data-at="cosymc-turned"></i><span class="print shelf__tag" data-at="cosymc">CosyMC</span><i class="shelf__hit" data-at="cosymc-hit"></i></a></li>
+							<li><a href="#trellis"><i class="shelf__turned" data-at="trellis-turned"></i><span class="print shelf__tag" data-at="trellis">Trellis</span><i class="shelf__hit" data-at="trellis-hit"></i></a></li>
+							<li><a href="#balansear"><i class="shelf__turned" data-at="balansear-turned"></i><span class="print shelf__tag" data-at="balansear">Balansear</span><i class="shelf__hit" data-at="balansear-hit"></i></a></li>
+							<li><a href="#reed"><i class="shelf__turned" data-at="reed-turned"></i><span class="print shelf__tag" data-at="reed">Reed</span><i class="shelf__hit" data-at="reed-hit"></i></a></li>
+							<li><a href="#eugen-hergert"><i class="shelf__turned" data-at="eugen-hergert-turned"></i><span class="print shelf__tag shelf__tag--long" data-at="eugen-hergert">Eugen Hergert</span><i class="shelf__hit" data-at="eugen-hergert-hit"></i></a></li>
+							<li><a href="#naturalis-by-anastasiia"><i class="shelf__turned" data-at="naturalis-by-anastasiia-turned"></i><span class="print shelf__tag" data-at="naturalis-by-anastasiia">Naturalis<span class="unseen"> by Anastasiia</span></span><i class="shelf__hit" data-at="naturalis-by-anastasiia-hit"></i></a></li>
+							<li><a href="#g3"><i class="shelf__turned" data-at="g3-turned"></i><span class="print shelf__tag" data-at="g3">g3</span><i class="shelf__hit" data-at="g3-hit"></i></a></li>
 						</ul>
-						<div class="shelf__rest">
-							<p>13 projects of&hellip; many</p>
-							<ul aria-label="Other projects">
-								<li><a href="#moss">Moss</a></li>
-								<li><a href="#shield">Shield</a></li>
-								<li><a href="#whispertocode">WhisperToCode</a></li>
-								<li><a href="#cosymc">CosyMC</a></li>
-								<li><a href="#eugen-hergert">Eugen Hergert</a></li>
-								<li><a href="#naturalis-by-anastasiia">Naturalis by Anastasiia</a></li>
-							</ul>
+						<div class="shelf__says">
+							<b>13 projects</b>
+							<p>of&hellip; many. Every letter here is one of them.</p>
+							<p class="shelf__facts"></p>
 						</div>
 					</div>
 				</header>
