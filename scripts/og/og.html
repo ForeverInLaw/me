@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!-- The card scripts/og.mjs photographs into og.png: the desk the page opens on,
-     taken out of index.html and cut to its upper part, with the name and the
-     line about its owner. The track of the moment is left out of it. -->
+     taken out of index.html, without the words that a link comes with anyway.
+     It is always the same evening there, with the first of the playlists on. -->
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
@@ -22,22 +22,13 @@
 		}
 
 		.desk .tabletop {
-			--wide: 1200px;
-			margin-top: -48px;
+			--wide: 1060px;
+			margin-top: -58px;
 		}
 
 		.desk__bar,
-		.playing {
+		.desk__words {
 			display: none;
-		}
-
-		.desk .desk__words {
-			top: 68%;
-			width: 27%;
-		}
-
-		.desk .desk__line {
-			font-size: 17px;
 		}
 	</style>
 </head>
@@ -45,13 +36,18 @@
 <body>
 	<script type="module">
 		import { initDeskMusic } from '/js/modules/desk-music.js';
-		import { initLocalTime } from '/js/modules/local-time.js';
+		import { loadPlaylists } from '/js/modules/playlists.js';
 		import { initSheet } from '/js/modules/sheet.js';
 
 		const page = new DOMParser().parseFromString(await (await fetch('/index.html')).text(), 'text/html');
 		document.body.append(document.adoptNode(page.querySelector('.desk')));
+		document.querySelector('.phone [data-clock]').textContent = '21:48';
 		initDeskMusic();
-		await Promise.all([initSheet(), initLocalTime()]);
+		await initSheet();
+		const [{ name, image }] = await loadPlaylists();
+		document.querySelector('.sleeve img').src = image;
+		document.querySelector('.label img').src = image;
+		document.querySelector('.label textPath').textContent = `${name}   `.repeat(4);
 		await document.fonts.ready;
 		await Promise.all([...document.images].filter((image) => image.src).map((image) => image.decode()));
 		// What og.mjs waits for before it takes the picture.
