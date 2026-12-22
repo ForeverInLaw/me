@@ -56,7 +56,7 @@ float powerOf(vec2 cell) {
     float hover = distance(cell, uHover.xy) < 0.5 ? uHover.z : 0.0;
     return (power * on + hover * 0.5) * (1.0 - 0.76 * uDawn);
 }
-vec3 haze() { return mix(vec3(0.040, 0.082, 0.200), vec3(0.72, 0.52, 0.44), uDawn); }
+vec3 haze() { return mix(vec3(0.300, 0.115, 0.045), vec3(0.72, 0.52, 0.44), uDawn); }
 vec3 inHaze(vec3 col, vec3 at) { return mix(haze(), col, exp(-max(distance(at, cameraPosition) - 14.0, 0.0) * mix(0.0085, 0.0035, uDawn))); }
 
 // What the windows around throw on a surface at p facing n.
@@ -171,7 +171,7 @@ float inside(vec2 p, vec4 r) {
 vec3 room(vec2 cell, vec3 o, vec3 d, vec4 opening) {
     float power = powerOf(cell) * 1.55;
     // With the light off there is what comes in from the street.
-    vec3 lamp = lampOf(cell) * power + mix(vec3(0.020, 0.034, 0.075), vec3(0.20, 0.17, 0.16), uDawn);
+    vec3 lamp = lampOf(cell) * power + mix(vec3(0.045, 0.028, 0.020), vec3(0.20, 0.17, 0.16), uDawn);
     float h = hash(cell + 1.7), h2 = hash(cell + 5.9), h3 = hash(cell + 8.2);
     vec3 n;
     vec3 p = leaveBox(o, d, vec3(0.03, 0.03, -DEPTH), vec3(0.97, 0.97, 0.0), n);
@@ -213,9 +213,9 @@ void main() {
     vec3 tilt = normalize(vec3((hash(cell + 2.2) - 0.5) * 0.10 + (noise(vAt.xy * 5.0) - 0.5) * 0.02, (hash(cell + 4.4) - 0.5) * 0.08, 1.0));
     vec3 r = reflect(d, tilt);
     float fresnel = 0.05 + 0.95 * pow(1.0 - max(dot(-d, tilt), 0.0), 4.0);
-    vec3 sky = mix(haze() * 1.25, mix(vec3(0.010, 0.020, 0.070), vec3(0.30, 0.38, 0.62), uDawn), smoothstep(0.0, 0.7, r.y));
+    vec3 sky = mix(haze() * 1.25, mix(vec3(0.110, 0.032, 0.022), vec3(0.52, 0.42, 0.38), uDawn), smoothstep(0.0, 0.7, r.y));
     sky += SODIUM * 0.25 * (1.0 - uDawn) * exp(-abs(r.y + 0.04) * 16.0);
-    col = col * (1.0 - fresnel) + sky * fresnel + vec3(0.004, 0.007, 0.014);
+    col = col * (1.0 - fresnel) + sky * fresnel + vec3(0.012, 0.007, 0.004);
     gl_FragColor = vec4(inHaze(col, vAt), 1.0);
     ${DEVELOPED}
 }`;
@@ -239,7 +239,7 @@ void main() {
     vec3 from = vec3(POSTER, LO.z + 0.12) - p;
     float glow = 1.0 / (1.0 + 7.0 * dot(from, from));
     vec3 paint = n.y > 0.5 ? vec3(0.32, 0.27, 0.25) : vec3(0.52, 0.52, 0.58);
-    vec3 col = paint * (tint * glow * glow * 0.46 + vec3(0.010, 0.018, 0.050));
+    vec3 col = paint * (tint * glow * glow * 0.46 + vec3(0.030, 0.018, 0.010));
     vec3 edge = min(p - LO, HI - p) + step(vec3(0.5), abs(n)) * 9.0;
     col *= 0.45 + 0.55 * smoothstep(0.0, 0.55, min(edge.x, min(edge.y, edge.z)));
     if (n.z > 0.5) {
@@ -289,9 +289,9 @@ void main() {
     }
     float glance = 1.0 - max(normalize(cameraPosition - vAt).y, 0.0);
     float shine = mix(0.10, 0.72, puddle) * (0.25 + 0.75 * pow(glance, 3.0));
-    vec3 night = mix(vec3(0.020, 0.040, 0.105), vec3(0.42, 0.40, 0.46), uDawn);
+    vec3 evening = mix(vec3(0.090, 0.042, 0.026), vec3(0.42, 0.40, 0.46), uDawn);
     vec3 asphalt = vec3(0.17, 0.17, 0.18) * (0.7 + 0.5 * grit) * mix(1.0, 0.45, puddle);
-    vec3 col = asphalt * (night + street(vAt, vec3(0, 1, 0)) * 1.4) + mirror * shine;
+    vec3 col = asphalt * (evening + street(vAt, vec3(0, 1, 0)) * 1.4) + mirror * shine;
     gl_FragColor = vec4(mix(haze() * 0.62, col, exp(-away * 0.012)), 1.0);
     ${DEVELOPED}
 }`,

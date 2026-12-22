@@ -3,14 +3,14 @@
 .dawn {
     --dawn: 0;
     /* It turns quickly: halfway, neither ink reads on the sky. */
-    --ink: color-mix(in oklab, #0b1536 calc(clamp(0, (var(--dawn) - 0.64) * 9, 1) * 100%), var(--fg));
+    --ink: color-mix(in oklab, #24130c calc(clamp(0, (var(--dawn) - 0.5) * 9, 1) * 100%), var(--fg));
     position: relative;
     display: flex;
     flex-direction: column;
     min-height: 100vh;
     min-height: 100svh;
     overflow: clip;
-    background: linear-gradient(#5f86c4, #a9bfdc 42%, #f3d3bd 72%, #f6b893);
+    background: linear-gradient(#cdb9b4, #eccdb2 42%, #f9cf9f 72%, #f4a868);
     color: var(--ink);
 }
 
@@ -19,7 +19,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(var(--bg), var(--sky) 45%, var(--sky-low));
+    background: linear-gradient(var(--bg), #24140f 45%, #5b2c1a);
     opacity: calc(1 - var(--dawn));
 }
 
