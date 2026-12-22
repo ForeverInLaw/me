@@ -223,13 +223,13 @@
 
 .scenes.is-live .scene.is-open h3 span {
     transform: none;
-    transition: transform 720ms var(--ease-smooth-out) calc(var(--i) * 38ms);
+    transition: transform var(--rise-dur) var(--ease-smooth-out) calc(var(--i) * 38ms);
 }
 
 .scenes.is-live .scene.is-open .scene__about > * {
     opacity: 1;
     transform: none;
-    transition: opacity 420ms ease-out 380ms, transform 620ms var(--ease-smooth-out) 380ms;
+    transition: opacity var(--words-dur) ease-out 380ms, transform 620ms var(--ease-smooth-out) 380ms;
 }
 
 .scenes.is-live .scene.is-open .scene__about > :last-child {

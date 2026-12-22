@@ -92,10 +92,10 @@
 
 .credits.is-live .credit.is-up h3 span {
     transform: none;
-    transition: transform 720ms var(--ease-smooth-out);
+    transition: transform var(--rise-dur) var(--ease-smooth-out);
 }
 
 .credits.is-live .credit.is-up p {
     opacity: 1;
-    transition: opacity 420ms ease-out 260ms;
+    transition: opacity var(--words-dur) ease-out 260ms;
 }
