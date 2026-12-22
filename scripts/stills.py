@@ -655,83 +655,6 @@ def whispertocode():
 ASIDE = ((-1.25, -10.2, 2.05), (-1.25, 0, 1.52))
 
 
-def customerai():
-    """A telephone switchboard: conversations plugged through by hand."""
-    studio((0.66, 0.49, 0.32), (0.20, 0.13, 0.08), (0.1, 0, 1.4), sun=6, camera=ASIDE)
-    oak, dark = wood((0.27, 0.12, 0.05), "x"), wood((0.10, 0.045, 0.022), "x")
-    brass, black = metal((0.95, 0.66, 0.30), 0.28), ceramic((0.02, 0.018, 0.017), 0.35)
-    turn = Quaternion((0, 0, 1), math.radians(-14))
-    yaw = (0, 0, math.radians(-14))
-
-    def at(x, y, z):
-        return turn @ Vector((x, y, z))
-
-    box((2.9, 0.55, 2.2), at(0, 0.35, 1.42), oak, yaw, 0.03)
-    box((2.62, 0.05, 1.92), at(0, 0.06, 1.42), dark, yaw, 0.01)
-    box((3.0, 1.35, 0.32), at(0, -0.02, 0.16), oak, yaw, 0.03)
-    columns, rows = 8, 5
-    holes = {(i, j): (-1.12 + i * 0.32, 0.70 + j * 0.36) for i in range(columns) for j in range(rows)}
-    for x, z in holes.values():
-        ring = tube([at(x + 0.066 * math.cos(a), 0.022, z + 0.066 * math.sin(a)) for a in (math.pi * k / 12 for k in range(24))], 0.017, brass, True)
-        ring.name = "jack"
-        rod(0.055, at(x, 0.034, z), at(x, 0.026, z), black)
-    cords = [((0, 3), (3, 1), (0.62, 0.05, 0.02)), ((2, 4), (6, 2), (0.80, 0.50, 0.12)), ((5, 4), (7, 0), (0.05, 0.22, 0.38)), ((1, 1), (4, 3), (0.05, 0.27, 0.20)), ((3, 3), (7, 3), (0.72, 0.62, 0.50))]
-    for n, (one, two, color) in enumerate(cords):
-        cloth = ceramic(color, 0.75)
-        ends = []
-        for hole in (one, two):
-            x, z = holes[hole]
-            rod(0.036, at(x, 0.05, z), at(x, -0.16, z), brass)
-            rod(0.052, at(x, -0.12, z), at(x, -0.34, z), cloth)
-            ends.append((x, z))
-        (x1, z1), (x2, z2) = ends
-        sag = 0.45 + 0.12 * n
-        path = [at(x1, -0.30, z1), at(x1, -0.46, z1 - 0.03)]
-        for k in range(1, 12):
-            t = k / 12
-            path.append(at(x1 + (x2 - x1) * t, -0.50 - 0.10 * math.sin(math.pi * t) - 0.02 * n, z1 + (z2 - z1) * t - sag * 4 * t * (1 - t)))
-        path += [at(x2, -0.46, z2 - 0.03), at(x2, -0.30, z2)]
-        tube(path, 0.030, cloth, smooth=True)
-
-
-def g3():
-    """One big bucket that four accounts' worth of small ones go into."""
-    studio((0.10, 0.155, 0.19), (0.17, 0.155, 0.13), (0.1, 0, 1.4), camera=((-1.25, -9.9, 3.0), (-1.25, 0, 1.38)))
-    zinc = metal((0.52, 0.55, 0.57), 0.36)
-    dice = random.Random(3)
-
-    def bucket(radius, height, place, material, wire, up=(0, 0, 1), swing=0.0):
-        wall = 0.035 * radius + 0.006
-        low = radius * 0.72
-        profile = [(0, 0.05 * height), (low * 0.97, 0.05 * height), (low, 0), (low + 0.01, 0.02 * height)]
-        for share in (0.3, 0.34, 0.66, 0.70):
-            bulge = 0.018 * radius if share in (0.34, 0.66) else 0
-            profile.append((low + (radius - low) * share + bulge, share * height))
-        lip = 0.03 * radius + 0.006
-        profile += [(radius, 0.97 * height), (radius + lip, 0.985 * height), (radius + lip, height), (radius - wall, height), (low - wall, 0.08 * height), (0, 0.08 * height)]
-        body = lathe(profile, (0, 0, 0), material)
-        soften(body, 0.004, 2)
-        tilt = Vector(up).normalized().to_track_quat("Z", "Y")
-        body.rotation_mode = "QUATERNION"
-        body.rotation_quaternion = tilt
-        body.location = place
-        bow = [(math.cos(a) * radius * 1.03, 0, math.sin(a) * radius * 1.08) for a in (math.pi * k / 24 for k in range(25))]
-        lean = Quaternion((1, 0, 0), swing)
-        tube([Vector(place) + tilt @ (Vector((0, 0, 0.93 * height)) + lean @ Vector(b)) for b in bow], 0.014 + 0.008 * radius, wire)
-        for side in (-1, 1):
-            ear = Vector(place) + tilt @ Vector((side * radius * 1.03, 0, 0.93 * height))
-            ball(0.045 * radius + 0.012, ear, wire, fine=3)
-
-    bucket(1.12, 1.62, (0.05, 0.25, 0), zinc, zinc, swing=math.radians(-168))
-    colors = [(0.03, 0.16, 0.62), (0.62, 0.035, 0.02), (0.80, 0.42, 0.02), (0.03, 0.30, 0.09)]
-    places = [((-0.42, 0.08, 1.18), (-0.30, -0.16, 1)), ((0.50, 0.02, 1.16), (0.34, -0.22, 1)), ((0.06, 0.62, 1.46), (-0.08, -0.12, 1))]
-    for color, (place, up) in zip(colors, places):
-        enamel = ceramic(color, 0.22)
-        bucket(0.40, 0.68, place, enamel, zinc, up, dice.uniform(-1.2, -0.7))
-    # the last one is still on its way in
-    bucket(0.44, 0.72, (-1.32, -0.85, 0), ceramic(colors[3], 0.22), zinc, swing=math.radians(-80))
-
-
 def mosh():
     """Two stones, a dark and a pale one, that fit nothing but each other."""
     studio((0.075, 0.10, 0.045), (0.05, 0.05, 0.04), (0.1, 0, 1.4), None, True, camera=ASIDE)
@@ -808,38 +731,11 @@ def balansear():
         top += radius * flat * 0.93
 
 
-def reed():
-    """The bell of a front desk, and a queue of paper planes waiting at it."""
-    studio((0.50, 0.33, 0.045), (0.22, 0.13, 0.07), (0.1, 0, 1.4), sun=6, camera=((-1.25, -9.9, 3.1), (-1.25, 0, 1.32)))
-    brass, dark = metal((0.98, 0.70, 0.30), 0.2), wood((0.09, 0.04, 0.02), "x")
-    place = (0.62, 0.35, 0)
-    lathe([(0, 0), (1.04, 0), (1.08, 0.04), (1.08, 0.20), (1.02, 0.27), (0, 0.27)], place, dark)
-    dome = [(0.93 * math.cos(a), 0.40 + 0.80 * math.sin(a)) for a in (math.pi / 2 * k / 30 for k in range(30))]
-    lathe([(0.90, 0.36), (0.97, 0.36), (0.98, 0.39), *dome, (0, 1.20)], place, brass)
-    lathe([(0, 1.18), (0.13, 1.19), (0.13, 1.23), (0.055, 1.25), (0.05, 1.42), (0.15, 1.44), (0.17, 1.49), (0.14, 1.54), (0, 1.56)], place, brass)
-    sheet = paper((0.86, 0.84, 0.80))
-
-    def plane(x, y, heading, scale, lift=0.0):
-        nose, tail = 0.62, -0.55
-        points = [(nose, 0, 0.10), (tail, 0, 0.10), (tail, 0.47, 0.20), (tail, -0.47, 0.20), (tail, 0.055, 0.205), (tail, -0.055, 0.205), (tail + 0.06, 0, -0.10)]
-        thing = link("plane", [Vector(p) * scale for p in points], [(0, 2, 4), (0, 5, 3), (0, 4, 6), (0, 6, 5)], sheet)
-        thick = thing.modifiers.new("thick", "SOLIDIFY")
-        thick.thickness = 0.008
-        thing.rotation_euler = (0, math.radians(-4) + lift, heading)
-        thing.location = (x, y, 0.13 * scale + lift)
-
-    for i, (x, y, heading) in enumerate(((-0.62, -0.52, 0.44), (-1.26, -0.84, 0.36), (-1.92, -1.08, 0.26))):
-        plane(x, y, heading, 0.58 - 0.01 * i)
-
-
 STILLS = {
     "redstone": redstone,
-    "customerai": customerai,
-    "g3": g3,
     "mosh": mosh,
     "trellis": trellis,
     "balansear": balansear,
-    "reed": reed,
     "axiome-chat": axiome_chat,
     "cosymc": cosymc,
     "eugen-hergert": eugen_hergert,
@@ -850,7 +746,7 @@ STILLS = {
 }
 
 # The name of the main works goes between the wall and the object.
-BEHIND_NAMES = ("redstone", "customerai", "g3", "mosh", "trellis", "balansear", "reed")
+BEHIND_NAMES = ("redstone", "mosh", "trellis", "balansear")
 
 
 def main(out, width, samples, *names):

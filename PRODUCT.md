@@ -42,7 +42,7 @@ Form: the year of contributions is drawn as a block of flats at night, a window 
 
 ## Evidence on Hand
 
-- Project entries and pictures: `index.html`, `assets/works/*.webp`; the still lifes are modelled and rendered by `scripts/stills.py` (Blender).
+- Project entries and pictures: `index.html`, `assets/works/*.webp`; the still lifes are modelled and rendered in Blender by `scripts/scenes/` (CustomerAI, g3, Reed) and `scripts/stills.py` (the rest).
 - GitHub activity of the last year: `assets/github.json`.
 - OG image `og.png`, favicon set.
 - No testimonials, client logos, or metrics; do not invent them.
