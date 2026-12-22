@@ -82,7 +82,12 @@ export function initLetters() {
     };
     shelf.addEventListener('pointerover', come);
     shelf.addEventListener('pointerleave', leave);
-    shelf.addEventListener('focusin', come);
+    shelf.addEventListener('focusin', (event) => {
+        come(event);
+        // The link has no box of its own for the browser to scroll to.
+        const { target } = event;
+        if (target.matches(':focus-visible')) target.querySelector('.shelf__hit').scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    });
     shelf.addEventListener('focusout', leave);
 
     // The colored letters are fetched a screen ahead.

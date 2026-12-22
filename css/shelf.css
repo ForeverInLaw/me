@@ -73,6 +73,8 @@
 /* The letter, its tag and the thing that is there. */
 .shelf__hit {
     z-index: 2;
+    /* Reached by the keyboard, clear of the bar (ways.css). */
+    scroll-margin: 64px 0 16px;
 }
 
 .shelf a:focus-visible {
