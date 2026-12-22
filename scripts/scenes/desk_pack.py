@@ -8,7 +8,7 @@ import math
 import sys
 from pathlib import Path
 
-from packing import photo, read, spot, stylesheet
+from packing import photo, read, save_mask, spot, stylesheet
 from PIL import Image, ImageDraw
 
 SITE = Path(__file__).resolve().parents[2]
@@ -26,12 +26,6 @@ COVERED = {
 HEAD = """/* Written by scripts/scenes/desk_pack.py out of the scene itself, not by hand:
    where each thing of the desk lies in the frame of its photograph. */
 """
-
-
-def save_mask(alpha, name):
-    mask = Image.new("RGBA", alpha.size)
-    mask.putalpha(alpha)
-    mask.save(DESK / f"{name}.webp", quality=80, method=6)
 
 
 def corners(place, size):
@@ -111,11 +105,11 @@ def main(renders):
                 Image.open(renders / f"{name}-{cut}.png").getchannel("A")
                 for cut in ("things", "over")
             )
-            save_mask(things, f"{name}-things")
-            save_mask(over, f"{name}-over")
+            save_mask(things, DESK / f"{name}-things.webp")
+            save_mask(over, DESK / f"{name}-over.webp")
             places = read(renders, name)
             if view == "evening":
-                save_mask(shaded(things, places), f"{name}-shaded")
+                save_mask(shaded(things, places), DESK / f"{name}-shaded.webp")
             frame = things.width / things.height
             sheet.append(rules(scope, places, frame, COVERED.get(name, {})))
     stylesheet(PLACES, HEAD, wide, tall)

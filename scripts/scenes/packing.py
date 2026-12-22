@@ -17,6 +17,13 @@ def photo(source, target, heaviest):
             break
 
 
+def save_mask(alpha, target, quality=80):
+    """Saves a cut-out as a picture that is only see-through or not."""
+    mask = Image.new("RGBA", alpha.size)
+    mask.putalpha(alpha)
+    mask.save(target, quality=quality, method=6)
+
+
 def read(renders, view):
     return json.loads((renders / f"{view}.json").read_text())
 
