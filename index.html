@@ -64,7 +64,7 @@
 	<link rel="stylesheet" href="css/bio.css">
 	<link rel="stylesheet" href="css/works.css">
 	<link rel="stylesheet" href="css/scenes.css">
-	<link rel="stylesheet" href="css/windows.css">
+	<link rel="stylesheet" href="css/credits.css">
 	<link rel="stylesheet" href="css/grind.css">
 	<link rel="stylesheet" href="css/day-dial.css">
 	<link rel="stylesheet" href="css/preview.css">
@@ -153,9 +153,8 @@
 
 		<!-- Works. The main ones are scenes: a frame that opens to the whole
 		     screen and stands there, the name tucked behind the object
-		     (scenes.js, scenes.css). The others are windows with the projects
-		     running in them, which come on as the page reaches them (windows.js,
-		     windows.css). Without motion both are plain columns of stills. -->
+		     (scenes.js, scenes.css). The others are a line each (credits.js,
+		     credits.css). Without motion the scenes are a plain column of stills. -->
 		<section class="works" id="works" aria-labelledby="works-title">
 			<div class="scenes">
 				<div class="works__lead">
@@ -171,13 +170,11 @@
 						<li><a href="#balansear">Balansear</a></li>
 						<li><a href="#reed">Reed</a></li>
 						<li><a href="#moss">Moss</a></li>
-						<li><a href="#axiome-chat">Axiome Chat</a></li>
-						<li><a href="#foreverlaw-escrow">ForeverLaw Escrow</a></li>
-						<li><a href="#naturalis-by-anastasiia">Naturalis by Anastasiia</a></li>
 						<li><a href="#shield">Shield</a></li>
 						<li><a href="#whispertocode">WhisperToCode</a></li>
-						<li><a href="#eugen-hergert">Eugen Hergert</a></li>
 						<li><a href="#cosymc">CosyMC</a></li>
+						<li><a href="#eugen-hergert">Eugen Hergert</a></li>
+						<li><a href="#naturalis-by-anastasiia">Naturalis by Anastasiia</a></li>
 					</ul>
 				</header>
 				</div>
@@ -259,125 +256,47 @@
 					</a>
 				</article>
 			</div>
-			<ul class="windows" aria-label="More projects">
-				<li class="window window--wide" id="moss">
-					<a class="window__link" href="https://github.com/redstone-md/moss" target="_blank" rel="noopener noreferrer">
-						<div class="window__pane">
-							<img src="assets/works/moss.webp" alt="The Moss site flying through a green mesh of peers over a field of grass" width="1280" height="800" loading="lazy" decoding="async">
-							<video src="assets/works/moss.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-						</div>
-						<div class="window__words">
-							<h3>Moss</h3>
-							<div class="window__about">
-								<p class="work__desc">Embeddable P2P mesh core in Go that ships as a C library, with Noise-encrypted transport, tracker bootstrapping, scored pubsub and FFI examples for five languages.</p>
-								<p class="work__meta"><span class="status status--wip">WIP</span><span>2026</span><span>Team</span><span>Go, CGO, P2P, Noise</span></p>
-							</div>
-						</div>
+			<ul class="credits" aria-label="More projects">
+				<li class="credit" id="moss" style="--tone: #7fe08f">
+					<a href="https://github.com/redstone-md/moss" target="_blank" rel="noopener noreferrer">
+						<h3><span>Moss</span></h3>
+						<p class="credit__line">Embeddable P2P mesh core in Go that ships as a C library.</p>
+						<p class="credit__when"><span>2026</span><span>WIP</span></p>
 					</a>
 				</li>
-				<li class="window" id="axiome-chat">
-					<a class="window__link" href="https://t.me/axiome_ai_bot" target="_blank" rel="noopener noreferrer">
-						<div class="window__pane">
-							<img src="assets/works/axiome-chat.webp" alt="The Axiome Chat app greeting its user" width="720" height="900" loading="lazy" decoding="async">
-							<video src="assets/works/axiome-chat.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-						</div>
-						<div class="window__words">
-							<h3>Axiome Chat</h3>
-							<div class="window__about">
-								<p class="work__desc">Chat with Google Gemini that runs as a Next.js site and as a Telegram Web App, and takes payment in crypto.</p>
-								<p class="work__meta"><span class="status status--archived">Archived</span><span>2025</span><span>Client</span><span>Next.js, AI</span></p>
-							</div>
-						</div>
+				<li class="credit" id="shield" style="--tone: #7d9dff">
+					<a href="https://github.com/redstone-md/shield" target="_blank" rel="noopener noreferrer">
+						<h3><span>Shield</span></h3>
+						<p class="credit__line">Self-hosted moderation and anti-spam bot for Telegram.</p>
+						<p class="credit__when"><span>2026</span><span>OSS</span></p>
 					</a>
 				</li>
-				<li class="window" id="foreverlaw-escrow">
-					<a class="window__link" href="https://github.com/ForeverInLaw/ForeverLaw-Escrow/" target="_blank" rel="noopener noreferrer">
-						<div class="window__pane">
-							<img src="assets/works/foreverlaw-escrow.webp" alt="A deal in the bot, from its link to the money on the balance" width="720" height="900" loading="lazy" decoding="async">
-							<video src="assets/works/foreverlaw-escrow.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-						</div>
-						<div class="window__words">
-							<h3>ForeverLaw Escrow</h3>
-							<div class="window__about">
-								<p class="work__desc">Escrow bot that holds a payment between two people until their deal closes, and takes Telegram Stars, crypto or Bitpapa.</p>
-								<p class="work__meta"><span class="status status--oss">OSS</span><span>2025</span><span>Client</span><span>Node.js, MySQL</span></p>
-							</div>
-						</div>
+				<li class="credit" id="whispertocode" style="--tone: #dde5f0">
+					<a href="https://github.com/ForeverInLaw/whispertocode" target="_blank" rel="noopener noreferrer">
+						<h3><span>WhisperToCode</span></h3>
+						<p class="credit__line">Hold a key, speak, and the words are typed into any app.</p>
+						<p class="credit__when"><span>2025</span><span>OSS</span></p>
 					</a>
 				</li>
-				<li class="window window--wide" id="naturalis-by-anastasiia">
-					<a class="window__link" href="https://naturalis.beauty" target="_blank" rel="noopener noreferrer">
-						<div class="window__pane">
-							<img src="assets/works/naturalis-by-anastasiia.webp" alt="The first screen of the Naturalis site with a portrait of its owner" width="1280" height="800" loading="lazy" decoding="async">
-							<video src="assets/works/naturalis-by-anastasiia.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-						</div>
-						<div class="window__words">
-							<h3>Naturalis by Anastasiia</h3>
-							<div class="window__about">
-								<p class="work__desc">Landing page in German and Russian for a cosmetics and wellness business, with a parallax hero, before-and-after comparisons and services that animate in as the page scrolls.</p>
-								<p class="work__meta"><span class="status status--archived">Archived</span><span>2025</span><span>Client</span><span>Next.js, GSAP, i18n, Motion</span></p>
-							</div>
-						</div>
+				<li class="credit" id="cosymc" style="--tone: #35c9c0">
+					<a href="https://dev.cosymc.net/" target="_blank" rel="noopener noreferrer">
+						<h3><span>CosyMC</span></h3>
+						<p class="credit__line">Web portal of a Minecraft project, tied into its launcher.</p>
+						<p class="credit__when"><span>2025</span><span>Active</span></p>
 					</a>
 				</li>
-				<li class="window window--wide" id="shield">
-					<a class="window__link" href="https://github.com/redstone-md/shield" target="_blank" rel="noopener noreferrer">
-						<div class="window__pane">
-							<img src="assets/works/shield.webp" alt="Shield's admin with the spam it has caught and the checks that caught it" width="1280" height="800" loading="lazy" decoding="async">
-							<video src="assets/works/shield.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-						</div>
-						<div class="window__words">
-							<h3>Shield</h3>
-							<div class="window__about">
-								<p class="work__desc">Self-hosted Telegram moderation and anti-spam bot. Fast local checks score every message, harder cases go on to LLM and vision models, and Lua plugins add project-specific rules.</p>
-								<p class="work__meta"><span class="status status--oss">OSS</span><span>2026</span><span>Team</span><span>Go, Telegram, AI, Lua</span></p>
-							</div>
-						</div>
+				<li class="credit" id="eugen-hergert" style="--tone: #a9c78f">
+					<a href="https://eliasklarherz.eugenhergert.com/" target="_blank" rel="noopener noreferrer">
+						<h3><span>Eugen Hergert</span></h3>
+						<p class="credit__line">Personal website for a German children's book author.</p>
+						<p class="credit__when"><span>2025</span><span>Active</span></p>
 					</a>
 				</li>
-				<li class="window" id="whispertocode">
-					<a class="window__link" href="https://github.com/ForeverInLaw/whispertocode" target="_blank" rel="noopener noreferrer">
-						<div class="window__pane">
-							<img src="assets/works/whispertocode.webp" alt="Dictated text in an open input, in English and in Russian" width="720" height="900" loading="lazy" decoding="async">
-							<video src="assets/works/whispertocode.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-						</div>
-						<div class="window__words">
-							<h3>WhisperToCode</h3>
-							<div class="window__about">
-								<p class="work__desc">Cross-platform push-to-talk dictation: hold a key, speak, and a speech-to-text model types the words into whichever input has focus, in several languages.</p>
-								<p class="work__meta"><span class="status status--oss">OSS</span><span>2025</span><span>Solo</span><span>Python, Automation, Speech Recognition, ML/AI</span></p>
-							</div>
-						</div>
-					</a>
-				</li>
-				<li class="window" id="eugen-hergert">
-					<a class="window__link" href="https://eliasklarherz.eugenhergert.com/" target="_blank" rel="noopener noreferrer">
-						<div class="window__pane">
-							<img src="assets/works/eugen-hergert.webp" alt="The author's site on a phone, with his portrait" width="720" height="900" loading="lazy" decoding="async">
-							<video src="assets/works/eugen-hergert.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-						</div>
-						<div class="window__words">
-							<h3>Eugen Hergert</h3>
-							<div class="window__about">
-								<p class="work__desc">Personal website for a German children's book author, pre-rendered so search engines read it whole, with sections that reveal on scroll, served from Docker through a Cloudflare Tunnel.</p>
-								<p class="work__meta"><span class="status status--active">Active</span><span>2025</span><span>Client</span><span>Next.js, TypeScript, Docker</span></p>
-							</div>
-						</div>
-					</a>
-				</li>
-				<li class="window window--wide" id="cosymc">
-					<a class="window__link" href="https://dev.cosymc.net/" target="_blank" rel="noopener noreferrer">
-						<div class="window__pane">
-							<img src="assets/works/cosymc.webp" alt="The CosyMC portal with a wombat turning in the skin viewer" width="1280" height="800" loading="lazy" decoding="async">
-							<video src="assets/works/cosymc.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
-						</div>
-						<div class="window__words">
-							<h3>CosyMC</h3>
-							<div class="window__about">
-								<p class="work__desc">The web side of a Minecraft project: a portal tied into the game launcher, where players also manage their skins.</p>
-								<p class="work__meta"><span class="status status--active">Active</span><span>2025</span><span>Team</span><span>Next.js, GameDev</span></p>
-							</div>
-						</div>
+				<li class="credit" id="naturalis-by-anastasiia" style="--tone: #f0cdb8">
+					<a href="https://naturalis.beauty" target="_blank" rel="noopener noreferrer">
+						<h3><span>Naturalis by Anastasiia</span></h3>
+						<p class="credit__line">Landing page for a cosmetics and wellness business.</p>
+						<p class="credit__when"><span>2025</span><span>Archived</span></p>
 					</a>
 				</li>
 			</ul>

@@ -1,6 +1,6 @@
 import { initHero } from './modules/hero.js';
 import { initScenes } from './modules/scenes.js';
-import { initWindows } from './modules/windows.js';
+import { initCredits } from './modules/credits.js';
 import { initWays } from './modules/ways.js';
 import { initDawn } from './modules/dawn.js';
 import { initAvatar } from './modules/avatar.js';
@@ -15,7 +15,7 @@ import { prefersReducedMotion } from './modules/viewport.js';
 document.addEventListener('DOMContentLoaded', () => {
     const hero = initHero();
     initScenes();
-    initWindows();
+    initCredits();
     initWays();
     initAvatar();
     initSocials();

@@ -1,4 +1,4 @@
-/* What the scenes and the windows of the works have in common, and their heading. */
+/* The heading of the works, their index, and the words of a scene. */
 
 .works__head {
     display: grid;
@@ -59,4 +59,8 @@
     gap: 2px 18px;
     margin-top: 10px;
     font-size: 15px;
+}
+
+.status {
+    font-weight: 600;
 }
