@@ -28,6 +28,8 @@
     --edge: clamp(20px, 3.4vw, 56px);
 
     --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    /* What a line printer prints with. */
+    --font-dots: "Bitcount Single", ui-monospace, Consolas, monospace;
 
     /* Corners are cut, not rounded: sheet metal, glass and paper. */
     --radius-xs: 2px;

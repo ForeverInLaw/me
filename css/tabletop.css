@@ -78,6 +78,28 @@
     visibility: hidden;
 }
 
+/* Paper of a line printer: a line of type to each green bar and each white one
+   between them, and torn-off strips for the holes at the sides. */
+.sheet {
+    --line: calc(var(--paper) / 22);
+    display: block;
+    padding: var(--line) 0 0 calc(var(--paper) * 0.08);
+    font: 500 var(--dots) / var(--line) var(--font-dots);
+}
+
+.sheet :is(p, li) {
+    white-space: pre;
+}
+
+.sheet::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0 5.6%;
+    border-inline: 1px dashed rgb(0 0 0 / 0.2);
+    background: repeating-linear-gradient(#cfe3cd 0 var(--line), #0000 0 calc(2 * var(--line)));
+}
+
 .sleeve {
     overflow: hidden;
 }
