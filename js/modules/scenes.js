@@ -115,7 +115,7 @@ export function initScenes() {
         const upright = isUpright(frame);
         stack.classList.toggle('is-upright', upright);
         const size = { width: frame.clientWidth, height: frame.clientHeight };
-        const edge = parseFloat(getComputedStyle(lead).paddingLeft);
+        const edge = parseFloat(getComputedStyle(scenes[0].title).left);
         const measured = scenes.map(({ title, about }) => ({
             perPixel: widthPerPixel(title),
             depth: /[gjpqy]/.test(title.textContent) ? DEPTH_WITH_TAIL : DEPTH,

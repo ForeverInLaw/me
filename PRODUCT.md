@@ -32,7 +32,7 @@ Must keep:
 - Selected Works list with real entries (name, year, role Client/Solo/Team, status Active/WIP/OSS/Archived, stack tags, link, and for the main ones a picture in `assets/works/`).
 - Contact links: Telegram, GitHub, email (obfuscated), YouTube, Instagram, Spotify.
 
-Form: the page opens on their desk, seen from right above in the last sun of the evening: the record that is on, the playlists as cassettes, the year on GitHub on a printout, the ways to reach them on a phone. It then opens the seven main works one after another as full-screen photographs of objects, lists six others by name on one quiet screen, shows the year on GitHub, and ends on the same desk in the morning.
+Form: the page opens on their desk, seen from right above in the last sun of the evening: the record that is on, the playlists as cassettes, the year on GitHub on a printout, the ways to reach them on a phone. In the same sun stands a shelf with a thing of each of the seven main works, its name on a tag; they then open one after another as full-screen photographs of objects. The page lists six others by name on one quiet screen, shows the year on GitHub, and ends on the same desk in the morning.
 
 ## Brand Commitments
 
@@ -42,7 +42,7 @@ Form: the page opens on their desk, seen from right above in the last sun of the
 
 ## Evidence on Hand
 
-- Project entries and pictures: `index.html`, `assets/works/`; the main works and the desk are modelled and rendered in Blender by `scripts/scenes/`.
+- Project entries and pictures: `index.html`, `assets/works/`; the main works, their shelf and the desk are modelled and rendered in Blender by `scripts/scenes/`.
 - GitHub activity of the last year: `assets/github.json`.
 - OG image `og.png`, favicon set.
 - No testimonials, client logos, or metrics; do not invent them.

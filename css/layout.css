@@ -7,7 +7,7 @@ body {
 /* The display voice of the page: Archivo at its narrowest, set tall and tight
    like the lettering of a record sleeve. */
 .tabletop__name,
-.works__head h2,
+.shelf h2,
 .grind__head h2,
 .scene h3,
 .credit h3 {
