@@ -7,25 +7,16 @@ each object for SETS in js/modules/scenes.js:
 import sys
 from pathlib import Path
 
+from packing import photo
 from PIL import Image
 
 WORKS = Path(__file__).resolve().parents[2] / "assets/works"
 
-
-# What a picture may weigh, and how far its quality may drop for it.
 HEAVIEST = 320_000
-QUALITIES = range(86, 60, -4)
 
 
 def pack(renders, name):
-    photo, picture = (
-        WORKS / f"{name}.webp",
-        Image.open(renders / f"{name}.png").convert("RGB"),
-    )
-    for quality in QUALITIES:
-        picture.save(photo, quality=quality, method=6)
-        if photo.stat().st_size <= HEAVIEST:
-            break
+    photo(renders / f"{name}.png", WORKS / f"{name}.webp", HEAVIEST)
     cut = Image.open(renders / f"{name}-alone.png").getchannel("A")
     mask = Image.new("RGBA", cut.size)
     mask.putalpha(cut)

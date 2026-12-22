@@ -4,6 +4,7 @@ looks at them from +y."""
 import math
 
 import bpy  # isort: skip -- brings the other one with it
+from bpy_extras.object_utils import world_to_camera_view
 from files import CACHE
 from mathutils import Vector
 
@@ -67,6 +68,31 @@ def camera(aim, aside, above, distance, shift=(0, 0), focus=0.0, blur=0.26, lens
     eye.dof.use_dof = True
     eye.dof.focus_distance = distance - focus
     eye.dof.aperture_fstop = blur
+
+
+def written(places, frame):
+    """The places (middle, width, height, turn) in shares of the frame. All that
+    is written on faces the camera, so each is a plain turned rectangle."""
+    scene = bpy.context.scene
+    scene.render.resolution_x, scene.render.resolution_y = (
+        round(side * 1000) for side in frame
+    )
+    bpy.context.view_layer.update()
+
+    def seen(spot):
+        return world_to_camera_view(scene, scene.camera, spot)
+
+    spots = {}
+    for name, (middle, wide, high, turn) in places.items():
+        here = seen(middle)
+        spots[name] = {
+            "x": here.x,
+            "y": 1 - here.y,
+            "wide": seen(middle - Vector((wide, 0, 0))).x - here.x,
+            "high": seen(middle + Vector((0, 0, high))).y - here.y,
+            "turn": -turn,
+        }
+    return spots
 
 
 def engine(samples):

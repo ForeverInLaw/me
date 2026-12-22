@@ -340,19 +340,17 @@ def cable(dark):
     tube("cable", down + away[1:], 0.045, blue)
 
 
-def build():
-    around()
-    steel = metal("steel", low=0.25, high=0.5)
-    dark = Material("dark", Base_Color=(0.004, 0.004, 0.005), Roughness=0.85)
+def drives(steel, dark):
+    """The enclosure, and a different drive in each of its bays."""
     coat = powder("front", (0.045, 0.05, 0.055))
     enclosure(steel, dark)
-    drives = (
+    kinds = (
         (0.0, "flash", "g3-four", (0.015, 0.15, 0.55)),
         (0.0, "small", "g3-three", (0.02, 0.26, 0.08)),
         (0.42, "big", "g3-two", (0.72, 0.36, 0.01)),
         (1.72, "big", "g3-one", (0.60, 0.035, 0.02)),
     )
-    for bay, (out, kind, picture, color) in enumerate(drives):
+    for bay, (out, kind, picture, color) in enumerate(kinds):
         disk(
             tray(bay, out, plastic("latch", color), steel, coat),
             kind,
@@ -360,6 +358,13 @@ def build():
             steel,
             dark,
         )
+
+
+def build():
+    around()
+    steel = metal("steel", low=0.25, high=0.5)
+    dark = Material("dark", Base_Color=(0.004, 0.004, 0.005), Roughness=0.85)
+    drives(steel, dark)
     cable(dark)
     lamp((6.5, 7.5, 6.5), (-0.6, 2.4, 0.8), (2.4, 1.0), 1250, (0.86, 0.93, 1.0))
     lamp((-5.0, 4.5, 3.0), (-1.2, 2.6, 0.9), (0.5, 3.0), 190, (1.0, 0.78, 0.55))
