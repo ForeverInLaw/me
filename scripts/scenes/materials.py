@@ -157,6 +157,22 @@ class Material:
         self.feed(self.bumped, self.shader.inputs["Normal"])
         return self
 
+    def displace(self, height, distance):
+        """Moves the surface itself; the mesh has to be fine enough for it."""
+        node = self.node("ShaderNodeDisplacement")
+        node.inputs["Scale"].default_value = distance
+        self.feed(height, node.inputs["Height"])
+        output = self.tree.nodes["Material Output"]
+        self.feed(node.outputs[0], output.inputs["Displacement"])
+        self.block.displacement_method = "BOTH"
+        return self
+
+    def printed_over(self, path, width, height):
+        """A print on top of the color the material already has."""
+        under = self.shader.inputs["Base Color"].links[0].from_socket
+        ink, where = self.stencil(path, width, height)
+        return self.color(self.blend(where, under, ink))
+
 
 def plastic(name, color, dusty=None, gloss=0.22):
     """Moulded plastic that has been handled: greasy, scratched, a little dusty."""

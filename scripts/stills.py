@@ -3,7 +3,7 @@ by a window. Rendered with Blender, which the site itself does not need:
 
     uv run --no-project --python 3.13 --with bpy==5.3.1 python scripts/stills.py <out dir> <width> <samples> [name...]
 
-Prints <name>.png, and for the main works <name>-alone.png, the object cut out.
+Prints <name>.png.
 """
 
 import math
@@ -327,7 +327,7 @@ def studio(wall, table, hub=(0, 0, 1.3), bars=None, rocky=False, sun=7.5, camera
     return ground
 
 
-def render(path, width, samples, alone=False):
+def render(path, width, samples):
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     devices = bpy.context.preferences.addons["cycles"].preferences
@@ -337,55 +337,19 @@ def render(path, width, samples, alone=False):
         device.use = device.type == "OPTIX"
     scene.cycles.device = "GPU"
     scene.cycles.samples = samples
-    scene.cycles.use_denoising = not alone
+    scene.cycles.use_denoising = True
     scene.cycles.denoiser = "OPENIMAGEDENOISE"
     scene.render.resolution_x = width
     scene.render.resolution_y = width * 2 // 3
     scene.view_settings.view_transform = "AgX"
     scene.view_settings.look = "AgX - Medium High Contrast"
     scene.view_settings.exposure = 0.35
-    scene.render.film_transparent = alone
-    scene.render.image_settings.color_mode = "RGBA" if alone else "RGB"
+    scene.render.image_settings.color_mode = "RGB"
     scene.render.filepath = path
     bpy.ops.render.render(write_still=True)
 
 
 # ── the objects ──
-
-
-def redstone():
-    """The three shards of the redstone.md mark as jasper, standing in rock."""
-
-    def at(x, y, depth):  # in the units of the mark, depth towards the camera
-        return Vector(((x - 674) / 300, -depth / 300, (1052 - y) / 300))
-
-    body = [(503, 271, -20), (818, 150, 30), (676, 458, 235), (282, 660, -30), (678, 548, 265)]
-    body += [(566, 828, 185), (871, 410, 90), (765, 694, 150), (918, 285, -70), (632, 1052, 40)]
-    foot = [(291, 707, -20), (527, 848, 135), (432, 965, 20), (566, 828, 95), (632, 1052, 10)]
-    wing = [(935, 340, -20), (988, 594, 90), (842, 588, 70), (1065, 688, -20), (926, 742, 190), (668, 1052, 20), (968, 912, 30)]
-    # corners, the faces of the mark, the outline, and a point behind that closes it
-    shards = [
-        (body, [(3, 2, 1, 0), (3, 5, 4, 2), (1, 2, 4), (1, 4, 7, 6), (1, 6, 8), (4, 5, 9, 7)], [0, 1, 8, 6, 7, 9, 5, 3], (640, 560, -300)),
-        (foot, [(0, 2, 1), (1, 2, 4), (1, 4, 3)], [0, 1, 3, 4, 2], (470, 880, -190)),
-        (wing, [(0, 2, 1), (2, 4, 3, 1), (2, 5, 4), (4, 5, 6), (4, 6, 3)], [0, 1, 3, 6, 5, 2], (905, 740, -230)),
-    ]
-    frame = [(-12.9, 0, 20, 40), (12.0, 0, 20, 40), (0, -11.9, 40, 20), (0, 12.6, 40, 20), (-1.55, 0, 0.13, 8), (0, 1.45, 8, 0.11)]
-    studio((0.085, 0.08, 0.078), (0.05, 0.048, 0.047), (0.15, 0, 1.45), frame, True, camera=((-1.25, -10.2, 2.05), (-1.25, 0, 1.52)))
-    jasper = Material("jasper", Subsurface_Weight=0.06, Subsurface_Radius=(0.35, 0.08, 0.03), Subsurface_Scale=0.5)
-    veins = [(0.30, (0.045, 0.004, 0.002)), (0.44, (0.26, 0.014, 0.003)), (0.56, (0.50, 0.040, 0.003)), (0.72, (0.72, 0.115, 0.006))]
-    jasper.paint(jasper.noise(1.9, 15, 0.72, 0.35), veins)
-    jasper.paint(jasper.noise(9, 6), [(0.3, (0.26,) * 3), (0.7, (0.58,) * 3)], "Roughness")
-    jasper.bump(jasper.noise(11, 14, 0.72), 0.75, 0.045).bump(jasper.noise(95, 8, 0.75), 0.55, 0.012)
-    for corners, faces, rim, back in shards:
-        closing = [(rim[i], rim[(i + 1) % len(rim)], len(corners)) for i in range(len(rim))]
-        shard = link("shard", [at(*c) for c in (*corners, back)], [*faces, *closing], jasper)
-        soften(shard, 0.014, 2)
-        fine = shard.modifiers.new("fine", "SUBSURF")
-        fine.subdivision_type = "SIMPLE"
-        fine.levels = fine.render_levels = 7
-        rumple(shard, [(0.5, 0.05), (0.12, 0.022), (0.03, 0.006)])
-        shard.rotation_euler = (0, 0, math.radians(-10))
-        shard.location = (0, 0, -0.30)
 
 
 def axiome_chat():
@@ -651,37 +615,7 @@ def whispertocode():
         bpy.context.scene.collection.objects.link(thing)
 
 
-# The main works stand to the right, where the page leaves them room beside the name.
-ASIDE = ((-1.25, -10.2, 2.05), (-1.25, 0, 1.52))
-
-
-def trellis():
-    """A day's visits as blocks on the rails of a wooden board, vine and all."""
-    studio((0.42, 0.20, 0.12), (0.26, 0.15, 0.09), (0.1, 0, 1.4), sun=6, camera=ASIDE)
-    birch, edge = wood((0.60, 0.40, 0.22), "x"), wood((0.42, 0.25, 0.12), "x")
-    turn = Quaternion((0, 0, 1), math.radians(-16)) @ Quaternion((1, 0, 0), math.radians(-7))
-
-    def put(size, place, material, bevel=0.012):
-        thing = box(size, turn @ Vector(place), material, bevel=bevel)
-        thing.rotation_mode = "QUATERNION"
-        thing.rotation_quaternion = turn
-
-    put((2.75, 0.10, 2.65), (0, 0.35, 1.40), birch)
-    rails = 7
-    paints = [ceramic(c, 0.6) for c in ((0.50, 0.075, 0.035), (0.09, 0.17, 0.12), (0.62, 0.36, 0.09), (0.045, 0.085, 0.17), (0.66, 0.55, 0.42))]
-    visits = [[(0.05, 0.55, 0), (0.72, 1.0, 1)], [(0.0, 1.25, 4), (1.5, 0.75, 0)], [(0.35, 0.5, 2), (1.0, 0.9, 3)], [(0.0, 0.7, 1), (0.95, 1.4, 0)], [(0.6, 0.95, 4), (1.75, 0.55, 2)], [(0.1, 1.05, 3), (1.35, 0.6, 1)], [(0.3, 0.6, 0), (1.2, 1.1, 2)]]
-    for row in range(rails):
-        z = 0.20 + row * 0.36
-        put((2.66, 0.20, 0.035), (0, 0.22, z), edge, 0.006)
-        for start, length, paint in visits[row]:
-            put((length, 0.13, 0.21), (-1.22 + start + length / 2, 0.215, z + 0.125), paints[paint], 0.014)
-    for x in (-1.0, 1.0):
-        put((0.10, 1.0, 0.10), (x, 0.75, 0.05), edge)
-
-
 STILLS = {
-    "redstone": redstone,
-    "trellis": trellis,
     "axiome-chat": axiome_chat,
     "cosymc": cosymc,
     "eugen-hergert": eugen_hergert,
@@ -691,18 +625,11 @@ STILLS = {
     "whispertocode": whispertocode,
 }
 
-# The name of the main works goes between the wall and the object.
-BEHIND_NAMES = ("redstone", "trellis")
-
 
 def main(out, width, samples, *names):
     for name in names or STILLS:
         STILLS[name]()
         render(f"{out}/{name}.png", int(width), int(samples))
-        if name in BEHIND_NAMES:
-            bpy.data.objects["ground"].is_holdout = True
-            bpy.data.objects["wall"].hide_render = True
-            render(f"{out}/{name}-alone.png", int(width), 48, alone=True)
 
 
 main(*sys.argv[1:])

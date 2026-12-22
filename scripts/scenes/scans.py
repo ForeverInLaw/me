@@ -10,6 +10,8 @@ from files import CACHE
 SURFACES = (
     "Metal009",
     "Paper001",
+    "Rock029",
+    "Rock031",
     "Scratches003",
     "Scratches005",
     "SurfaceImperfections003",

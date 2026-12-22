@@ -13,7 +13,7 @@ import sys
 import scans
 import shoot
 
-SCENES = ("customerai", "g3", "mosh", "balansear", "reed")
+SCENES = ("customerai", "g3", "mosh", "balansear", "reed", "redstone", "trellis")
 
 
 def main(out, width, samples, *names):
