@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<!-- The card scripts/og.mjs photographs into og.png: the page's own opening
-     scene (hero.js), standing still. The name and the line under it are read
-     out of index.html, so the card says what the page says. -->
-<html lang="en" class="js">
+<!-- The card scripts/og.mjs photographs into og.png: the desk the page opens on,
+     taken out of index.html and cut to its upper part, with the name and the
+     line about its owner. The track of the moment is left out of it. -->
+<html lang="en">
 <head>
 	<meta charset="UTF-8">
 	<title>og.png</title>
@@ -12,61 +12,48 @@
 	<link rel="stylesheet" href="css/variables.css">
 	<link rel="stylesheet" href="css/base.css">
 	<link rel="stylesheet" href="css/layout.css">
-	<link rel="stylesheet" href="css/hero.css">
+	<link rel="stylesheet" href="css/tabletop.css">
+	<link rel="stylesheet" href="css/desk-places.css">
+	<link rel="stylesheet" href="css/desk.css">
 	<style>
-		.night__name {
-			top: 44px;
+		.desk {
+			height: 630px;
+			overflow: hidden;
 		}
 
-		.night__block {
-			transition: none;
+		.desk .tabletop {
+			--wide: 1200px;
+			margin-top: -48px;
 		}
 
-		.night .night__line {
-			position: absolute;
-			z-index: 2;
-			top: 492px;
-			left: 48px;
-			width: 640px;
-			font-size: 27px;
-			line-height: 1.35;
+		.desk__bar,
+		.playing {
+			display: none;
 		}
 
-		.og__domain {
-			position: absolute;
-			z-index: 2;
-			top: 562px;
-			right: 48px;
-			font-size: 27px;
-			font-weight: 600;
+		.desk .desk__words {
+			top: 68%;
+			width: 27%;
+		}
+
+		.desk .desk__line {
+			font-size: 17px;
 		}
 	</style>
-	<script src="libs/gsap/gsap-bundle.min.js"></script>
 </head>
 
 <body>
-	<section class="night">
-		<div class="night__stage">
-			<div class="night__sky"></div>
-			<h1 class="night__name"></h1>
-			<canvas class="night__block"></canvas>
-			<p class="night__tip"></p>
-			<p class="night__line"></p>
-			<p class="og__domain"></p>
-		</div>
-	</section>
-
 	<script type="module">
-		import { initHero } from '/js/modules/hero.js';
+		import { initDeskMusic } from '/js/modules/desk-music.js';
+		import { initLocalTime } from '/js/modules/local-time.js';
+		import { initSheet } from '/js/modules/sheet.js';
 
 		const page = new DOMParser().parseFromString(await (await fetch('/index.html')).text(), 'text/html');
-		for (const part of ['.night__name', '.night__line']) {
-			document.querySelector(part).innerHTML = page.querySelector(part).innerHTML;
-		}
-		document.querySelector('.og__domain').textContent = new URL(page.querySelector('link[rel="canonical"]').href).hostname;
-
-		initHero();
+		document.body.append(document.adoptNode(page.querySelector('.desk')));
+		initDeskMusic();
+		await Promise.all([initSheet(), initLocalTime()]);
 		await document.fonts.ready;
+		await Promise.all([...document.images].filter((image) => image.src).map((image) => image.decode()));
 		// What og.mjs waits for before it takes the picture.
 		document.documentElement.dataset.ready = '';
 	</script>

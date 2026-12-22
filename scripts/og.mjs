@@ -21,7 +21,7 @@ const browser = await chromium.launch({ channel: 'chrome' });
 try {
     const page = await browser.newPage({ viewport: SIZE, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     await page.goto(new URL(CARD, server.resolvedUrls.local[0]).href);
-    await page.waitForSelector('html[data-ready] .night.is-built');
+    await page.waitForSelector('html[data-ready]');
     await page.screenshot({ path: OUT });
     console.log(`og.png written, ${SIZE.width}x${SIZE.height}`);
 } finally {
