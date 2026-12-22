@@ -96,7 +96,7 @@
 /* ── each one's wall, ink and name ── */
 
 #redstone {
-    --ground: #101013;
+    --ground: #131316;
     --ink: #f4efe9;
     --word: #f4efe9;
     --cut: url(../assets/works/redstone-mask.webp);
@@ -135,9 +135,9 @@
 }
 
 #trellis {
-    --ground: #3b251f;
-    --ink: #fff0e6;
-    --word: #ffb794;
+    --ground: #a0501a;
+    --ink: #fff6ee;
+    --word: #fff0e0;
     --cut: url(../assets/works/trellis-mask.webp);
 }
 
