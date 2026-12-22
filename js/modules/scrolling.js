@@ -5,11 +5,27 @@ export const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, va
 /** How much of a box `height` tall, with its top at `top`, lies above `line`: 0..1. */
 export const shareAbove = (top, height, line) => (height > 0 ? clamp((line - top) / height) : 0);
 
+const looks = new Set();
+
 /** Calls `look` now, and again whenever the page moves or the window changes. */
 export function onScroll(look) {
+    looks.add(look);
     window.addEventListener('scroll', look, { passive: true });
     window.addEventListener('resize', look);
     look();
+}
+
+/** Has them look once more, when what is on the screen has changed without a move. */
+export const lookAgain = () => looks.forEach((look) => look());
+
+/** Calls `took` whenever the visitor sets about moving the page. */
+export const onHand = (took, options) => ['wheel', 'touchmove', 'keydown']
+    .forEach((type) => window.addEventListener(type, took, { passive: true, ...options }));
+
+/** The place in the page that a click on `target` leads to. A bare "#" leads nowhere. */
+export function placeLinked(target) {
+    const hash = target.closest?.('a[href^="#"]')?.hash;
+    return hash ? document.getElementById(decodeURIComponent(hash.slice(1))) : null;
 }
 
 let sent = false;

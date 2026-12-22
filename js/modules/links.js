@@ -4,8 +4,8 @@
 //
 // The keyboard gets there at once, and so does everyone who asked for less motion.
 
-import { createGlide } from './glide.js';
-import { clamp, send } from './scrolling.js';
+import { glideTo } from './glide.js';
+import { clamp, lookAgain, onHand, placeLinked, send } from './scrolling.js';
 import { prefersReducedMotion } from './viewport.js';
 
 // In screens.
@@ -32,40 +32,59 @@ function pictures(target) {
     ]);
 }
 
+/**
+ * What else a browser does on following a link: the address, and where Tab goes
+ * on from. Before the page moves, as Back returns to where it was by then.
+ */
+function arrive(target) {
+    const hash = `#${target.id}`;
+    if (hash !== window.location.hash) window.history.pushState(null, '', hash);
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+    target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+}
+
+/** Clicks once more at the place of `event`, on what is there by now. */
+function clickAgain({ clientX, clientY, detail }) {
+    const there = document.elementFromPoint(clientX, clientY);
+    there?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX, clientY, detail }));
+}
+
 /** Opens the page at `target` to the whole screen out of the box `from`. */
 function open(target, from) {
     const { clientWidth, clientHeight } = document.documentElement;
     const inset = [from.top, clientWidth - from.right, clientHeight - from.bottom, from.left];
     document.documentElement.style.setProperty('--opens-from', inset.map((side) => `${Math.max(0, side).toFixed(1)}px`).join(' '));
     const opening = document.startViewTransition(() => {
+        arrive(target);
         send();
         window.scrollTo({ top: placeOf(target), behavior: 'instant' });
     });
-    // Whoever scrolls on does not wait for the rest of it.
+    // Whoever scrolls on or clicks does not wait for the rest of it. The page
+    // takes no clicks until it is over: they land on the root.
     const over = new AbortController();
-    ['wheel', 'touchmove', 'keydown'].forEach((type) => window.addEventListener(type, () => opening.skipTransition(), { passive: true, signal: over.signal }));
-    // Nor does whoever clicks: the page takes no clicks until it is over, so
-    // this one is made again on what turns out to be there.
+    const { signal } = over;
+    onHand(() => opening.skipTransition(), { signal });
     window.addEventListener('click', (event) => {
         if (event.target !== document.documentElement) return;
-        const { clientX, clientY, detail } = event;
         opening.skipTransition();
-        opening.finished.then(() => {
-            const there = document.elementFromPoint(clientX, clientY);
-            there?.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, clientX, clientY, detail }));
-        });
-    }, { signal: over.signal });
-    opening.finished.finally(() => over.abort());
+        opening.finished.then(() => clickAgain(event));
+    }, { signal });
+    opening.finished.finally(() => {
+        over.abort();
+        lookAgain();
+    });
     // Skipped before it began, it still leads there.
     opening.ready.catch(() => {});
 }
 
 export function initLinks() {
-    const glide = createGlide(() => {});
     let asked = 0;
+    // A link is followed until another is, or the visitor goes on by themselves.
+    const drop = () => { asked += 1; };
+    onHand(drop);
     document.addEventListener('click', async (event) => {
-        const link = event.target.closest('a[href^="#"]');
-        const target = link && document.querySelector(link.hash);
+        const target = placeLinked(event.target);
         const byKeyboard = event.detail === 0;
         const elsewhere = event.ctrlKey || event.metaKey || event.shiftKey || event.altKey;
         if (!target || byKeyboard || elsewhere || prefersReducedMotion()) return;
@@ -73,12 +92,12 @@ export function initLinks() {
         if (!near && !document.startViewTransition) return;
 
         event.preventDefault();
-        if (link.hash !== window.location.hash) window.history.pushState(null, '', link.hash);
+        drop();
         if (near) {
-            glide.go(placeOf(target));
+            arrive(target);
+            glideTo(placeOf(target));
             return;
         }
-        asked += 1;
         const turn = asked;
         const from = event.target.getBoundingClientRect();
         await pictures(target);

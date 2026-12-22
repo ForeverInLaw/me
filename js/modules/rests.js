@@ -6,9 +6,9 @@
 // than the screen on the same page, Safari and Firefox jump over frames and
 // back to the start of a section.
 
-import { createGlide } from './glide.js';
+import { glideTo, isGliding } from './glide.js';
 import { settle } from './scene-plan.js';
-import { onScrollEnd, send, wasSent } from './scrolling.js';
+import { onScrollEnd, placeLinked, send, wasSent } from './scrolling.js';
 
 // How long a frame holds back the first flick past it.
 const HOLD_MS = 1100;
@@ -55,7 +55,7 @@ export function initRests(spans) {
     // hand moved does not tell that the next move of the page is the link's.
     window.addEventListener('keydown', send);
     window.addEventListener('popstate', send);
-    window.addEventListener('click', ({ target }) => { if (target.closest('a[href^="#"]')) send(); });
+    window.addEventListener('click', ({ target }) => { if (placeLinked(target)) send(); });
 
     const check = () => {
         const now = performance.now();
@@ -76,11 +76,10 @@ export function initRests(spans) {
     window.addEventListener('scroll', check, { passive: true });
     check();
 
-    const glide = createGlide(() => askAgain());
     const askAgain = onScrollEnd(() => {
-        if (glide.isGoing()) return;
+        if (isGliding()) return;
         const y = window.scrollY;
         const rest = settle(spans(), y, heading);
-        if (Math.abs(rest - y) >= 1) glide.go(rest);
+        if (Math.abs(rest - y) >= 1) glideTo(rest, askAgain);
     });
 }

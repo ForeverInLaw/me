@@ -2,7 +2,7 @@
 // browsers is another in each, and too quick for a frame that opens to the
 // whole screen. Whoever scrolls meanwhile, by whatever means, has the page.
 
-import { clamp } from './scrolling.js';
+import { clamp, onHand } from './scrolling.js';
 
 const MS_PER_PIXEL = 1.3;
 const SHORTEST_MS = 380;
@@ -12,33 +12,39 @@ const ROUNDED = 2;
 
 const easeInOut = (share) => (share < 0.5 ? 2 * share ** 2 : 1 - (2 - 2 * share) ** 2 / 2);
 
-/** `onBroken` hears when a glide has been given up half way. */
-export function createGlide(onBroken) {
-    let frame = 0;
-    const stop = () => {
-        if (!frame) return;
-        cancelAnimationFrame(frame);
-        frame = 0;
-        onBroken();
-    };
-    ['wheel', 'touchmove', 'keydown'].forEach((type) => window.addEventListener(type, stop, { passive: true }));
+let end = null; // ends the glide under way: the page has but one
 
-    const go = (to) => {
-        const from = window.scrollY;
-        const lasts = clamp(Math.abs(to - from) * MS_PER_PIXEL, SHORTEST_MS, LONGEST_MS);
-        const began = performance.now();
-        let set = from;
-        const step = (now) => {
-            if (Math.abs(window.scrollY - set) > ROUNDED) {
-                stop();
-                return;
-            }
-            const share = clamp((now - began) / lasts);
-            set = from + (to - from) * easeInOut(share);
-            window.scrollTo({ top: set, behavior: 'instant' });
-            frame = share < 1 ? requestAnimationFrame(step) : 0;
-        };
-        frame = requestAnimationFrame(step);
+export const isGliding = () => end !== null;
+
+/** Glides to `to`, in place of any glide under way. `onBroken` hears if it is given up half way. */
+export function glideTo(to, onBroken) {
+    end?.();
+    const from = window.scrollY;
+    const lasts = clamp(Math.abs(to - from) * MS_PER_PIXEL, SHORTEST_MS, LONGEST_MS);
+    const began = performance.now();
+    const over = new AbortController();
+    let set = from;
+    let frame = 0;
+    end = () => {
+        cancelAnimationFrame(frame);
+        over.abort();
+        end = null;
     };
-    return { go, isGoing: () => frame !== 0 };
+    const giveUp = () => {
+        end();
+        onBroken?.();
+    };
+    const step = (now) => {
+        if (Math.abs(window.scrollY - set) > ROUNDED) {
+            giveUp();
+            return;
+        }
+        const share = clamp((now - began) / lasts);
+        set = from + (to - from) * easeInOut(share);
+        window.scrollTo({ top: set, behavior: 'instant' });
+        if (share < 1) frame = requestAnimationFrame(step);
+        else end();
+    };
+    onHand(giveUp, { signal: over.signal });
+    frame = requestAnimationFrame(step);
 }
