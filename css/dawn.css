@@ -1,72 +1,54 @@
-/* The end of the night (dawn.js): --dawn runs 0 to 1 as the section comes up,
-   and the sky, the block under it and the ink of the words go with it. */
+/* The end of the night: the desk of the opening in the morning (dawn.js). */
 .dawn {
-    --dawn: 0;
-    /* It turns quickly: halfway, neither ink reads on the sky. */
-    --ink: color-mix(in oklab, #24130c calc(clamp(0, (var(--dawn) - 0.5) * 9, 1) * 100%), var(--fg));
+    --dawn: 1;
+    container-type: inline-size;
     position: relative;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
-    min-height: 100svh;
+    display: flow-root;
     overflow: clip;
-    background: linear-gradient(#cdb9b4, #eccdb2 42%, #f9cf9f 72%, #f4a868);
-    color: var(--ink);
+    background: #2e2119;
 }
 
-/* The night over the morning, let go of as it comes. */
-.dawn::before {
+/* The night still over it, let go of as the morning comes. */
+.dawn::after {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(var(--bg), #24140f 45%, #5b2c1a);
-    opacity: calc(1 - var(--dawn));
+    background: var(--bg);
+    opacity: calc((1 - var(--dawn)) * 0.94);
+    pointer-events: none;
 }
 
-.dawn__block {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
+.dawn .tabletop__things {
+    --cut: url(../assets/desk/morning-things.webp);
 }
 
-.dawn__words {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 40px clamp(40px, 8vw, 140px);
-    padding: clamp(70px, 9vh, 110px) var(--edge) 0;
+.dawn .tabletop__over {
+    --cut: url(../assets/desk/morning-over.webp);
 }
 
-/* Always a word to a line: on one line it would run into the links beside it. */
-.dawn h2 {
-    width: min-content;
-    font-size: clamp(130px, min(25vw, 40vh), 430px);
-}
-
+/* The ways to go on, where the commits were. */
 .dawn__ways {
     display: grid;
-    gap: 2px;
-    justify-self: end;
-    padding-top: 1.2vw;
-    font-size: clamp(19px, 1.7vw, 26px);
-    font-weight: 600;
+    align-content: start;
+    gap: 0.5em;
+    padding: 1.9cqw 1.8cqw 0;
+    font-size: 1.2cqw;
+    line-height: 1.2;
+}
+
+.dawn__ways b {
+    display: block;
+    font-size: 1.75em;
+    font-stretch: 62%;
+    font-weight: 800;
+    line-height: 1;
 }
 
 .dawn__ways a {
-    display: inline-flex;
-    gap: 0.6em;
-    align-items: baseline;
-    padding: 5px 0;
-    text-decoration: underline 2px transparent;
-    text-underline-offset: 0.25em;
+    display: block;
+    text-decoration: underline 1.5px transparent;
+    text-underline-offset: 0.2em;
     transition: text-decoration-color 200ms var(--ease-smooth-out);
-}
-
-.dawn__ways span {
-    font-weight: 400;
 }
 
 @media (hover: hover) {
@@ -76,28 +58,31 @@
 }
 
 .dawn__note {
-    position: relative;
-    z-index: 1;
-    margin-top: auto;
-    padding: 0 var(--edge) 18px;
+    position: absolute;
+    inset: auto 0 0;
+    padding: 56px var(--edge) 14px;
+    /* Shade enough for it to read on the light wood. */
+    background: linear-gradient(#0000, rgb(24 12 5 / 0.62) 80%);
+    pointer-events: none;
     font-size: 14px;
 }
 
-.dawn :focus-visible {
-    outline-color: currentColor;
-}
-
-@media (max-width: 899px) {
-    .dawn__words {
-        grid-template-columns: 1fr;
-        gap: 28px;
+@media (max-width: 767px) {
+    .dawn .tabletop__things {
+        --cut: url(../assets/desk/morning-tall-things.webp);
     }
 
-    .dawn h2 {
-        font-size: 40vw;
+    .dawn .tabletop__over {
+        --cut: url(../assets/desk/morning-tall-over.webp);
+    }
+
+    /* The narrow table has no place for it. */
+    .dawn [data-at="angel"] {
+        display: none;
     }
 
     .dawn__ways {
-        justify-self: start;
+        padding: 6cqw 6cqw 0;
+        font-size: 4.2cqw;
     }
 }

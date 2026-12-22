@@ -1,4 +1,4 @@
-// The way round the page (.ways, hero.css). It stands open at the top of the
+// The way round the page (.ways, ways.css). It stands open at the top of the
 // page, steps aside for whoever scrolls down, and comes back over the page as a
 // bar for whoever turns back up.
 
