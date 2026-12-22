@@ -8,6 +8,7 @@ import numpy as np
 from files import surface
 from materials import Material
 from mathutils import Vector
+from mathutils.geometry import delaunay_2d_cdt
 
 
 def mesh(name, points, faces, material, smooth=True):
@@ -84,6 +85,49 @@ def box(name, low, high, material, edge=0.02, segments=4):
         (low[0], high[2]),
     ]
     return prism(name, outline, low[1], high[1], material, "y", edge, segments)
+
+
+def within(spot, loop):
+    """Whether a point is inside a closed outline."""
+    x, y = spot
+    hit = False
+    for (ax, ay), (bx, by) in zip(loop, loop[1:] + loop[:1]):
+        if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax:
+            hit = not hit
+    return hit
+
+
+def sheet(name, outline, holes, height, material, fine=0.045, thick=0.004):
+    """Paper on the table: an outline with holes, as high at every point as
+    `height(right, up)` says."""
+    points, edges = [], []
+    for loop in (outline, *holes):
+        first, count = len(points), len(loop)
+        points += [Vector(p) for p in loop]
+        edges += [(first + k, first + (k + 1) % count) for k in range(count)]
+    low, high = ([pick(p[k] for p in outline) for k in (0, 1)] for pick in (min, max))
+    counts = [int((high[k] - low[k]) / fine) for k in (0, 1)]
+    grid = (
+        (low[0] + (i + 0.5) * fine, low[1] + (j + 0.5) * fine)
+        for i in range(counts[0])
+        for j in range(counts[1])
+    )
+    points += [Vector(spot) for spot in grid if within(spot, outline)]
+    flat, _, faces, *_ = delaunay_2d_cdt(points, edges, [], 0, 1e-5)
+
+    def is_paper(face):
+        middle = sum((flat[k] for k in face), Vector((0, 0))) / len(face)
+        return within(middle, outline) and not any(within(middle, h) for h in holes)
+
+    thing = mesh(
+        name,
+        [(-p.x, height(p.x, p.y), p.y) for p in flat],
+        [tuple(face) for face in faces if is_paper(face)],
+        material,
+    )
+    thing.modifiers.new("shell", "SOLIDIFY").thickness = thick
+    thing.modifiers.new("rim", "EDGE_SPLIT").split_angle = math.radians(40)
+    return thing
 
 
 def lathe(name, profile, at, towards, material, segments=96):
