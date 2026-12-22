@@ -21,28 +21,28 @@ Not a freelancer portfolio. The page is a living personal space: the work list s
 ## Operating Context
 
 - Visitors arrive mostly from social bios and messenger links, often on a phone, often at night.
-- Live data: now-playing Spotify card served by a Cloudflare worker (`worker/`, proxied at `/api/now-playing`), playlists and GitHub stats refreshed by a GitHub Action into `assets/` (`scripts/playlists.mjs`, `scripts/github-stats.mjs`).
+- Live data: what is playing on Spotify, served by a Cloudflare worker (`worker/`, proxied at `/api/now-playing`), playlists and GitHub stats refreshed by a GitHub Action into `assets/` (`scripts/playlists.mjs`, `scripts/github-stats.mjs`).
 - Static site built with Vite (vanilla JS modules in `js/modules/`, CSS in `css/`), deployed to `zaebal.dev` via CNAME.
 
 ## Capabilities and Constraints
 
 Must keep:
-- Spotify now-playing card and the playlists collection.
+- What is playing on Spotify and the playlists collection.
 - GitHub statistics (overview + contribution map, dark/light SVGs in `assets/`).
 - Selected Works list with real entries (name, year, role Client/Solo/Team, status Active/WIP/OSS/Archived, stack tags, link, and for the main ones a picture in `assets/works/`).
 - Contact links: Telegram, GitHub, email (obfuscated), YouTube, Instagram, Spotify.
 
-Form: the year of contributions is drawn as a block of flats at sunset, a window to a day. The page opens on it, flies in through today's window to the player, opens the seven main works one after another as full-screen photographs of objects, lists six others by name on one quiet screen, and ends on the block at sunrise.
+Form: the page opens on their desk, seen from right above in the last sun of the evening: the record that is on, the playlists as cassettes, the year on GitHub on a sheet of paper, the ways to reach them on a phone. It then opens the seven main works one after another as full-screen photographs of objects, lists six others by name on one quiet screen, shows the year on GitHub, and ends on the same desk in the morning.
 
 ## Brand Commitments
 
 - Name: ForeverInLaw; domain zaebal.dev.
 - Voice: short, dry, a little self-ironic, in English ("…mostly closed source and mostly after dark.").
-- The night-time rhythm and music are real parts of the identity; the colours are not binding (a sunset over the block, a warm near-black after it and amber lamplight now).
+- The night-time rhythm and music are real parts of the identity; the colours are not binding (low evening sun on dark oak, a warm near-black after it and an amber accent now).
 
 ## Evidence on Hand
 
-- Project entries and pictures: `index.html`, `assets/works/`; the main works are modelled and rendered in Blender by `scripts/scenes/`.
+- Project entries and pictures: `index.html`, `assets/works/`; the main works and the desk are modelled and rendered in Blender by `scripts/scenes/`.
 - GitHub activity of the last year: `assets/github.json`.
 - OG image `og.png`, favicon set.
 - No testimonials, client logos, or metrics; do not invent them.
