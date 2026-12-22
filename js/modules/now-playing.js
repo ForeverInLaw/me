@@ -14,10 +14,10 @@ const largeCover = (url) => safeUrl(url).replace('ab67616d00001e02', 'ab67616d00
 /** An answer of the worker as the page tells it; `track` is `null` when there is none. */
 export function readAnswer(data) {
     if (!data?.track) return { state: 'silent', track: null };
-    const { name, artists, album = '', url, albumArt } = data.track;
+    const { name, artists, url, albumArt } = data.track;
     return {
         state: data.isPlaying ? 'playing' : 'stopped',
-        track: { name, artists, album, url: safeUrl(url), cover: largeCover(albumArt) },
+        track: { name, artists, url: safeUrl(url), cover: largeCover(albumArt) },
     };
 }
 
