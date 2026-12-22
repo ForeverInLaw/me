@@ -125,7 +125,7 @@ export function initDeskMusic({ onCover } = {}) {
                 }
             });
             // So that the first cassette pulled out has its cover ready.
-            requestIdleCallback?.(() => lists.forEach(({ image }) => { new Image().src = image; }));
+            (window.requestIdleCallback ?? setTimeout)(() => lists.forEach(({ image }) => { new Image().src = image; }));
         })
         .catch((error) => console.error('Error loading playlists:', error));
 }
