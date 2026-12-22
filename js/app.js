@@ -3,6 +3,7 @@ import { initSheet } from './modules/sheet.js';
 import { initLetters } from './modules/letters.js';
 import { initScenes } from './modules/scenes.js';
 import { initCredits } from './modules/credits.js';
+import { initLinks } from './modules/links.js';
 import { initWays } from './modules/ways.js';
 import { initDawn } from './modules/dawn.js';
 import { initAvatar } from './modules/avatar.js';
@@ -20,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initScenes();
     initCredits();
     initWays();
+    initLinks();
     initAvatar();
     initEmailLinks();
     initGithubActivity().then(() => {

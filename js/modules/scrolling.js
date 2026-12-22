@@ -12,6 +12,18 @@ export function onScroll(look) {
     look();
 }
 
+let sent = false;
+
+/** Says that the next move of the page is a link's or a key's, not the hand's. */
+export const send = () => { sent = true; };
+
+/** Whether the move just made was; asked once a move. */
+export function wasSent() {
+    const was = sent;
+    sent = false;
+    return was;
+}
+
 // Still for this long, the page counts as at rest. The browsers' own scrollend
 // comes for some ways of scrolling and not for others.
 const STILL_MS = 120;
