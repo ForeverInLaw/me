@@ -8,3 +8,4 @@ dist/
 .serena/
 .probe-run.mjs
 .wrangler/
+__pycache__/
