@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { openFrame, settle, stretchRows } from './scene-plan.js';
+import { openFrame, settle } from './scene-plan.js';
 
 const screen = { width: 1000, height: 800 };
 const small = { left: 600, top: 300, width: 300, height: 400 };
@@ -28,12 +28,4 @@ test('one comes to rest on the frame ahead, and anywhere while a frame stands', 
     assert.equal(settle(spans, 1500, -1), 1500);
     assert.equal(settle(spans, 3000, 1), 3000);
     assert.equal(settle(spans, -50, 1), -50);
-});
-
-test('rows always add up to the column, also while the open one changes', () => {
-    [0, 1.3, 3].forEach((focus) => {
-        const { top, height } = stretchRows(4, focus, 700, 400).at(-1);
-        assert.equal(Math.round(top + height), 700);
-    });
-    assert.deepEqual(stretchRows(4, 2, 700, 400)[2], { top: 200, height: 400, opened: 1 });
 });

@@ -1,0 +1,44 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>A deal in ForeverLaw Escrow, in the bot's own words (src/locales/en.js)</title>
+<style>
+	* { margin: 0; box-sizing: border-box; }
+	body { height: 100vh; overflow: hidden; display: flex; flex-direction: column; background: #0e1621; color: #f5f7fa; font: 17px/1.38 "Segoe UI", system-ui, sans-serif; }
+	header { z-index: 1; flex: none; display: flex; align-items: center; gap: 14px; padding: 14px 20px; background: #17212b; }
+	header i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(#ffcf6e, #e08a1e); color: #2a1700; font: 700 19px/1 "Segoe UI"; }
+	header b { display: block; font-size: 18px; line-height: 1.2; }
+	header span { color: #7f91a4; font-size: 15px; }
+	main { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 0 16px 18px; }
+	div { display: grid; grid-template-rows: 0fr; opacity: 0; transform: translateY(18px); transition: .45s cubic-bezier(.2, .8, .2, 1); }
+	div.is-in { grid-template-rows: 1fr; opacity: 1; transform: none; }
+	div > p { min-height: 0; overflow: hidden; }
+	main span { display: block; width: fit-content; max-width: 88%; margin-top: 10px; padding: 10px 14px 11px; border-radius: 14px 14px 14px 4px; background: #182533; white-space: pre-line; }
+	p u { color: #6ab3f3; text-decoration: none; }
+	button { width: 88%; margin-top: 5px; padding: 11px; border: 0; border-radius: 10px; background: #24384c; color: inherit; font: 600 16px "Segoe UI"; transition: .2s; }
+	button.is-down { background: #3d6489; }
+</style>
+<header><i>FL</i><p><b>ForeverLaw Escrow</b><span>bot</span></p></header>
+<main>
+	<div class="is-in"><p><span>Deal created successfully! ✅
+
+Deal ID: 48
+Amount: $120
+Description: Logo for a bakery
+
+Share this link with the other party:
+<u>t.me/…?start=deal_48</u></span></p></div>
+	<div><p><span>Buyer 700412 accepted deal #48. Please wait for payment.</span></p></div>
+	<div><p><span>Payment received for deal 48!
+You can now proceed with the delivery.</span><button>✅ Mark as Delivered</button></p></div>
+	<div><p><span>You've marked the order as delivered. Waiting for the buyer to confirm receipt.</span></p></div>
+	<div><p><span>$120 from deal 48 has been transferred to your balance!</span></p></div>
+</main>
+<script>
+	const [, ...next] = document.querySelectorAll('div');
+	const button = document.querySelector('button');
+	window.play = () => {
+		[1200, 2700, 5000, 6700].forEach((at, i) => setTimeout(() => next[i].classList.add('is-in'), at));
+		setTimeout(() => button.classList.add('is-down'), 4500);
+		setTimeout(() => button.classList.remove('is-down'), 4800);
+	};
+</script>
