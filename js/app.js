@@ -1,5 +1,6 @@
 import { initDeskMusic } from './modules/desk-music.js';
 import { initSheet } from './modules/sheet.js';
+import { initLetters } from './modules/letters.js';
 import { initScenes } from './modules/scenes.js';
 import { initCredits } from './modules/credits.js';
 import { initWays } from './modules/ways.js';
@@ -15,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const lastCover = document.querySelector('.dawn .sleeve img');
     initDeskMusic({ onCover: (src) => { lastCover.src = src; } });
     initSheet().catch((error) => console.error('Nothing on the sheet:', error));
+    initLetters();
     initScenes();
     initCredits();
     initWays();

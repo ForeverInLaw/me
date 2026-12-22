@@ -32,7 +32,7 @@ Must keep:
 - Selected Works list with real entries (name, year, role Client/Solo/Team, status Active/WIP/OSS/Archived, stack tags, link, and for the main ones a picture in `assets/works/`).
 - Contact links: Telegram, GitHub, email (obfuscated), YouTube, Instagram, Spotify.
 
-Form: the page opens on their desk, seen from right above in the last sun of the evening: the record that is on, the playlists as cassettes, the year on GitHub on a printout, the ways to reach them on a phone. In the same sun stands a shelf with a thing of each of the seven main works, its name on a tag; they then open one after another as full-screen photographs of objects. The page lists six others by name on one quiet screen, shows the year on GitHub, and ends on the same desk in the morning.
+Form: the page opens on their desk, seen from right above in the last sun of the evening: the record that is on, the playlists as cassettes, the year on GitHub on a printout, the ways to reach them on a phone. In the same sun the heading of the works stands on a shelf in thick letters, thirteen of them for the thirteen projects: each letter leads to one, has its name on a tag, and some are its thing instead. The seven main works then open one after another as full-screen photographs of objects. The page lists the six others by name on one quiet screen, shows the year on GitHub, and ends on the same desk in the morning.
 
 ## Brand Commitments
 

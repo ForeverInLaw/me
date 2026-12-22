@@ -66,6 +66,16 @@ ol {
     border-radius: var(--radius-xs);
 }
 
+/* Said, but not shown: a picture shows it. */
+.unseen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
 .skip-link {
     position: fixed;
     top: -100px;
