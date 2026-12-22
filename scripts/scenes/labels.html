@@ -1,0 +1,65 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>What is printed on the things in the scenes</title>
+<style>
+	@font-face { font-family: Archivo; src: url(../../fonts/archivo-latin-wdth.woff2); font-weight: 100 900; font-stretch: 62% 125%; }
+	* { margin: 0; box-sizing: border-box; }
+	body { width: max-content; font-family: Archivo; color: #17130c; }
+	section { overflow: hidden; }
+
+	#reed-disc { width: 1400px; height: 1400px; display: grid; place-items: center; background: #f3d94e; text-align: center; font-size: 270px; font-weight: 800; font-stretch: 75%; line-height: .92; letter-spacing: -.02em; }
+	#reed-tickets { width: 1000px; background: #f6f3ea; }
+	#reed-tickets div { height: 1400px; padding: 100px 80px 80px; display: flex; flex-direction: column; }
+	#reed-tickets div + div { border-top: 7px dashed #a39b88; }
+	#reed-tickets header { display: flex; justify-content: space-between; padding-bottom: 26px; border-bottom: 9px solid; font-size: 96px; }
+	#reed-tickets strong { margin: auto 0; text-align: center; font-size: 660px; font-weight: 800; font-stretch: 72%; line-height: 1; letter-spacing: -.02em; }
+	#reed-tickets footer { text-align: center; font-size: 100px; font-weight: 600; }
+
+	/* 500 to a unit */
+	.node { display: flex; flex-direction: column; color: #e9e7e2; font-size: 52px; line-height: 1.2; }
+	.node header { display: flex; justify-content: space-between; align-items: center; height: 170px; padding: 0 60px 0 175px; border-bottom: 4px solid #4a4a4c; font-size: 50px; color: #a5a39e; }
+	.node b { font-stretch: 88%; font-weight: 650; }
+	.node p { padding: 38px 60px 0; }
+	.node ul { list-style: none; padding: 0 150px 0 0; margin-top: auto; text-align: right; }
+	.node li { height: 125px; line-height: 125px; font-weight: 600; }
+	#customerai-hello { width: 875px; height: 490px; padding-bottom: 27px; }
+	#customerai-topic { width: 1000px; height: 810px; padding-bottom: 27px; }
+	#customerai-topic p { margin: 40px 60px 0; padding: 32px 36px; border: 4px solid #56565a; border-radius: 26px; font-size: 62px; font-weight: 600; }
+	#customerai-tool, #customerai-person { width: 875px; height: 490px; padding-bottom: 27px; }
+
+	/* 1000 to a unit */
+	.drive { padding: 46px 52px; display: flex; flex-direction: column; justify-content: space-between; background: #f1efe8; }
+	.drive small { font-size: 60px; font-weight: 600; }
+	.drive strong { font-size: 290px; font-weight: 800; font-stretch: 74%; line-height: .9; letter-spacing: -.02em; }
+	.drive footer { display: flex; justify-content: space-between; font-size: 56px; }
+	.drive i { display: block; height: 26px; background: #c9c6bc; }
+	.drive i::before { content: ""; display: block; width: max(8px, var(--used)); height: 100%; background: #1477c9; }
+	#g3-one, #g3-two { width: 1088px; height: 734px; }
+	#g3-two { background: #ead9a6; }
+	#g3-three, #g3-four { width: 820px; height: 532px; padding: 34px 40px; }
+	#g3-three strong, #g3-four strong { font-size: 170px; }
+	#g3-three small, #g3-four small, #g3-three footer, #g3-four footer { font-size: 42px; }
+	#g3-four { background: #1477c9; color: #fff; }
+	#g3-four i { background: #0d5690; }
+	#g3-four i::before { background: #fff; }
+	#g3-strip { width: 1820px; height: 270px; padding: 0 60px; display: flex; align-items: center; gap: 70px; background: #000; color: #1d9bf0; }
+	#g3-strip b { font-size: 150px; font-weight: 800; font-stretch: 80%; }
+	#g3-strip div { flex: 0 1 940px; display: grid; gap: 20px; }
+	#g3-strip i { height: 24px; background: #0b2436; }
+	#g3-strip i::before { content: ""; display: block; width: max(24px, var(--used)); height: 100%; background: #1d9bf0; }
+	#g3-strip span { font-size: 80px; font-weight: 600; }
+</style>
+<section id="customerai-hello" class="node"><header><b style="color:#2fc79a">SEND MESSAGE</b>hello</header><p>Hi! It’s a demo flow…</p><ul><li>Next</li></ul></section>
+<section id="customerai-topic" class="node"><header><b style="color:#4d9fe8">ASK FOR A CHOICE</b>topic</header><p>How can we help you?</p><ul><li>Order status</li><li>Other question</li><li>No reply</li></ul></section>
+<section id="customerai-tool" class="node"><header><b style="color:#e6a23c">CALL TOOL</b>order</header><p>Order status</p><ul><li>Next</li></ul></section>
+<section id="customerai-person" class="node"><header><b style="color:#ff7a45">OPERATOR</b>inbox</header><p>Hand over the chat</p><ul><li>Claimed</li></ul></section>
+<section id="g3-one" class="drive"><small>Google account 1</small><strong>5.0 TB</strong><i style="--used:0%"></i><footer><span>4.5 GB used</span><span>Weight 1</span></footer></section>
+<section id="g3-two" class="drive"><small>Google account 2</small><strong>15 GB</strong><i style="--used:2%"></i><footer><span>310 MB used</span><span>Weight 1</span></footer></section>
+<section id="g3-three" class="drive"><small>Google account 3</small><strong>15 GB</strong><i style="--used:3%"></i><footer><span>420 MB used</span><span>Weight 1</span></footer></section>
+<section id="g3-four" class="drive"><small>Google account 4</small><strong>15 GB</strong><i style="--used:28%"></i><footer><span>4.2 GB used</span><span>Weight 1</span></footer></section>
+<section id="g3-strip"><b>G3</b><div><i style="--used:0%"></i><i style="--used:2%"></i><i style="--used:3%"></i><i style="--used:28%"></i></div><span>S3 :9000</span></section>
+<section id="reed-disc"><p>Take<br>a number</p></section>
+<section id="reed-tickets">
+	<div><header><b>Reed</b>Support</header><strong>048</strong><footer>Payment / keys</footer></div>
+	<div><header><b>Reed</b>Support</header><strong>047</strong><footer>Technical problem</footer></div>
+</section>

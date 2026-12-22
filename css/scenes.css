@@ -47,8 +47,11 @@
     mask-composite: intersect;
 }
 
-/* The object once more, cut out, in front of the name. */
+/* The object once more, cut out, in front of the name, and solid from its edge
+   on: only what trails off to the left of it runs out with the wall. */
 .scene__object {
+    --to: min(var(--object-left, 26%), max(26%, 48vw - var(--photo-left, 0px)));
+    --out: linear-gradient(90deg, transparent min(var(--from), var(--to)), #000 var(--to)), linear-gradient(transparent, #000 var(--photo-top, 0%));
     mask-image: var(--out), var(--cut);
     mask-size: 100% 100%;
 }
@@ -99,15 +102,19 @@
     --cut: url(../assets/works/redstone-mask.webp);
 }
 
+/* The holes of the board stay clear of its words. */
 #customerai {
-    --ground: #4a3d35;
-    --ink: #fff3e4;
-    --word: #f3d9b8;
+    --clear: 35vw;
+    --ground: #c3bbb0;
+    --ink: #1f1b17;
+    --word: #d9480f;
     --cut: url(../assets/works/customerai-mask.webp);
 }
 
+/* So does its cable. */
 #g3 {
-    --ground: #182530;
+    --clear: 27vw;
+    --ground: #1b3140;
     --ink: #eef6fb;
     --word: #cfe4ee;
     --cut: url(../assets/works/g3-mask.webp);
@@ -137,7 +144,7 @@
 }
 
 #reed {
-    --ground: #3f2e0b;
+    --ground: #2c1a02;
     --ink: #fff4d6;
     --word: #ffd75e;
     --cut: url(../assets/works/reed-mask.webp);
