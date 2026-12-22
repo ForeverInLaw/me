@@ -16,9 +16,9 @@ const SETS = {
     redstone: { ratio: 1.5, box: [0.5, 0.2, 0.932, 0.909], reach: 1, hang: 0.09 },
     customerai: { ratio: 1.5, box: [0.382, 0.101, 0.933, 0.914], reach: 0.25, hang: 0.235 },
     g3: { ratio: 1.5, box: [0.395, 0.221, 0.97, 0.94], reach: 0.12, hang: 0.1 },
-    mosh: { ratio: 1.5, box: [0.477, 0.261, 0.933, 0.885], reach: 0.17, hang: 0.1 },
+    mosh: { ratio: 1.5, box: [0.363, 0.101, 0.979, 0.921], reach: 0.4, hang: 0.1 },
     trellis: { ratio: 1.5, box: [0.502, 0.212, 0.955, 0.883], reach: 0.1, hang: 0.12 },
-    balansear: { ratio: 1.5, box: [0.436, 0.331, 0.955, 0.883], reach: 1, hang: 0.12 },
+    balansear: { ratio: 1.5, box: [0.352, 0.069, 0.97, 0.86], reach: 0.5, hang: 0.07 },
     reed: { ratio: 1.5, box: [0.496, 0.111, 0.866, 0.968], reach: 0.14, hang: 0.1 },
 };
 // The tallest a name gets, in screens, and on an upright one.

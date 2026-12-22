@@ -13,7 +13,7 @@ import sys
 import kit
 import scans
 
-SCENES = ("customerai", "g3", "reed")
+SCENES = ("customerai", "g3", "mosh", "balansear", "reed")
 
 
 def main(out, width, samples, *names):

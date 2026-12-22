@@ -16,8 +16,8 @@ SURFACES = (
     "SurfaceImperfections013",
     "SurfaceImperfections015",
 )
-WALLS = ("painted_concrete_02",)
-WALL = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/{0}/{0}_{1}_4k.jpg"
+PLANES = {"painted_concrete_02": ("rough", "disp"), "oak_veneer_01": ("diff", "rough", "disp")}
+PLANE = "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/{0}/{0}_{1}_4k.jpg"
 STUDIO = "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_09_2k.hdr"
 
 
@@ -36,12 +36,12 @@ def gather():
         for entry in archive.namelist():
             if entry.endswith(".jpg") and "/" not in entry:
                 (scans / name / entry).write_bytes(archive.read(entry))
-    for name in WALLS:
-        for kind in ("rough", "disp"):
+    for name, kinds in PLANES.items():
+        for kind in kinds:
             picture = scans / name / f"{kind}.jpg"
             if not picture.exists():
                 picture.parent.mkdir(exist_ok=True)
-                picture.write_bytes(fetch(WALL.format(name, kind)))
+                picture.write_bytes(fetch(PLANE.format(name, kind)))
     studio = scans / "studio_small_09.hdr"
     if not studio.exists():
         studio.write_bytes(fetch(STUDIO))
