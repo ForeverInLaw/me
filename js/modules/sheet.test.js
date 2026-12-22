@@ -1,13 +1,12 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { ago, subjectOf } from './sheet.js';
+import { monthsOf, subjectOf } from './sheet.js';
 
-const now = Date.parse('2026-12-22T05:00:00Z');
-
-test('the time of a commit is told in the largest whole unit', () => {
-    assert.equal(ago('2026-12-22T04:30:00Z', now), 'just now');
-    assert.equal(ago('2026-12-21T21:00:00Z', now), '8 h ago');
-    assert.equal(ago('2026-12-19T04:00:00Z', now), '3 d ago');
+test('days add up to their months, the latest first', () => {
+    assert.deepEqual(monthsOf({ start: '2026-01-30', counts: [1, 2, 4, 8] }), [
+        { month: '2026-02', count: 12 },
+        { month: '2026-01', count: 3 },
+    ]);
 });
 
 test('a merge reads as the branch it brought in', () => {

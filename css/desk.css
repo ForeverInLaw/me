@@ -260,45 +260,29 @@
     text-overflow: ellipsis;
 }
 
-/* ── the sheet and the phone ── */
+/* ── the printout and the phone ── */
 
 .desk .sheet {
-    padding: 1.54cqw 1.54cqw 0;
-    background: #fffdf8;
-    font-size: 1cqw;
-    line-height: 1.3;
+    --paper: 27.1cqw;
+    --dots: 0.87cqw;
+}
+
+/* The paper ends after a whole letter, whatever is still to come. */
+.sheet :is(p, li) {
+    overflow: hidden;
+    width: calc(36ch - 0.06em);
 }
 
 .sheet__total {
     display: block;
-    font-size: 4.4cqw;
-    font-stretch: 62%;
-    font-weight: 800;
-    line-height: 0.9;
-    letter-spacing: -0.02em;
+    font-size: 2.9em;
+    font-weight: inherit;
+    line-height: calc(2 * var(--line));
 }
 
-.sheet__rest {
-    max-width: 16em;
-    margin-top: 0.5em;
-}
-
+.sheet__rest,
 .sheet__commits {
-    display: grid;
-    gap: 0.54em;
-    max-width: 15.4em;
-    margin-top: 1.3em;
-}
-
-.sheet__commits li {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.sheet__commits span {
-    display: block;
-    color: #7a3a1a;
+    margin-bottom: var(--line);
 }
 
 /* The dark glass of the photograph keeps its reflections over the picture. */
@@ -444,15 +428,22 @@
     }
 
     .desk .sheet {
-        padding: 3.8cqw 4cqw 0;
-        font-size: 3.3cqw;
+        --paper: 65.2cqw;
+        --dots: 3cqw;
+        --line: calc(var(--paper) / 17);
     }
 
-    .sheet__total {
-        font-size: 14cqw;
+    .sheet :is(p, li) {
+        width: calc(24ch - 0.06em);
     }
 
-    .sheet__commits li:nth-child(n + 3) {
+    .sheet .sheet__rest {
+        white-space: normal;
+    }
+
+    /* The rest is under the stone and the headphones. */
+    .sheet__commits li:nth-child(n + 3),
+    .sheet__months li:nth-child(n + 4) {
         display: none;
     }
 

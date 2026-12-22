@@ -28,24 +28,35 @@
 
 /* The ways to go on, where the commits were. */
 .dawn__ways {
-    display: grid;
-    align-content: start;
-    gap: 0.5em;
-    padding: 1.9cqw 1.8cqw 0;
-    font-size: 1.2cqw;
-    line-height: 1.2;
+    --paper: 27.1cqw;
+    --dots: 1.05cqw;
+}
+
+.dawn__ways::after {
+    content: "$ cat contacts" / "";
+    position: absolute;
+    top: var(--line);
+}
+
+.dawn__ways li:first-child {
+    margin-top: calc(2 * var(--line));
+}
+
+/* A name in two lines, what it is there in the third, and one to spare. */
+.dawn__ways li {
+    margin-bottom: var(--line);
 }
 
 .dawn__ways b {
     display: block;
-    font-size: 1.75em;
-    font-stretch: 62%;
-    font-weight: 800;
-    line-height: 1;
+    font-size: 2em;
+    font-weight: inherit;
+    line-height: calc(2 * var(--line));
 }
 
 .dawn__ways a {
     display: block;
+    width: max-content;
     text-decoration: underline 1.5px transparent;
     text-underline-offset: 0.2em;
     transition: text-decoration-color 200ms var(--ease-smooth-out);
@@ -82,7 +93,7 @@
     }
 
     .dawn__ways {
-        padding: 6cqw 6cqw 0;
-        font-size: 4.2cqw;
+        --paper: 75.6cqw;
+        --dots: 3.5cqw;
     }
 }
