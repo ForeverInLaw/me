@@ -357,6 +357,8 @@
     left: 3.4%;
     top: 65.6%;
     display: grid;
+    /* No wider for a long title. */
+    grid-template-columns: minmax(0, 1fr);
     gap: 2cqw;
     width: 25.6%;
     color: var(--fg);
@@ -364,23 +366,27 @@
     pointer-events: none;
 }
 
-/* Room for the longest description, so that nothing under it moves. */
+/* Room for the longest description, or for a title of two lines and the artists,
+   so that nothing under it moves. */
 .playing {
-    min-height: calc(3.3cqw + 3 * 1.35 * max(13px, 1.12cqw));
-    font-size: max(13px, 1.12cqw);
+    --size: max(13px, 1.12cqw);
+    min-height: max(3.3cqw + 3 * 1.35 * var(--size), 6.7cqw + 1.35 * var(--size));
+    font-size: var(--size);
     line-height: 1.35;
 }
 
 .playing strong {
-    display: block;
+    /* Two lines, for a track: it has only the artists under it. */
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
     overflow: hidden;
     padding-bottom: 0.12em;
     font-size: 3.3cqw;
     font-stretch: 62%;
     font-weight: 800;
     line-height: 0.95;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    white-space: normal;
 }
 
 .playing span span,

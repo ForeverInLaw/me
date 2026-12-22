@@ -339,8 +339,7 @@
 
 /* Side by side only when the section is wide enough for ~13px cells next
    to the list; otherwise the year takes the full width and the pushes drop
-   under it. Measured on the section, not the viewport, because the pinned
-   page is not the only thing that sets it. */
+   under it. Measured on the section, which is what sets it. */
 @container (max-width: 1100px) {
     /* The records and the dial keep their two columns underneath. */
     .grind__body {

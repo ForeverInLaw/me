@@ -16,7 +16,7 @@ import { prefersReducedMotion } from './modules/viewport.js';
 document.addEventListener('DOMContentLoaded', () => {
     const lastCover = document.querySelector('.dawn .sleeve img');
     initDeskMusic({ onCover: (src) => { lastCover.src = src; } });
-    initSheet().catch((error) => console.error('Nothing on the sheet:', error));
+    initSheet();
     initLetters();
     initScenes();
     initCredits();
