@@ -9,7 +9,7 @@
 // still, or not there, and the player is simply the next thing on the page.
 
 import { BLOCK_CONTEXT, createBlock } from './block.js';
-import { GEOMETRY } from './block-shader.js';
+import { TODAY } from './block-measures.js';
 import { standBefore, windowUnder } from './camera.js';
 import { calendarDays, describeDay } from './day-label.js';
 import { loadGithub } from './github-data.js';
@@ -71,7 +71,7 @@ async function loadCover(src) {
 export function initHero() {
     const section = document.querySelector('.night');
     const canvas = section?.querySelector('.night__block');
-    if (!canvas?.getContext('webgl2', BLOCK_CONTEXT)) return { hangCover() {} };
+    if (!canvas?.getContext('webgl2', BLOCK_CONTEXT)) return { hangCover() {}, opened: Promise.resolve(null) };
     const built = createBlock(canvas);
     let block = null;
 
@@ -96,8 +96,8 @@ export function initHero() {
         start = openingView(year.today, size.width / size.height);
         const art = section.querySelector('.np-card__art')?.getBoundingClientRect();
         if (!flies || !art) return;
-        const { poster, wallZ } = GEOMETRY;
-        const at = { x: year.today.week + poster.x, y: year.today.floor + poster.y, z: wallZ, size: poster.size };
+        const { poster: [across, up], lo: [, , wall], size: side } = TODAY;
+        const at = { x: year.today.week + across, y: year.today.floor + up, z: wall, size: side };
         end = standBefore(at, { left: art.left - box.left, top: art.top - box.top, width: art.width, height: art.height }, size);
     };
 
@@ -134,6 +134,7 @@ export function initHero() {
         stage.style.setProperty('--arrive', smooth(0.94, 1, state.t).toFixed(3));
         stage.classList.toggle('is-away', state.t > 0.12);
         stage.classList.toggle('is-inside', state.t > 0.97);
+        if (state.t > 0.12) letGo();
     };
 
     /** The window under the pointer lights up and says which day it is. */
@@ -183,11 +184,11 @@ export function initHero() {
         });
     };
 
-    const open = ({ calendar }) => {
+    const open = async ({ calendar }) => {
         const dayAt = calendarDays(calendar.start);
         const weekday = dayAt(0).getUTCDay();
         const texture = yearTexture(calendar.counts, weekday);
-        block.setYear(texture);
+        await block.setYear(texture);
         // The last window is on once this many weeks are: they straggle a little.
         const everyone = texture.weeks + 9;
         year = { today: texture.today, counts: calendar.counts, weekday, dayAt, everyone };
@@ -220,19 +221,23 @@ export function initHero() {
         stage.addEventListener('pointerleave', letGo);
     };
 
-    Promise.all([loadGithub(), built])
-        .then(([data, drawn]) => {
+    const opened = Promise.all([loadGithub(), built])
+        .then(async ([data, drawn]) => {
             block = drawn;
-            if (block) open(data);
+            if (block) await open(data);
             else section.classList.remove('is-flying');
+            return block && { block, today: year.today };
         })
         .catch((error) => {
             section.classList.remove('is-flying');
             console.error('The block could not be built:', error);
+            return null;
         });
 
     let hanging = '';
     return {
+        /** Resolves to the `block` and its `today` once it stands, or to `null` if it cannot. */
+        opened,
         /** Puts the cover at `src` on the wall of today's room. */
         async hangCover(src) {
             if (src === hanging) return;

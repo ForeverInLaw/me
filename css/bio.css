@@ -347,7 +347,7 @@
     flex: none;
     width: var(--poster);
     height: var(--poster);
-    /* A poster on the wall of the room (block-shader.js draws the same one
+    /* A poster on the wall of the room (block-materials.js draws the same one
        behind it), so it has the corners of paper. */
     overflow: hidden;
 }

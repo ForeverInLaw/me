@@ -1,5 +1,5 @@
 // The camera in front of the block, and the same sums run backwards: which
-// window a point of the screen is on. Units are the shader's (block-shader.js):
+// window a point of the screen is on. Units are the block's (block-measures.js):
 // the facade is the plane z = 0, a window to a unit.
 
 export const focalOf = (fov) => 1 / Math.tan((fov * Math.PI) / 360);

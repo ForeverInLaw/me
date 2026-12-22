@@ -26,5 +26,5 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     initPlaylists();
     initLocalTime().catch((error) => console.error('No clock:', error));
-    initDawn().catch((error) => console.error('No morning today:', error));
+    initDawn(hero.opened).catch((error) => console.error('No morning today:', error));
 });

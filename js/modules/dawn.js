@@ -1,12 +1,9 @@
 /* global gsap, ScrollTrigger -- loaded as a classic script before the modules (index.html). */
 // The end of the page is the end of the night: the same block seen square on
-// from across the yard, its lights going out as the sky comes up.
+// from across the yard, its lights going out as the sky comes up. It is drawn
+// by the opening scene's own block and copied here: they are never both in view.
 
-import { createBlock } from './block.js';
-import { loadGithub } from './github-data.js';
-import { calendarDays } from './day-label.js';
 import { prefersReducedMotion } from './viewport.js';
-import { yearTexture } from './year-texture.js';
 
 const FOV = 30;
 // How many windows a screen this wide shows; a phone gets the latest weeks.
@@ -29,33 +26,25 @@ function yardView(today, aspect) {
     };
 }
 
-/** Resolves once `element` is within two screens of being seen. */
-const nearing = (element) => new Promise((resolve) => {
-    new IntersectionObserver(([entry], observer) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        resolve();
-    }, { rootMargin: '200% 0px' }).observe(element);
-});
-
-export async function initDawn() {
+/** `opened` is the opening scene's promise of its block (hero.js). */
+export async function initDawn(opened) {
     const section = document.querySelector('.dawn');
     const canvas = section?.querySelector('.dawn__block');
     if (!canvas) return;
-    // A second block is a second shader to build: not while the first is busy.
-    await nearing(section);
-    const block = await createBlock(canvas);
-    if (!block) return;
-
-    const { calendar } = await loadGithub();
-    const year = yearTexture(calendar.counts, calendarDays(calendar.start)(0).getUTCDay());
-    block.setYear(year);
+    const stands = await opened;
+    if (!stands) return;
+    const { block, today } = stands;
 
     const state = { dawn: prefersReducedMotion() ? 1 : 0 };
+    let near = false;
     const draw = () => {
         section.style.setProperty('--dawn', state.dawn.toFixed(3));
-        block.draw({ ...yardView(year.today, canvas.clientWidth / canvas.clientHeight), lit: 99, dawn: state.dawn });
+        if (near) block.draw({ ...yardView(today, canvas.clientWidth / canvas.clientHeight), lit: 99, dawn: state.dawn }, canvas);
     };
+    new IntersectionObserver(([entry]) => {
+        near = entry.isIntersecting;
+        if (near) draw();
+    }, { rootMargin: '30% 0px' }).observe(section);
     new ResizeObserver(draw).observe(canvas);
     if (state.dawn) return;
 
