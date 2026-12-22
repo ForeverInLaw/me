@@ -8,18 +8,19 @@ a phone held upright.
 """
 
 import math
+import random
 
 import bpy  # isort: skip -- brings the other one with it
 from files import printed, surface
 from materials import Material, metal, plastic
 from mathutils import Matrix, Vector
 from redstone import shards
-from shapes import box, lathe, mesh, prism, rounded, sweep, tube
+from shapes import box, lathe, mesh, prism, rounded, sheet, sweep, tube
 from shoot import lamp, room
 
 # What stands on the table for good, and what lies over the cards' prints.
 TABLE = ("table", "shade")
-CARDS = ("card",)
+CARDS = ("card", "printout")
 
 # The page's name for a place -> its middle, width and height in units, its turn.
 places = {}
@@ -75,6 +76,55 @@ def card(name, wide, high, x, z, turn, out=0.0, thick=0.02):
     low, top = (-wide / 2, 0, -high / 2), (wide / 2, thick, high / 2)
     put(lambda: box("card", low, top, white, edge, 2), x, z, turn, out)
     note(name, wide, high, x, z, turn, out + thick)
+
+
+def rise(start, end, value):
+    """From 0 at `start` to 1 at `end`, gently."""
+    share = min(1, max(0, (value - start) / (end - start)))
+    return share * share * (3 - 2 * share)
+
+
+def printout(x, z, turn, scale=1.0):
+    """What a line printer has printed: a stack of paper folded over and over,
+    with the holes it is pulled by, its top edge curling up where it was torn."""
+    wide, high = 2.2, 2.62
+    stock = Material("stock", IOR=1.45)
+    fibre = stock.span(stock.noise(26, 6), 0, 1, 0.35, 0.65)
+    stock.color(stock.blend(fibre, (0.78, 0.79, 0.76), (0.84, 0.85, 0.82)))
+    stock.rough(stock.span(stock.noise(6), 0.5, 0.65))
+    stock.bump(stock.noise(60, 4), 0.0011)
+
+    outline = [(-wide / 2, -high / 2), (wide / 2, -high / 2)]
+    outline += [(wide / 2, high / 2), (-wide / 2, high / 2)]
+    holes = [
+        rounded(0.048, 0.048, 0.024, (side * (wide / 2 - 0.062), up), steps=3)
+        for side in (-1, 1)
+        for up in (0.065 - high / 2 + k * 0.1245 for k in range(21))
+    ]
+    dice = random.Random(3)
+
+    def top(right, up):
+        curl = 0.2 * rise(0.75, 1.5, up) ** 1.4
+        corner = 0.12 * rise(1.9, 2.6, -right - up * 0.9)
+        return 0.066 + curl + corner + 0.006 * math.sin(3 * right + 2 * up)
+
+    def stack():
+        for k in range(5):
+            # Puffed up along the folds.
+            page = sheet(
+                "printout",
+                outline,
+                holes,
+                lambda _, up, k=k: 0.004 + k * 0.011 + 0.03 * rise(1.05, 1.31, abs(up)),
+                stock,
+                fine=0.12,
+            )
+            page.location = at(dice.uniform(-0.007, 0.01), dice.uniform(-0.01, 0.007))
+            page.rotation_euler.y = math.radians(dice.uniform(-0.25, 0.25))
+        sheet("printout", outline, holes, top, stock)
+
+    put(stack, x, z, turn, scale=scale)
+    note("sheet", wide * scale, high * scale, x, z, turn, 0.08 * scale)
 
 
 def table():
@@ -285,8 +335,8 @@ def evening_wide():
     tapes(-3.42, 0.56)
     music(-1.1, -0.02, -4)
     card("angel", 1.5, 1.5, 0.86, 0.42, 7)
-    card("sheet", 1.95, 2.55, 2.26, 0.36, -4, 0.02, 0.012)
-    put(stone, 2.43, -0.63, -8, 0.03)
+    printout(2.2, 0.32, -4)
+    put(stone, 2.62, -0.62, -8, 0.05)
     put(headphones, 3.88, 0.62, -9, scale=0.8)
     put(keyboard, 1.15, -1.85, 3)
     calling(3.85, -1.72, -9)
@@ -298,7 +348,7 @@ def evening_tall():
     card("angel", 1.4, 1.4, 1.0, 2.98, 7)
     music(-0.76, 2.76, -4)
     tapes(-0.2, 1.62, 1.3)
-    card("sheet", 1.86, 2.5, -0.72, -3.85, 3, 0.02, 0.012)
+    printout(-0.72, -3.82, 3, 0.88)
     put(stone, -0.3, -4.92, -8, 0.03, 0.85)
     put(headphones, -0.7, -5.68, 12, scale=0.82)
     calling(0.93, -4.35, -6, 1.25)
@@ -314,8 +364,8 @@ def evening_tall():
 def morning_wide():
     card("sleeve", 1.55, 1.55, -3.4, -0.12, 5, 0, 0.05)
     card("angel", 1.5, 1.5, -1.3, 0.2, -6)
-    card("sheet", 1.95, 2.55, 1.0, 0.18, 3, 0.02, 0.012)
-    put(stone, 0.72, -0.86, 20, 0.03)
+    printout(1.0, 0.22, 3)
+    put(stone, 1.62, -0.72, 20, 0.05)
     put(headphones, 3.3, 0.35, -14, scale=0.8)
     put(keyboard, 0.6, -2.05, -1.5)
     calling(3.85, -1.72, -9)
@@ -329,8 +379,8 @@ def morning_wide():
 
 
 def morning_tall():
-    card("sheet", 2.25, 2.6, -0.4, -0.5, 3, 0.02, 0.012)
-    put(stone, 0.2, -1.55, 20, 0.03)
+    printout(-0.45, -0.5, 3, 1.02)
+    put(stone, 0.3, -1.5, 20, 0.05)
     put(lambda: mug(False), 1.22, 0.42, 200)
     put(headphones, 0.86, -2.6, -14, scale=0.8)
     card("sleeve", 1.35, 1.35, -0.96, -2.62, 6, 0, 0.05)
