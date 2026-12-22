@@ -1,0 +1,134 @@
+/* The other works: windows of the block at eye level, a wide one beside a
+   narrow one, each with the project running in it. A window is dark until the
+   page reaches it (windows.js). Without the script, or with motion reduced,
+   all of them are lit and show a still. */
+
+.windows {
+    display: grid;
+    gap: 12vh var(--gutter);
+    padding: 16vh var(--edge) 18vh;
+    --gutter: clamp(16px, 2.2vw, 40px);
+}
+
+.window {
+    scroll-margin-top: 12vh;
+}
+
+.window__link {
+    display: grid;
+    align-content: start;
+    gap: 20px;
+}
+
+.window__pane {
+    position: relative;
+    aspect-ratio: 8 / 5;
+    overflow: clip;
+    background: var(--panel);
+}
+
+.window__pane > * {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+.window__pane video {
+    opacity: 0;
+    transition: opacity var(--duration-very-slow) linear;
+}
+
+.window__pane video.is-running {
+    opacity: 1;
+}
+
+.window h3 {
+    font-size: clamp(44px, 4vw, 78px);
+    white-space: nowrap;
+    transition: font-stretch var(--duration-slow) var(--ease-smooth-out);
+}
+
+.window__about {
+    max-width: 52ch;
+    margin-top: 16px;
+}
+
+.window .work__meta {
+    color: color-mix(in srgb, var(--muted) 60%, var(--fg));
+}
+
+.status {
+    font-weight: 600;
+}
+
+.window .status--active { color: var(--status-active); }
+.window .status--wip { color: var(--status-wip); }
+.window .status--oss { color: var(--status-oss); }
+.window .status--archived { color: var(--status-archived); }
+
+@media (hover: hover) {
+    .window__link:hover h3 {
+        font-stretch: 84%;
+    }
+}
+
+@media (min-width: 768px) {
+    .windows {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .window {
+        display: grid;
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+    }
+
+    .window--wide {
+        grid-column: span 2;
+    }
+
+    .window__link {
+        grid-row: span 2;
+        grid-template-rows: subgrid;
+        row-gap: 24px;
+    }
+
+    /* As tall as the wide one next to it. */
+    .window:not(.window--wide) .window__pane {
+        aspect-ratio: auto;
+    }
+
+}
+
+@media (max-width: 767px) {
+    .window:not(.window--wide) .window__pane {
+        aspect-ratio: 1;
+    }
+}
+
+/* ── dark, and coming on ── */
+
+.windows.is-live .window__pane::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    opacity: 0.86;
+}
+
+.windows.is-live .window.is-lit .window__pane::after {
+    animation: window-on 700ms linear both;
+}
+
+/* A tube catches once before it stays on. */
+@keyframes window-on {
+    0% { opacity: 0.86; }
+    14% { opacity: 0.25; }
+    26% { opacity: 0.74; }
+    46% { opacity: 0.7; }
+    100% { opacity: 0; }
+}

@@ -40,19 +40,3 @@ export function settle(spans, y, direction) {
     if (!behind || !ahead || y <= behind.to) return y;
     return direction < 0 ? behind.to : ahead.from;
 }
-
-/**
- * Rows of a column `height` tall, of which the one at `focus` (between two of
- * them while it moves on) takes `open` of it. Gives each its `top`, `height`
- * and how far it is `opened`.
- */
-export function stretchRows(count, focus, height, open) {
-    const thin = (height - open) / (count - 1);
-    let top = 0;
-    return Array.from({ length: count }, (_, i) => {
-        const near = clamp(1 - Math.abs(i - focus));
-        const row = { top, height: mix(thin, open, near), opened: near };
-        top += row.height;
-        return row;
-    });
-}
