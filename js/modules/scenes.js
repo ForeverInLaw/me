@@ -7,7 +7,7 @@ import { prefersReducedMotion } from './viewport.js';
 import { initRests } from './rests.js';
 import { carry, openFrame } from './scene-plan.js';
 import { clamp } from './scrolling.js';
-import { isUpright, typeReady, widthPerPixel } from './type-fit.js';
+import { typeReady, widthPerPixel } from './type-fit.js';
 
 // The pictures: their proportions, the box of the object in them (left, top,
 // right, bottom), and for a wide screen how far into the object's width the
@@ -38,6 +38,9 @@ const ZOOM = 0.16;
 // Open and shut apart, so that a trembling hand does not replay the name.
 const OPEN_AT = 0.985;
 const SHUT_AT = 0.5;
+
+/** A screen too narrow for things to stand side by side. */
+const isUpright = ({ width, height }) => width < height * 1.1;
 
 const px = (value) => `${value.toFixed(1)}px`;
 
@@ -118,9 +121,9 @@ const screenOf = ([{ frame }]) => ({ width: frame.clientWidth, height: frame.cli
  * nothing moves: before the first scene, then while each of them stands.
  */
 function lay(stack, scenes) {
-    const upright = isUpright(scenes[0].frame);
-    stack.classList.toggle('is-upright', upright);
     const size = screenOf(scenes);
+    const upright = isUpright(size);
+    stack.classList.toggle('is-upright', upright);
     const edge = parseFloat(getComputedStyle(scenes[0].title).left);
     const measured = scenes.map(({ title, about }) => ({
         perPixel: widthPerPixel(title),
@@ -213,10 +216,13 @@ export function initScenes() {
     initRests(() => plan.spans);
     window.addEventListener('scroll', look, { passive: true });
 
-    // A link reached by the keyboard is shown open.
+    // What the keyboard reaches is shown: a frame open, and the letters of the
+    // heading (letters.js) with none of the frames over them.
     stack.addEventListener('focusin', ({ target }) => {
-        const scene = target.matches(':focus-visible') && scenes.find(({ frame }) => frame === target);
-        if (scene) window.scrollTo({ top: scene.held, behavior: 'instant' });
-    });
+        if (!target.matches('a:focus-visible')) return;
+        const scene = scenes.find(({ frame }) => frame === target);
+        const top = scene?.held ?? Math.min(window.scrollY, plan.spans[0].to);
+        window.scrollTo({ top, behavior: 'instant' });
+    }, { capture: true });
     look();
 }

@@ -16,6 +16,3 @@ export function widthPerPixel(el) {
 
 /** Settles once the type itself is there: measured before that, names come out wrong. */
 export const typeReady = () => document.fonts.load(`800 ${SAMPLE}px Archivo`);
-
-/** A screen too narrow for things to stand side by side. */
-export const isUpright = ({ clientWidth, clientHeight }) => clientWidth < clientHeight * 1.1;
