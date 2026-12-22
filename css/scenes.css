@@ -12,6 +12,14 @@
     --screen: 100lvh;
 }
 
+/* A finger moves the page less at a time than a wheel does, and a swipe that
+   changes nothing feels like a page that is stuck. */
+@media (pointer: coarse) {
+    .scenes {
+        --stands: 25vh;
+    }
+}
+
 .scene__frame {
     position: relative;
     display: block;
