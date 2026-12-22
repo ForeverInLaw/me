@@ -14,19 +14,19 @@ import { isUpright, typeReady, widthPerPixel } from './type-fit.js';
 // name may run, how far down it hangs, and how far down the picture is moved.
 const SETS = {
     redstone: { ratio: 1.5, box: [0.5, 0.2, 0.932, 0.909], reach: 1, hang: 0.09 },
-    customerai: { ratio: 1.5, box: [0.07, 0.33, 0.926, 0.737], reach: 1, hang: 0.1 },
-    g3: { ratio: 1, box: [0.152, 0.26, 0.864, 0.81], reach: 0.1, hang: 0.1 },
-    mosh: { ratio: 1, box: [0.128, 0.245, 0.852, 0.775], reach: 0.2, hang: 0.1 },
-    trellis: { ratio: 1, box: [0.194, 0.112, 0.9, 0.856], reach: 0.07, hang: 0.12 },
-    balansear: { ratio: 1.5, box: [0, 0.073, 0.956, 0.953], reach: 1, hang: 0.08, drop: 0.24 },
-    reed: { ratio: 1, box: [0.04, 0.203, 0.876, 0.941], reach: 0.18, hang: 0.1 },
+    customerai: { ratio: 1.5, box: [0.437, 0.243, 0.972, 0.936], reach: 1, hang: 0.03, drop: 0.07 },
+    g3: { ratio: 1.5, box: [0.397, 0.229, 0.922, 0.939], reach: 0.22, hang: 0.1 },
+    mosh: { ratio: 1.5, box: [0.477, 0.261, 0.933, 0.885], reach: 0.17, hang: 0.1 },
+    trellis: { ratio: 1.5, box: [0.502, 0.212, 0.955, 0.883], reach: 0.1, hang: 0.12 },
+    balansear: { ratio: 1.5, box: [0.436, 0.331, 0.955, 0.883], reach: 1, hang: 0.12 },
+    reed: { ratio: 1.5, box: [0.308, 0.425, 0.986, 0.924], reach: 0.75, hang: 0.1 },
 };
 // The tallest a name gets, in screens, and on an upright one.
 const TALLEST = 0.62;
 const TALLEST_UPRIGHT = 0.24;
 // Capitals take this much of the font size, and that much of them goes behind.
 const CAPITALS = 0.72;
-const TUCKED = 0.2;
+const TUCKED = 0.14;
 // How far down a name reaches, in font sizes: to its baseline, or with a tail.
 const DEPTH = 0.92;
 const DEPTH_WITH_TAIL = 1.12;

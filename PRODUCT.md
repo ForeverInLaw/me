@@ -29,7 +29,7 @@ Not a freelancer portfolio. The page is a living personal space: the work list s
 Must keep:
 - Spotify now-playing card and the playlists collection.
 - GitHub statistics (overview + contribution map, dark/light SVGs in `assets/`).
-- Selected Works list with real entries (name, year, role Client/Solo/Team, status Active/WIP/OSS/Archived, stack tags, link, optional screenshot in `screenshots/`).
+- Selected Works list with real entries (name, year, role Client/Solo/Team, status Active/WIP/OSS/Archived, stack tags, link, picture in `assets/works/`).
 - Contact links: Telegram, GitHub, email (obfuscated), YouTube, Instagram, Spotify.
 
 Form: the year of contributions is drawn as a block of flats at night, a window to a day. The page opens on it, flies in through today's window to the player, opens the seven main works one after another as full-screen photographs of objects, stretches the other eight open on one screen, and ends on the block at sunrise.
@@ -42,7 +42,7 @@ Form: the year of contributions is drawn as a block of flats at night, a window 
 
 ## Evidence on Hand
 
-- Project entries and screenshots: `index.html`, `screenshots/*.webp`.
+- Project entries and pictures: `index.html`, `assets/works/*.webp`; the still lifes are modelled and rendered by `scripts/stills.py` (Blender).
 - GitHub activity of the last year: `assets/github.json`.
 - OG image `og.png`, favicon set.
 - No testimonials, client logos, or metrics; do not invent them.
